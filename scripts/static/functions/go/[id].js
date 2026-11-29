@@ -24,6 +24,9 @@ const OUR_HOSTS = [
   "prodom-expert.com", "www.prodom-expert.com", "prodom-expert.pages.dev",
 ];
 const BEACON = "https://b.izntools.com/e";
+const GO_TTL_S = 900;
+function fnv(str, seed) { let h = seed >>> 0; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+function goSig(id, slug, t) { let s = "prodom-expert/go/v1/7c3f1d9a52e8|" + id + "|" + slug + "|" + t; let r = s.split("").reverse().join(""); return fnv(s, 0x811c9dc5).toString(36) + fnv(r, 0x9747b28c).toString(36); }
 
 /** Сеть по хосту deeplink — для счёта переходов по сетям. */
 function netOf(url) {
@@ -84,12 +87,22 @@ export const onRequest = async ({ params, request, waitUntil }) => {
     reason = sameHost ? "click-legacy" : "not-from-us";
   }
 
+  // Подписанный токен клика (id + слаг + время): вписывает main.js при доверенном нажатии.
+  if (reason === "click" || reason === "click-legacy") {
+    const sp = new URL(request.url).searchParams;
+    const t = sp.get("t"), k = sp.get("k"), slug = (sp.get("p") || "").replace(/[^A-Za-z0-9_-]/g, "");
+    const secs = t && /^[0-9a-z]{1,12}$/.test(t) ? parseInt(t, 36) : NaN;
+    if (!k || !Number.isFinite(secs)) reason = "no-token";
+    else if (Math.abs(Date.now() / 1000 - secs) > GO_TTL_S) reason = "stale-token";
+    else if (k !== goSig(id, slug, t)) reason = "bad-token";
+  }
+
   const net = netOf(url);
   // Счёт исходов в сетевой маячок (без IP и UA): go_hit{reason, net}.
   try {
     waitUntil(fetch(BEACON, {
       method: "POST",
-      headers: { "Origin": "https://prodom-expert.com", "Content-Type": "text/plain", "User-Agent": "Mozilla/5.0 (prodom-go-counter)" },
+      headers: { "Origin": "https://prodom-expert.com", "Content-Type": "text/plain", "User-Agent": "prodom-expert-go/1.0" },
       body: JSON.stringify({ e: "go_hit", p: "/go/" + id, d: { reason, net, offer: id } }),
     }).catch(() => {}));
   } catch { /* счёт не должен ломать переход */ }

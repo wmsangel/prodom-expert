@@ -264,14 +264,20 @@ document.addEventListener('DOMContentLoaded', function () {
    читают статический HTML, адреса не видят. Слушатели в capture-фазе, зарегистрированы
    раньше аналитики ниже, чтобы href был готов к её чтению. ── */
 (function () {
+  // Подписанный адрес (id + слаг + время, TTL 15 мин на сервере): голый, старый или чужой
+  // /go-URL получает 204. Подпись ставится только при доверенном действии пользователя.
+  function fnv(str, seed) { var h = seed >>> 0; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+  function goSig(id, slug, t) { var s = "prodom-expert/go/v1/7c3f1d9a52e8|" + id + "|" + slug + "|" + t; var r = s.split("").reverse().join(""); return fnv(s, 0x811c9dc5).toString(36) + fnv(r, 0x9747b28c).toString(36); }
   function arm(e) {
+    if (!e.isTrusted) return;
     var a = e.target && e.target.closest ? e.target.closest('a[data-go]') : null;
     if (!a) return;
     var id = a.getAttribute('data-go') || '';
     if (!/^[A-Za-z0-9_-]+$/.test(id)) return;
     var p = a.getAttribute('data-gop') || '';
-    var href = '/go/' + id + (p ? '?p=' + encodeURIComponent(p) : '');
-    if (a.getAttribute('href') !== href) a.setAttribute('href', href);
+    var t = Math.floor(Date.now() / 1000).toString(36);
+    var href = '/go/' + id + '?' + (p ? 'p=' + encodeURIComponent(p) + '&' : '') + 't=' + t + '&k=' + goSig(id, p, t);
+    a.setAttribute('href', href);
   }
   ['pointerdown', 'mousedown', 'touchstart', 'focusin', 'keydown', 'contextmenu', 'click', 'auxclick']
     .forEach(function (t) { document.addEventListener(t, arm, true); });
