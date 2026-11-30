@@ -385,7 +385,7 @@ function domexpert_all_glossary_meta(): array
               . '<li><b>Отступы</b> — не ближе ~100 мм от потолка и углов, ~150 мм от газовой трубы.</li></ul>'
               . '<p><b>Где штробить нельзя.</b> Горизонтальные и диагональные штробы ограничены; несущие стены и плиты перекрытия штробить без согласования запрещено (особенно поперёк арматуры в панельном доме). В монолите и кирпиче допускается больше, но тоже в пределах 1/3 толщины. Безопаснее вести трассы вертикально от подрозетника и горизонтально на одной высоте.</p>'
               . '<p>Готовые трассы <b>фотографируют до заделки</b> — чтобы потом не просверлить в кабель при навеске полок и шкафов.</p>',
-    'related_articles' => ['shtroblenie-sten-pod-provodku', 'kabel-kanaly-i-koroby'],
+    'related_articles' => ['shtroblenie-sten-pod-provodku', 'shtroblenie-bez-pyli', 'kabel-kanaly-i-koroby'],
     'related_calcs'    => ['sechenie-kabelya'],
     'related_terms'    => ['sechenie-kabelya', 'podrozetnik', 'shtukaturka'],
   ],

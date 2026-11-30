@@ -120,6 +120,11 @@ cat > "$OUT/_headers" <<'HED'
   Content-Type: text/html; charset=utf-8
 /rss.php
   Content-Type: application/rss+xml; charset=utf-8
+# Заголовки безопасности (аудит 13.11): HSTS на год, без preload и includeSubDomains.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
 # ads.txt — короткий кэш: чтобы изменения (снятие AdSense) не висели на краю CF.
 /ads.txt
   Cache-Control: public, max-age=300, s-maxage=300

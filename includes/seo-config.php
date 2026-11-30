@@ -39,3 +39,12 @@ if (!function_exists('domexpert_social_profiles')) {
     return is_array($list) ? array_values(array_filter($list)) : [];
   }
 }
+
+if (!function_exists('du_page_title')) {
+  /** Заголовок <title>: бренд в хвосте только если вся строка помещается в ~60 знаков
+   *  (длиннее Google всё равно обрезает, а бренд отнимает место у запроса). */
+  function du_page_title(string $title): string {
+    $full = $title . ' | ДомЭксперт';
+    return mb_strlen($full) <= 60 ? $full : $title;
+  }
+}

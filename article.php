@@ -72,7 +72,7 @@ if ($articleMissing) {
 $siteUrl   = SITE_CANONICAL;
 // seo_title (необязательно) — короткий заголовок сниппета под главный запрос, ≤60 знаков,
 // идёт в <title> как есть, без хвоста бренда. H1 и og:title остаются из title.
-$pageTitle = !empty($meta['seo_title']) ? $meta['seo_title'] : $meta['title'] . ' | ДомЭксперт';
+$pageTitle = !empty($meta['seo_title']) ? $meta['seo_title'] : du_page_title($meta['title']);
 $pageDesc  = $meta['desc'];
 $pageUrl   = du_article_url($slug);
 $ogTitle   = $meta['title'];

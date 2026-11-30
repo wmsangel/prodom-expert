@@ -62,7 +62,7 @@ $siblings = array_filter(
 
 // === SEO ===
 $siteName  = 'ДомЭксперт';
-$pageTitle = $calc['title'] . ' | ДомЭксперт';
+$pageTitle = du_page_title($calc['title']);
 $pageDesc  = $calc['desc'];
 $pageUrl   = $slug !== '' && isset($allCalcs[$slug])
   ? du_calculator_url($slug)

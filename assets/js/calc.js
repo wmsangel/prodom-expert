@@ -54,6 +54,36 @@
     }
   };
 
+  /** F2: состояние формы ↔ адрес. Хэш #c=имя:значение;… — не индексируется, не уходит на сервер. */
+  function packState(form) {
+    var parts = [], fields = form.querySelectorAll('input, select, textarea');
+    for (var i = 0; i < fields.length; i++) {
+      var el = fields[i];
+      if (!el.name || el.type === 'file' || el.type === 'password') { continue; }
+      if (el.type === 'radio' && !el.checked) { continue; }
+      var val = el.type === 'checkbox' ? (el.checked ? '1' : '0') : String(el.value);
+      if (val.length > 80) { continue; }
+      parts.push(encodeURIComponent(el.name) + '~' + encodeURIComponent(val));
+    }
+    return parts.join(',');
+  }
+  function applyState(form, str) {
+    var pairs = str.split(','), map = {};
+    for (var i = 0; i < pairs.length; i++) {
+      var kv = pairs[i].split('~');
+      if (kv.length === 2) { try { map[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1]); } catch (e) {} }
+    }
+    var fields = form.querySelectorAll('input, select, textarea');
+    for (var j = 0; j < fields.length; j++) {
+      var el = fields[j];
+      if (!el.name || !(el.name in map)) { continue; }
+      if (el.type === 'checkbox') { el.checked = map[el.name] === '1'; }
+      else if (el.type === 'radio') { el.checked = (el.value === map[el.name]); }
+      else if (el.tagName === 'SELECT') { for (var k = 0; k < el.options.length; k++) { if (el.options[k].value === map[el.name]) { el.value = map[el.name]; break; } } }
+      else { el.value = map[el.name]; }
+    }
+  }
+
   var DomCalc = {
     _fns: {},
 
@@ -111,6 +141,10 @@
       for (var i = 0; i < forms.length; i++) {
         (function (form) {
           var name = form.getAttribute('data-calc');
+          // F2: восстановить расчёт из адреса (#c=…), если пришли по чьей-то ссылке.
+          var mh = /(?:^#|&)c=([^&]*)/.exec(location.hash || '');
+          var restored = false;
+          if (mh && mh[1]) { applyState(form, mh[1]); restored = true; }
           // Аналитика (стандарт событий сети): инструмент открыт — одно событие на форму.
           if (window.duTrack) window.duTrack('tool_opened', { tool: name });
           form.addEventListener('input', function () {
@@ -124,7 +158,29 @@
           form.addEventListener('reset', function () {
             window.setTimeout(function () { self.run(name); }, 0);
           });
+          // F2: адрес обновляется при вводе; кнопка копирует ссылку на текущий расчёт.
+          var writeT = null;
+          function writeHash() {
+            try { history.replaceState(null, '', location.pathname + location.search + '#c=' + packState(form)); } catch (e) {}
+          }
+          form.addEventListener('input', function () { clearTimeout(writeT); writeT = setTimeout(writeHash, 400); });
+          form.addEventListener('change', function () { clearTimeout(writeT); writeT = setTimeout(writeHash, 400); });
+          var resBox = document.querySelector('[data-calc-result="' + name + '"]');
+          if (resBox && !form.querySelector('.calc-share')) {
+            var btn = document.createElement('button');
+            btn.type = 'button'; btn.className = 'calc-share btn btn-outline';
+            btn.textContent = '🔗 Скопировать ссылку на расчёт';
+            btn.addEventListener('click', function () {
+              writeHash();
+              var url = location.href, done = function () { btn.textContent = '✓ Ссылка скопирована'; setTimeout(function () { btn.textContent = '🔗 Скопировать ссылку на расчёт'; }, 2500); };
+              if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, function () { window.prompt('Скопируйте ссылку:', url); }); }
+              else { window.prompt('Скопируйте ссылку:', url); }
+              if (window.duTrack) { window.duTrack('tool_used', { tool: name, action: 'share_link' }); }
+            });
+            resBox.parentNode.insertBefore(btn, resBox.nextSibling);
+          }
           self.run(name);
+          if (restored && window.duTrack) { window.duTrack('tool_used', { tool: name, action: 'open_shared' }); }
         })(forms[i]);
       }
       this._ready = true;
