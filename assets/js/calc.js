@@ -179,6 +179,13 @@
             });
             resBox.parentNode.insertBefore(btn, resBox.nextSibling);
           }
+          // Воронка: «увидел результат» — блок результата вошёл в экран (один раз на форму).
+          if (resBox && 'IntersectionObserver' in window) {
+            var seen = new IntersectionObserver(function (es) {
+              if (es[0] && es[0].isIntersecting) { seen.disconnect(); if (window.duTrack) { window.duTrack('tool_result_seen', { tool: name }); } }
+            }, { threshold: 0.5 });
+            seen.observe(resBox);
+          }
           self.run(name);
           if (restored && window.duTrack) { window.duTrack('tool_used', { tool: name, action: 'open_shared' }); }
         })(forms[i]);
