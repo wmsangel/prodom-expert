@@ -178,6 +178,7 @@ include __DIR__ . '/includes/header.php';
           <!-- Финансовый блок (Leads.su): кешбэк-карты на сметных калькуляторах.
                Скрыт до проверки страны — показывается только RU-читателям. -->
           <?= domexpert_finance_block([$slug, $calc['group'] ?? '']) ?>
+          <?= domexpert_foreign_block([$slug, $calc['group'] ?? '']) ?>
         <?php else: ?>
           <div class="empty-state">
             <div class="icon">🧮</div>

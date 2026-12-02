@@ -34,6 +34,7 @@ function netOf(url) {
     const u = new URL(url); const host = u.host.toLowerCase();
     if (/\/[gc]\//.test(u.pathname)) return "admitad";
     if (host.includes("zaim-srochno24")) return "leadssu";
+    if (host.includes("planner5d")) return "planner5d";
     if (/^ru\.|\.xyz$|trackerpro|gettracker|io0\d|io10|z0\d|i0\d/.test(host)) return "indoleads";
   } catch { /* мусор */ }
   return "other";
@@ -118,8 +119,9 @@ export const onRequest = async ({ params, request, waitUntil }) => {
   const p = (new URL(request.url)).searchParams.get("p") || "";
   const psafe = p.replace(/[^A-Za-z0-9_-]/g, "");
   if (psafe) {
-    const param = net === "admitad" ? "subid" : net === "leadssu" ? "aff_sub1" : net === "indoleads" ? "p1" : "";
-    if (param) url += (url.includes("?") ? "&" : "?") + param + "=" + encodeURIComponent(psafe);
+    const param = net === "admitad" ? "subid" : net === "leadssu" ? "aff_sub1" : net === "indoleads" ? "p1" : net === "planner5d" ? "sub1" : "";
+    const val = net === "planner5d" ? "prodom-" + psafe : psafe;   // Affise: sub1 = prodom-<страница>
+    if (param) url += (url.includes("?") ? "&" : "?") + param + "=" + encodeURIComponent(val);
   }
 
   return new Response(null, { status: 302, headers: { Location: url, ...NOINDEX } });

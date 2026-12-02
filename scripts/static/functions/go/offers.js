@@ -33,6 +33,7 @@ export const OFFERS = {
     "akbars-card": "https://order.zaim-srochno24.ru/click/514bebb3e1cae79466a44ab907f63b0a?erid=2W5zFJEyZdj",
     "otp-card": "https://order.zaim-srochno24.ru/click/7bbd0343f4b63415d690c098cfe2f26f?erid=2W5zFK65sSZ",
     "mtsbank-card": "https://order.zaim-srochno24.ru/click/846c326b177612a26fcd2ac2f9a99465?erid=2W5zFK35WgR",
+    "planner5d": "https://go.planner5d.com/click?pid=2921&offer_id=4",
     "banner-divanboss": "https://zallj.com/g/g3odrskrah5593ebc048fb3b97602e/?i=4&erid=2bL9aMPo2e49hMef4rqUKy1pYL",
     "banner-profi": "https://dkfrh.com/g/9oieanlurm5593ebc0487e4bf1243c/?i=4&erid=2bL9aMPo2e49hMef4rqyCujmBL"
 };

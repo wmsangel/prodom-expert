@@ -232,6 +232,8 @@ if (!$articleMissing) {
   // проверки страны — показывается только RU-читателям (data-geo="RU").
   $financeAd = domexpert_finance_block([$slug, $meta['catSlug'] ?? '']);
   if ($financeAd !== '') { $articleHtml .= "\n" . $financeAd; }
+  $foreignAd = domexpert_foreign_block([$slug, $meta['catSlug'] ?? '']);
+  if ($foreignAd !== '') { $articleHtml .= "\n" . $foreignAd; }
 }
 
 // Наше промо: один блок в теле статьи (одноколоночная, без сайдбара), не sticky.

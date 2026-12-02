@@ -586,6 +586,48 @@ HTML;
   }
 }
 
+/* ── Зарубежные офферы (показ ТОЛЬКО вне РФ, решение владельца 18.11) ──────────
+ * Planner 5D (Affise, RevShare 25%, оффер #4 Web Offer, принят 30.11.2026). Блок скрыт
+ * (hidden, data-geo="NONRU") до проверки страны: main.js показывает его только если
+ * страна известна и не RU, иначе удаляет из DOM. Ссылка — через /go с подписью (B'),
+ * sub1=prodom-<страница>. Маркировка: «Реклама · зарубежный сервис, на английском». */
+if (!function_exists('domexpert_foreign_offers')) {
+  function domexpert_foreign_offers(): array {
+    return [[
+      'id'    => 'planner5d',
+      'title' => 'Planner 5D',
+      'desc'  => 'Онлайн-планировщик: нарисуйте план квартиры и обставьте её в 2D и 3D. Сервис на английском, есть бесплатный тариф.',
+      'cta'   => 'Открыть Planner 5D',
+      'url'   => 'https://go.planner5d.com/click?pid=2921&offer_id=4',
+      'icon'  => '🏠',
+      'tags'  => ['planirovshchik-remonta', 'obmer-kvartiry-svoimi-rukami', 'plan-kvartiry-gde-vzyat',
+                  'dizayn-proekt-kvartiry-sostav-cena', 'kuhnya-gostinaya-planirovka-zonirovanie',
+                  'dizayn-prihozhey-planirovka-hranenie', 'shkaf-kupe-planirovka-napolnenie'],
+    ]];
+  }
+}
+
+if (!function_exists('domexpert_foreign_block')) {
+  function domexpert_foreign_block(array $tags = []): string {
+    $o = null;
+    foreach (domexpert_foreign_offers() as $c) { if (array_intersect($c['tags'], $tags)) { $o = $c; break; } }
+    if (!$o) { return ''; }
+    $goAttrs = domexpert_go_attrs($o['id'], $tags[0] ?? '');
+    $t = htmlspecialchars($o['title'], ENT_QUOTES, 'UTF-8'); $d = htmlspecialchars($o['desc'], ENT_QUOTES, 'UTF-8');
+    $c = htmlspecialchars($o['cta'], ENT_QUOTES, 'UTF-8'); $i = htmlspecialchars($o['icon'], ENT_QUOTES, 'UTF-8');
+    return <<<HTML
+<aside class="fin-block" data-geo="NONRU" hidden aria-label="Предложение для читателей вне России">
+  <p class="fin-head">Нарисовать план онлайн</p>
+    <a class="fin-item" {$goAttrs} target="_blank" rel="sponsored nofollow noopener" data-ad="planner5d" data-net="planner5d" data-placement="foreign_planner">
+      <span class="fin-icon" aria-hidden="true">{$i}</span>
+      <span class="fin-text"><strong class="fin-title">{$t}</strong><span class="fin-desc">{$d}</span><span class="fin-mark">Реклама · зарубежный сервис, на английском</span></span>
+      <span class="fin-cta">{$c} →</span>
+    </a>
+</aside>
+HTML;
+  }
+}
+
 if (!function_exists('domexpert_aff_network')) {
   /**
    * Партнёрская сеть по хосту реального deeplink (для data-net в разметке →
@@ -596,6 +638,7 @@ if (!function_exists('domexpert_aff_network')) {
     $host = strtolower((string) parse_url($url, PHP_URL_HOST));
     if ($host === '') { return 'admitad'; }
     if (strpos($host, 'zaim-srochno24') !== false) { return 'leadssu'; }
+    if (strpos($host, 'planner5d') !== false) { return 'planner5d'; }
     if (preg_match('/^ru\.|\.xyz$|trackerpro|gettracker|io0\d|io10|z0\d|i0\d/', $host)) { return 'indoleads'; }
     if (strpos($host, 'ytebb.com') !== false) { return 'sbermarketing'; }
     return 'admitad';
@@ -617,6 +660,7 @@ if (!function_exists('domexpert_go_targets')) {
     foreach (domexpert_finance_offers() as $o) {
       if (!empty($o['id']) && !empty($o['url'])) { $map[$o['id']] = $o['url']; }
     }
+    foreach (domexpert_foreign_offers() as $o) { $map[$o['id']] = $o['url']; }
     // Баннеры сайдбара (у них своя ссылка с ?i=4, не из реестра офферов):
     $map['banner-divanboss'] = 'https://zallj.com/g/g3odrskrah5593ebc048fb3b97602e/?i=4&erid=2bL9aMPo2e49hMef4rqUKy1pYL';
     $map['banner-profi']     = 'https://dkfrh.com/g/9oieanlurm5593ebc0487e4bf1243c/?i=4&erid=2bL9aMPo2e49hMef4rqyCujmBL';

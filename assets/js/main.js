@@ -358,11 +358,13 @@ document.addEventListener('DOMContentLoaded', function () {
    (loc=XX). RU → показываем (hidden→false); иначе удаляем блок из DOM. Сбой запроса
    (не прод / не Cloudflare) → не-RU → блок убираем (на сайте не показывается). */
 (function () {
-  var geoEls = document.querySelectorAll('[data-geo="RU"]');
+  var geoEls = document.querySelectorAll('[data-geo]');
   if (!geoEls.length) { return; }
   function apply(cc) {
     for (var i = 0; i < geoEls.length; i++) {
-      if (cc === 'RU') { geoEls[i].hidden = false; }
+      var want = geoEls[i].getAttribute('data-geo');           // RU — российские офферы; NONRU — зарубежные
+      var show = want === 'NONRU' ? (!!cc && cc !== 'RU') : cc === 'RU';
+      if (show) { geoEls[i].hidden = false; }
       else if (geoEls[i].parentNode) { geoEls[i].parentNode.removeChild(geoEls[i]); }
     }
   }
