@@ -116,6 +116,8 @@ if (!function_exists('esc')) {
           '@type' => 'ImageObject',
           'url'   => $logoSchemaUrl,
         ],
+        // Разработчик сайта: только имя и сайт (решение владельца 30.11).
+        'founder'     => ['@type' => 'Person', 'name' => 'Igor Zagorodnyi', 'url' => 'https://izagorodnyi.dev'],
         'contactPoint' => [
           '@type'             => 'ContactPoint',
           'contactType'       => 'editorial',

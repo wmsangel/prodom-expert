@@ -39,7 +39,16 @@
   window.dataLayer = window.dataLayer || [];
   if (typeof gtag !== 'function') { window.gtag = function(){ dataLayer.push(arguments); }; }
   gtag('js', new Date());
-  gtag('config', 'G-35WXXKG90T');
+  // Приватность: текст поискового запроса не уходит в аналитику (стандарт сети 01.12) —
+  // параметры q/s/query/search/keyword вырезаются из адреса страницы для GA4 и Метрики.
+  window.duCleanUrl = function () {
+    try {
+      var u = new URL(location.href);
+      ['q', 's', 'query', 'search', 'keyword', 'search_term'].forEach(function (k) { u.searchParams.delete(k); });
+      return u.toString();
+    } catch (e) { return location.href; }
+  };
+  gtag('config', 'G-35WXXKG90T', { page_location: window.duCleanUrl() });
 
   // ── Яндекс.Метрика (+ Вебвизор). Загрузчик идемпотентен (защита от двойной вставки). ──
   function loadMetrika(){
@@ -49,7 +58,7 @@
       for (var j=0;j<document.scripts.length;j++){ if(document.scripts[j].src===r){ return; } }
       k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=108673434', 'ym');
-    ym(108673434, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:'dataLayer', referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    ym(108673434, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:'dataLayer', referrer: document.referrer, url: window.duCleanUrl(), accurateTrackBounce:true, trackLinks:true});
   }
   // Доступно баннеру: нажали «Принять всё» → грузим Метрику сразу (идемпотентно).
   window.duLoadMetrika = loadMetrika;

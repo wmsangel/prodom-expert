@@ -373,3 +373,13 @@ document.addEventListener('DOMContentLoaded', function () {
       .catch(function () { apply(null); });
   } catch (e) { apply(null); }
 })();
+
+
+/* Новогоднее оформление: класс ny на <html> с 10.12 по 14.01 (по дате посетителя, без ручного снятия в январе). */
+(function () {
+  try {
+    var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+    if ((m === 12 && day >= 10) || (m === 1 && day <= 14)) { document.documentElement.classList.add('ny'); }
+    else if (/[?&]ny=1(&|$)/.test(location.search)) { document.documentElement.classList.add('ny'); } // предпросмотр
+  } catch (e) {}
+})();
