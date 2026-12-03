@@ -327,7 +327,11 @@ if (!function_exists('domexpert_affiliate_offers')) {
                     'smeta-remonta-kvartiry', 'smeta-remonta-chastnogo-doma',
                     'byudzhet-kapitalnogo-remonta-raschet', 'raschet-materialov-dlya-remonta',
                     'chek-list-zakupok-do-nachala-remonta', 'instrumenty-dlya-remonta',
-                    'zakupki-stroymaterialov-onlayn'],
+                    'zakupki-stroymaterialov-onlayn',
+                    // окна: герметик, уплотнитель, подоконник, материалы для откосов и шумоизоляции (03.12.2026)
+                    'steklopaket-tripleks-shumozashchita', 'zvukozashchita-okon-v-kvartire',
+                    'germetik-montazhnyy-shov-okon', 'zamena-uplotnitelya-okon',
+                    'podokonnnik-montazh-i-kondensat', 'otkosy-okon-shtukaturka-gkl-sendvich'],
       ],
       // Твой Дом (tvoydom.ru) — гипермаркет «дом/ремонт/сад», вся РФ, CPS 4.25–6.38% (Indoleads,
       // одобрен 2026-10-08). Прямой профиль сайта — ставим сразу ПОСЛЕ Петровича, чтобы на общих
