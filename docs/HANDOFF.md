@@ -31,7 +31,7 @@
 - Подробно: память `prodom-search-after-move` (и `prodom-com-migration`).
 
 ## 4. Что в работе и на какие даты (CRM, домен prodom-expert.ru)
-Открытых задач 6. Полный список — `ROADMAP.md` (метки `<!-- crm:… -->`), CRM — `python3 ~/Sites/izn.project.stats/crm_push.py list --text-prefix "" --domain prodom-expert.ru`.
+Открытых задач 8. Полный список — `ROADMAP.md` (метки `<!-- crm:… -->`), CRM — `python3 ~/Sites/izn.project.stats/crm_push.py list --text-prefix "" --domain prodom-expert.ru`.
 | Срок | Что | Заметка |
 |---|---|---|
 | 10.12 | Категорийные диплинки в Admitad (`0mwc44u8m9`) | нужна карта «калькулятор → категория магазина»; **в кабинете Admitad сначала проверить переключатель Ad Space = ProdomExpert** (по умолчанию стоял costtrek.com) |
