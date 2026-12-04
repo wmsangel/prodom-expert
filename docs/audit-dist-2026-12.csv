@@ -1,0 +1,17 @@
+пункт,затронуто,серьёзность
+1_title_gt60,119,высокая
+1_desc_empty_embed,29,средняя
+1_desc_short_glossary,6,средняя
+2_h1_ok,0,—
+3_canon_cross_404,1,низкая
+4_category_pagination_missing,36,высокая
+5_missing_manifest_rss,2,высокая
+5_orphans,0,—
+6_jsonld_ok,0,—
+7_affiliate_go_leaks,0,—
+8_partner_card_ok,0,—
+9_geo_ok,0,—
+10_form_honeypot_labels,31,низкая
+11_lang_viewport_ok,0,—
+12_events_ok,0,—
+13_csp_missing,1,средняя
