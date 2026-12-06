@@ -1,0 +1,231 @@
+<form class="calc" data-calc="razmer-okna">
+  <fieldset>
+    <legend>Проём</legend>
+    <div class="calc-fields">
+      <div class="calc-field">
+        <label for="ro-shirina">Ширина проёма, мм</label>
+        <input type="number" id="ro-shirina" name="shirina" value="1500" min="200" max="6000" step="1" inputmode="numeric">
+        <span class="calc-field-hint">Наименьшее значение (самое узкое место). С четвертью — ширина в свету между четвертями</span>
+      </div>
+      <div class="calc-field">
+        <label for="ro-vysota">Высота проёма, мм</label>
+        <input type="number" id="ro-vysota" name="vysota" value="1450" min="200" max="4000" step="1" inputmode="numeric">
+        <span class="calc-field-hint">Наименьшее значение. С четвертью — высота в свету</span>
+      </div>
+      <div class="calc-field">
+        <label for="ro-chetvert">Есть ли четверти</label>
+        <select id="ro-chetvert" name="chetvert">
+          <option value="net" selected>Нет — гладкий проём</option>
+          <option value="da">Да — рама заходит за четверть</option>
+        </select>
+        <span class="calc-field-hint">От этого зависит формула: с четвертью рама шире отверстия в свету</span>
+      </div>
+      <div class="calc-field">
+        <label for="ro-vnutr">Внутренняя ширина проёма, мм</label>
+        <input type="number" id="ro-vnutr" name="vnutr" value="0" min="0" max="6000" step="1" inputmode="numeric">
+        <span class="calc-field-hint">Только для четверти — контрольная проверка (0 = пропустить)</span>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Зазоры и профиль</legend>
+    <div class="calc-fields">
+      <div class="calc-field">
+        <label for="ro-zazor">Монтажный зазор на сторону, мм</label>
+        <input type="number" id="ro-zazor" name="zazor" value="20" min="10" max="30" step="1" inputmode="numeric">
+        <span class="calc-field-hint">Без четверти: обычно 15–20 мм. Диапазон 10–30 мм</span>
+      </div>
+      <div class="calc-field">
+        <label for="ro-zahod">Заход рамы за четверть, мм</label>
+        <input type="number" id="ro-zahod" name="zahod" value="25" min="10" max="40" step="1" inputmode="numeric">
+        <span class="calc-field-hint">С четвертью: обычно 20–30 мм на сторону. Без четверти не используется</span>
+      </div>
+      <div class="calc-field">
+        <label for="ro-verh">Верхний зазор / заход, мм</label>
+        <input type="number" id="ro-verh" name="verh" value="20" min="10" max="40" step="1" inputmode="numeric">
+        <span class="calc-field-hint">Без четверти — зазор; с четвертью — заход сверху</span>
+      </div>
+      <div class="calc-field">
+        <label for="ro-profil">Подставочный профиль снизу, мм</label>
+        <input type="number" id="ro-profil" name="profil" value="30" min="0" max="60" step="1" inputmode="numeric">
+        <span class="calc-field-hint">Типично 20 или 30 мм — в него заводят подоконник и отлив</span>
+      </div>
+      <div class="calc-field">
+        <label for="ro-niz">Нижний зазор, мм</label>
+        <input type="number" id="ro-niz" name="niz" value="10" min="0" max="30" step="1" inputmode="numeric">
+        <span class="calc-field-hint">Только без четверти: обычно 10–15 мм на выравнивание</span>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Контроль проёма (необязательно)</legend>
+    <div class="calc-fields">
+      <div class="calc-field">
+        <label for="ro-diag1">Диагональ 1, мм</label>
+        <input type="number" id="ro-diag1" name="diag1" value="0" min="0" max="8000" step="1" inputmode="numeric">
+        <span class="calc-field-hint">0 — не проверять перекос</span>
+      </div>
+      <div class="calc-field">
+        <label for="ro-diag2">Диагональ 2, мм</label>
+        <input type="number" id="ro-diag2" name="diag2" value="0" min="0" max="8000" step="1" inputmode="numeric">
+      </div>
+      <div class="calc-field calc-field--checkbox">
+        <input type="checkbox" id="ro-podokonnik" name="podokonnik">
+        <label for="ro-podokonnik">Нужен запас по высоте под подоконник</label>
+        <span class="calc-field-hint">Напомнит, что подоконник и отлив идут в подставочный профиль, а не в раму</span>
+      </div>
+    </div>
+  </fieldset>
+</form>
+
+<div class="calc-result" data-calc-result="razmer-okna" role="status" aria-live="polite"></div>
+
+<section class="calc-article">
+  <h2>Что считает калькулятор</h2>
+  <p>Калькулятор переводит замер проёма в <strong>габарит рамы</strong> пластикового окна: ширину и высоту в миллиметрах и сантиметрах. Это разные числа: проём вы меряете рулеткой, а размер окна для заказа <em>вычисляете</em> — с учётом монтажных зазоров, захода за четверть и подставочного профиля. Формулы совпадают со статьёй <a href="/article/zamery-okon-dlya-zakaza/">«Замеры окон для заказа»</a>: без четверти рама меньше проёма, с четвертью — шире отверстия в свету, но уже внутреннего проёма.</p>
+
+  <table>
+    <thead><tr><th>Исходные данные</th><th>Что вычитаем / добавляем</th></tr></thead>
+    <tbody>
+      <tr><td>Проём без четверти</td><td>Ширина рамы = ширина проёма − 2 × боковой зазор. Высота = высота − верх − подставочный профиль − нижний зазор</td></tr>
+      <tr><td>Проём с четвертью</td><td>Ширина рамы = ширина в свету + 2 × заход за четверть. Высота = высота в свету + верхний заход − подставочный профиль</td></tr>
+      <tr><td>Контроль при четверти</td><td>Рама должна быть уже внутренней ширины минимум на 20–30 мм суммарно (запас на два боковых шва)</td></tr>
+      <tr><td>Диагонали</td><td>Разница больше 10 мм — проём перекошен; окно ставят по уровню, разницу закрывают откосами</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Как правильно снять размеры (5 шагов)</h2>
+  <ol>
+    <li><strong>Определите четверть.</strong> Если с улицы кладка «наезжает» на раму — четверть есть; если рама видна до края проёма — нет.</li>
+    <li><strong>Измерьте ширину и высоту в трёх точках</strong> (низ/середина/верх и лево/центр/право). Для расчёта берите <em>наименьшее</em> значение.</li>
+    <li><strong>С четвертью</strong> отдельно снимите ширину в свету (между четвертями) и внутреннюю ширину проёма — для контрольной проверки.</li>
+    <li><strong>Проверьте диагонали.</strong> Разница больше 10 мм — отметьте перекос в бланке заказа.</li>
+    <li><strong>Запишите подставочный профиль</strong> (обычно 20 или 30 мм) и нужен ли подоконник/отлив — они входят в этот профиль.</li>
+  </ol>
+  <p>Подробный разбор с примерами и бланком — в <a href="/article/zamery-okon-dlya-zakaza/">замерах для заказа</a> и в <a href="/article/zamery-okon-chastye-voprosy/">частых вопросах по замерам</a>. Выбор конструкции — в <a href="/article/kak-vybrat-plastikovye-okna/">как выбрать пластиковые окна</a>, полный цикл работ — в <a href="/article/zamena-okon-polnoe-rukovodstvo/">замене окон</a>.</p>
+
+  <h2>Формула в тексте</h2>
+  <p><strong>Без четверти:</strong> ширина рамы = W − 2×Z; высота рамы = H − V − P − N, где Z — боковой зазор (15–20 мм), V — верхний зазор, P — подставочный профиль, N — нижний зазор (10–15 мм).</p>
+  <p><strong>С четвертью:</strong> ширина рамы = W<sub>свету</sub> + 2×Zahod; высота = H<sub>свету</sub> + V<sub>заход</sub> − P. Затем проверка: внутренняя ширина − ширина рамы ≥ 40 мм (по 20 мм на сторону).</p>
+  <p>Типовой пример без четверти: проём 1500×1450, Z=20, V=20, P=30, N=10 → рама <strong>1460×1390 мм</strong>. С четвертью: свет 1400×1400, заход 25, P=30 → рама <strong>1450×1395 мм</strong> при внутренней ширине 1500.</p>
+
+  <h2>Частые ошибки</h2>
+  <ul>
+    <li>Измерили один раз по центру — внизу проём уже, рама не вошла.</li>
+    <li>Не заметили четверть и посчитали как гладкий проём — ошибка на 40–60 мм.</li>
+    <li>Забыли вычесть подставочный профиль — окно выше проёма на 20–30 мм.</li>
+    <li>Поставили зазор «впритык» — некуда выставлять по уровню и компенсировать расширение ПВХ.</li>
+    <li>Проигнорировали перекос диагоналей — откосы получаются разной ширины.</li>
+  </ul>
+  <p>Смету на замену окон и сопутствующие работы удобно собрать в <a href="/calc/smeta-remonta/">калькуляторе сметы ремонта</a>.</p>
+
+  <h2>Частые вопросы</h2>
+  <h3>Как снять размеры окна?</h3>
+  <p>Снимают не «окно», а проём: ширину и высоту в нескольких точках, берут минимум, определяют четверть и подставляют зазоры в калькулятор. Готовый размер рамы — то, что указывают в заказе ПВХ-конструкции.</p>
+
+  <h3>Чем размер окна отличается от размера проёма?</h3>
+  <p>Проём — отверстие в стене. Размер окна (габарит рамы) меньше проёма без четверти на монтажные швы и профиль снизу, а с четвертью — шире отверстия в свету за счёт захода за четверть, но всё равно уже внутренней ширины проёма.</p>
+
+  <h3>Как считать с четвертями и без?</h3>
+  <p>Без четверти из проёма вычитают зазоры. С четвертью к размеру в свету прибавляют заход рамы за четверть (обычно 20–30 мм на сторону) и обязательно проверяют, что рама проходит во внутренний проём с запасом на пену.</p>
+
+  <h3>Нужны ли доборные профили?</h3>
+  <p>Если по расчёту шов получается больше обычных 15–20 мм на сторону или рама «гуляет» в широком проёме, монтажники ставят доборы и расширители. Калькулятор предупреждает, когда запас при четверти слишком мал или проём подозрительно узкий (меньше 400 мм) — такие случаи лучше согласовать с замерщиком на месте.</p>
+</section>
+
+<script>
+DomCalc.register('razmer-okna', function (v, f) {
+  var W = v.shirina || 0;
+  var H = v.vysota || 0;
+  if (W <= 0 || H <= 0) {
+    return f.note('Введите ширину и высоту проёма в самом узком месте.');
+  }
+
+  var withQ = (v.chetvert === 'da');
+  var zazor = (v.zazor > 0) ? v.zazor : 20;
+  var zahod = (v.zahod > 0) ? v.zahod : 25;
+  var verh = (v.verh > 0) ? v.verh : 20;
+  var profil = (v.profil >= 0) ? v.profil : 30;
+  var niz = (v.niz >= 0) ? v.niz : 10;
+  var vnutr = v.vnutr || 0;
+
+  var fw, fh, modeNote;
+  if (withQ) {
+    fw = W + 2 * zahod;
+    fh = H + verh - profil;
+    modeNote = 'с четвертью: +2×заход ' + zahod + ' мм, сверху +' + verh + ' мм, −профиль ' + profil + ' мм';
+  } else {
+    fw = W - 2 * zazor;
+    fh = H - verh - profil - niz;
+    modeNote = 'без четверти: −2×зазор ' + zazor + ' мм, −верх ' + verh + ', −профиль ' + profil + ', −низ ' + niz;
+  }
+
+  if (fw <= 0 || fh <= 0) {
+    return f.note('Проверьте зазоры и профиль: размер рамы получился неположительным.');
+  }
+
+  fw = Math.round(fw);
+  fh = Math.round(fh);
+
+  var out = f.total('Габарит рамы', fw + ' × ' + fh + ' мм',
+    (fw / 10).toFixed(1).replace('.0', '') + ' × ' + (fh / 10).toFixed(1).replace('.0', '') + ' см · ширина × высота');
+
+  var trows = [];
+  trows.push(f.row('Ширина рамы', fw + ' мм', (fw / 10) + ' см'));
+  trows.push(f.row('Высота рамы', fh + ' мм', (fh / 10) + ' см'));
+  trows.push(f.row('Формула', withQ ? 'С четвертью' : 'Без четверти', modeNote));
+
+  var warns = [];
+
+  if (W < 400 || H < 400) {
+    warns.push('Проём меньше 400 мм по одной из сторон — нетипичный размер, согласуйте с замерщиком (возможны доборные профили или нестандартная конструкция).');
+  }
+
+  if (withQ && vnutr > 0) {
+    var slack = vnutr - fw;
+    if (slack < 40) {
+      warns.push('⚠ Рама шире внутреннего проёма или впритык (запас ' + Math.round(slack) + ' мм на два зазора). Уменьшите заход за четверть или подрубите проём.');
+    } else {
+      trows.push(f.row('Контроль к внутреннему проёму', Math.round(slack) + ' мм',
+        Math.round(slack / 2) + ' мм на сторону — норма'));
+    }
+  }
+
+  var d1 = v.diag1 || 0, d2 = v.diag2 || 0;
+  if (d1 > 0 && d2 > 0) {
+    var ddiff = Math.abs(d1 - d2);
+    trows.push(f.row('Разница диагоналей', Math.round(ddiff) + ' мм',
+      ddiff > 10 ? 'проём перекошен' : 'в пределах нормы'));
+    if (ddiff > 10) {
+      warns.push('Разница диагоналей больше 10 мм — проём перекошен. Окно ставят по уровню, расхождение уходит в шов и откосы переменной ширины.');
+    }
+  }
+
+  // Широкий шов без четверти → намёк на доборы
+  if (!withQ) {
+    var sideSeam = zazor;
+    if (sideSeam > 25) {
+      warns.push('Боковой зазор больше 25 мм — возможно, понадобятся доборные (расширительные) профили, чтобы шов не был из одной пены.');
+    }
+  }
+
+  if (v.podokonnik) {
+    trows.push(f.row('Подоконник / отлив', 'через подставочный профиль ' + profil + ' мм',
+      'высота рамы уже учитывает профиль; длину подоконника берут по проёму + заходы в откосы 30–50 мм'));
+  }
+
+  out += f.table(trows, 'Как получилось');
+
+  if (warns.length) {
+    for (var i = 0; i < warns.length; i++) {
+      out += f.note(warns[i]);
+    }
+  } else {
+    out += f.note('Размер рамы — ориентир для заказа. Перед договором сверьте цифры с бланком замерщика: расхождение больше 5–10 мм — повод переспросить.');
+  }
+
+  return out;
+});
+</script>
