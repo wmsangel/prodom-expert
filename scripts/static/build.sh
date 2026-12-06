@@ -45,6 +45,17 @@ done <<< "$PATHS
 $CALCS
 /search.php"
 
+# 2b) Пагинация категорий (/category/<рубрика>/page/N/): ссылки берём из уже собранных страниц рубрик.
+for cf in "$OUT"/category/*/index.html; do
+  [ -f "$cf" ] || continue
+  for pg in $(grep -oE '/category/[a-z0-9-]+/page/[0-9]+/' "$cf" | sort -u); do
+    mkdir -p "$OUT$pg"; fetch "$pg" "$OUT${pg}index.html"
+  done
+done
+# 2c) RSS-лента и манифест (на них ссылается <head> каждой страницы)
+fetch "/rss.php" "$OUT/rss.php"
+cp site.webmanifest "$OUT/" 2>/dev/null || true
+
 # 3) Статика: assets, favicon, ads.txt (ads.txt пустой — AdSense снят 21.11.2026)
 cp -R assets "$OUT/assets"
 cp favicon.ico ads.txt "$OUT/" 2>/dev/null || true

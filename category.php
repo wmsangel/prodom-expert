@@ -196,13 +196,13 @@ include __DIR__ . '/includes/header.php';
           <?php if ($totalPages > 1): ?>
           <nav aria-label="Навигация по страницам" style="display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
             <?php if ($currentPage > 1): ?>
-            <a href="/category/<?= $catSlug ?>/page/<?= $currentPage - 1 ?>/" aria-label="Предыдущая страница" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius);background:var(--white);color:var(--text);border:1px solid var(--border);font-size:1.1rem;text-decoration:none;transition:all var(--transition);">‹</a>
+            <a href="/category/<?= $catSlug ?>/<?= ($currentPage - 1) > 1 ? 'page/' . ($currentPage - 1) . '/' : '' ?>" aria-label="Предыдущая страница" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius);background:var(--white);color:var(--text);border:1px solid var(--border);font-size:1.1rem;text-decoration:none;transition:all var(--transition);">‹</a>
             <?php endif; ?>
             <?php for ($p = 1; $p <= $totalPages; $p++): ?>
-            <a href="/category/<?= $catSlug ?>/page/<?= $p ?>/" <?= $p === $currentPage ? 'aria-current="page"' : '' ?> style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius);background:<?= $p === $currentPage ? 'var(--brick)' : 'var(--white)' ?>;color:<?= $p === $currentPage ? 'var(--white)' : 'var(--text)' ?>;border:1px solid <?= $p === $currentPage ? 'var(--brick)' : 'var(--border)' ?>;font-size:0.9rem;font-weight:<?= $p === $currentPage ? '600' : '400' ?>;text-decoration:none;"><?= $p ?></a>
+            <a href="/category/<?= $catSlug ?>/<?= $p > 1 ? 'page/' . $p . '/' : '' ?>" <?= $p === $currentPage ? 'aria-current="page"' : '' ?> style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius);background:<?= $p === $currentPage ? 'var(--brick)' : 'var(--white)' ?>;color:<?= $p === $currentPage ? 'var(--white)' : 'var(--text)' ?>;border:1px solid <?= $p === $currentPage ? 'var(--brick)' : 'var(--border)' ?>;font-size:0.9rem;font-weight:<?= $p === $currentPage ? '600' : '400' ?>;text-decoration:none;"><?= $p ?></a>
             <?php endfor; ?>
             <?php if ($currentPage < $totalPages): ?>
-            <a href="/category/<?= $catSlug ?>/page/<?= $currentPage + 1 ?>/" aria-label="Следующая страница" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius);background:var(--white);color:var(--text);border:1px solid var(--border);font-size:1.1rem;text-decoration:none;">›</a>
+            <a href="/category/<?= $catSlug ?>/<?= ($currentPage + 1) > 1 ? 'page/' . ($currentPage + 1) . '/' : '' ?>" aria-label="Следующая страница" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius);background:var(--white);color:var(--text);border:1px solid var(--border);font-size:1.1rem;text-decoration:none;">›</a>
             <?php endif; ?>
           </nav>
           <?php endif; ?>
