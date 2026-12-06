@@ -1,7 +1,7 @@
 # HANDOFF — prodom-expert (ДомЭксперт)
 
 Передача между сессиями. Новая сессия без старого чата продолжает по этому файлу, `CLAUDE.md`, `ROADMAP.md`.
-Обновлять в конце каждого хода, где что-то поменялось. Последнее обновление: **03.12.2026** (06.12, приёмка Cursor).
+Обновлять в конце каждого хода, где что-то поменялось. Последнее обновление: **03.12.2026** (06.12, ветки Cursor слиты).
 Секреты здесь не хранятся — только где они лежат.
 
 ## 1. Что это
@@ -31,7 +31,7 @@
 - Подробно: память `prodom-search-after-move` (и `prodom-com-migration`).
 
 ## 4. Что в работе и на какие даты (CRM, домен prodom-expert.ru)
-Открытых задач 7. Полный список — `ROADMAP.md` (метки `<!-- crm:… -->`), CRM — `python3 ~/Sites/izn.project.stats/crm_push.py list --text-prefix "" --domain prodom-expert.ru`.
+Открытых задач 8. Полный список — `ROADMAP.md` (метки `<!-- crm:… -->`), CRM — `python3 ~/Sites/izn.project.stats/crm_push.py list --text-prefix "" --domain prodom-expert.ru`.
 | Срок | Что | Заметка |
 |---|---|---|
 | 10.12 | Категорийные диплинки в Admitad (`0mwc44u8m9`) | нужна карта «калькулятор → категория магазина»; **в кабинете Admitad сначала проверить переключатель Ad Space = ProdomExpert** (по умолчанию стоял costtrek.com) |
@@ -108,6 +108,6 @@
 Результат проверяет сессия (сборка, диф только в ожидаемых файлах, выборочно страницы), мерж и деплой — после «да» владельца. После сборки всегда `git checkout -- scripts/static/functions/go/offers.js`.
 
 ## 11. Приёмка Cursor (06.12) и правила работы с ветками
-- Ветки `cursor/glossary-expand`, `cursor/seo-titles`, `cursor/calc-razmer-okna`, `cursor/audit-dist` проверены (диф, `php -l`, `node --check`, примеры формул), **не слиты** — мерж только после «да» владельца; основная папка стоит на `main`, ветки смотреть в отдельных `git worktree`.
+- Ветки `cursor/glossary-expand`, `cursor/seo-titles`, `cursor/calc-razmer-okna`, `cursor/audit-dist` проверены и **слиты в main 06.12 по «да» владельца** (мерж-коммиты 978b68e…b15fe15, на проде проверены); сами ветки не удалены (удаление — только по «да»). Для новых веток Cursor — тот же порядок: проверка → «да» → мерж; основная папка стоит на `main`, ветки смотреть в отдельных `git worktree`.
 - Коммитить только поимённо названные файлы (никаких `git add -A`/`git add .`); перед коммитом `git status --short`; `.gitignore` содержит `node_modules` без слэша. После сборки: `git checkout -- scripts/static/functions/go/offers.js`.
 - Аудит Cursor (`cursor/audit-dist:docs/audit-dist-2026-12.md`): исправлено пагинация/RSS/манифест; осталось — title >60 у хабов и 5 калькуляторов, короткие meta description у 29 страниц, label у 31 embed, CSP нет (рекомендация в отчёте).
