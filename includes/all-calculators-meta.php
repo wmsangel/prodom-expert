@@ -188,6 +188,16 @@ function domexpert_all_calculators_meta(): array
                      'kuhonnyy-fartuk-plitka-skinali', 'gidroizolyatsiya-vannoy',
                      'remont-vannoy-komnaty-s-nulya-gid'],
     ],
+    'uteplenie-pola-lodzhii' => [
+      'group'    => 'materialy',
+      'title'    => 'Калькулятор утепления пола лоджии: толщина и материалы',
+      'h1'       => 'Расчёт утепления пола лоджии и балкона',
+      'desc'     => 'Сколько утеплителя нужно на пол лоджии или балкона: плиты XPS, пенопласт или минвата по толщине, плюс лаги и OSB или стяжка. Сопротивление теплопередаче слоя.',
+      'lead'     => 'Задаёте размеры лоджии, утеплитель и толщину — получаете плиты, R слоя и материалы под сухой пол или стяжку.',
+      'level'    => 'простой',
+      'related'  => ['uteplenie-lodzhii', 'pol-na-balkone-i-lodzhii', 'holodnoe-i-teploe-osteklenie-balkona',
+                     'dizayn-balkona-kak-komnaty', 'zamena-balkonnogo-bloka-uteplenie'],
+    ],
     'styazhka' => [
       'group'    => 'materialy',
       'title'    => 'Калькулятор стяжки и штукатурки: объём смеси и мешки',

@@ -1,0 +1,149 @@
+<form class="calc" data-calc="uteplenie-pola-lodzhii">
+  <fieldset>
+    <legend>Лоджия</legend>
+    <div class="calc-fields">
+      <div class="calc-field">
+        <label for="up-dlina">Длина, м</label>
+        <input type="number" id="up-dlina" name="dlina" value="3" min="0.5" max="20" step="0.1" inputmode="decimal">
+      </div>
+      <div class="calc-field">
+        <label for="up-shirina">Ширина, м</label>
+        <input type="number" id="up-shirina" name="shirina" value="1.2" min="0.5" max="6" step="0.1" inputmode="decimal">
+        <span class="calc-field-hint">Лоджия обычно 3×1,2 м, балкон — 3×0,8–1 м</span>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Утеплитель и пол</legend>
+    <div class="calc-fields">
+      <div class="calc-field">
+        <label for="up-tip">Утеплитель</label>
+        <select id="up-tip" name="tip">
+          <option value="xps" selected>XPS (экструдированный пенополистирол)</option>
+          <option value="pps">Пенопласт ПСБ-С25</option>
+          <option value="mv">Минеральная вата (плотные плиты)</option>
+        </select>
+        <span class="calc-field-hint">Минвату кладут только между лагами, с пароизоляцией</span>
+      </div>
+      <div class="calc-field">
+        <label for="up-tolshchina">Толщина утеплителя, мм</label>
+        <input type="number" id="up-tolshchina" name="tolshchina" value="100" min="20" max="300" step="10" inputmode="numeric">
+        <span class="calc-field-hint">Для остеклённой лоджии обычно 50–150 мм</span>
+      </div>
+      <div class="calc-field">
+        <label for="up-pol">Финишное основание пола</label>
+        <select id="up-pol" name="pol">
+          <option value="lagi" selected>Сухой пол: лаги + OSB</option>
+          <option value="styazhka">Стяжка по утеплителю</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label for="up-styazhka-mm">Толщина стяжки, мм</label>
+        <input type="number" id="up-styazhka-mm" name="styazhkaMm" value="50" min="30" max="100" step="5" inputmode="numeric">
+        <span class="calc-field-hint">Только для варианта «стяжка»</span>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Цена (необязательно)</legend>
+    <div class="calc-fields">
+      <div class="calc-field">
+        <label for="up-cena">Утеплитель, ₽ за м² выбранной толщины</label>
+        <input type="number" id="up-cena" name="cena" value="0" min="0" max="20000" step="10" inputmode="numeric">
+        <span class="calc-field-hint">0 — если стоимость не нужна</span>
+      </div>
+    </div>
+  </fieldset>
+</form>
+
+<div class="calc-result" data-calc-result="uteplenie-pola-lodzhii" role="status" aria-live="polite"></div>
+
+<section class="calc-article">
+  <h2>Что считает калькулятор</h2>
+  <p>По длине и ширине лоджии калькулятор считает площадь пола, объём и число плит утеплителя выбранной толщины с запасом 10%, сопротивление теплопередаче слоя (R), а затем материалы под выбранное основание: для сухого пола — лаги, листы OSB, пароизоляцию и демпферную ленту, для стяжки — сухую смесь, плёнку и армосетку. Цифры — ориентир для закупки и черновой сметы, а не проект.</p>
+
+  <table>
+    <thead><tr><th>Утеплитель</th><th>λ, Вт/(м·К)</th><th>Плита</th><th>Где применяют</th></tr></thead>
+    <tbody>
+      <tr><td>XPS</td><td>≈ 0,034</td><td>1180 × 580 мм</td><td>под стяжку и под лаги, не боится влаги</td></tr>
+      <tr><td>Пенопласт ПСБ-С25</td><td>≈ 0,040</td><td>1000 × 1000 мм</td><td>бюджетный вариант, нужна защита от грызунов</td></tr>
+      <tr><td>Минвата (плиты)</td><td>≈ 0,040</td><td>1000 × 600 мм</td><td>только между лагами, с пароизоляцией</td></tr>
+    </tbody>
+  </table>
+  <p>Сопротивление теплопередаче слоя считается как <strong>R = толщина (м) / λ</strong>. Например, 100 мм XPS дают R ≈ 2,9 м²·К/Вт. Это только слой утеплителя, без плиты перекрытия и отделки: для разных регионов нормативы отличаются, поэтому цифру нужно сверить с проектом.</p>
+
+  <h2>Как утепляют пол лоджии</h2>
+  <ul>
+    <li><strong>Сначала гидроизоляция и ровное основание.</strong> Плиту очищают, трещины заделывают, при необходимости грунтуют; по плите кладут плёнку или обмазочную гидроизоляцию.</li>
+    <li><strong>Сухой пол.</strong> Лаги по периметру и через 400–600 мм, между ними — утеплитель, сверху пароизоляция и OSB от 18–22 мм. Быстро и легко для плиты, но поднимает пол на толщину утеплителя и листа.</li>
+    <li><strong>Стяжка.</strong> XPS или другой жёсткий утеплитель, плёнка, армосетка и цементно-песчаная стяжка 40–60 мм. Тяжелее: 50 мм стяжки — около 95 кг на м², проверьте нагрузку на плиту.</li>
+    <li><strong>Стыки и периметр.</strong> Швы между плитами проклеивают скотчем, у стен кладут демпферную ленту, чтобы не было мостиков холода.</li>
+    <li><strong>Остекление.</strong> Утеплять пол имеет смысл вместе с остеклением и утеплением стен; одна из статей ниже объясняет, чем холодное остекление отличается от тёплого.</li>
+  </ul>
+  <p>Подробнее — в статьях <a href="/article/uteplenie-lodzhii/">утепление лоджии</a>, <a href="/article/pol-na-balkone-i-lodzhii/">пол на балконе и лоджии</a> и <a href="/article/holodnoe-i-teploe-osteklenie-balkona/">холодное и тёплое остекление балкона</a>. Толщину утеплителя для стен и потолка считает <a href="/calc/uteplitel-tolshchina/">калькулятор толщины утеплителя</a>, стяжку — <a href="/calc/styazhka/">калькулятор стяжки</a>, общую смету — <a href="/calc/smeta-remonta/">смета на ремонт</a>.</p>
+
+  <h2>Частые вопросы</h2>
+  <h3>Какой утеплитель выбрать для пола лоджии?</h3>
+  <p>Под стяжку берут XPS: он жёсткий и не впитывает влагу. Между лагами подходит минвата, но с пароизоляцией и аккуратным монтажом. Пенопласт самый дешёвый, но хуже по прочности и требует защиты от грызунов.</p>
+  <h3>Какой толщины утеплять пол лоджии?</h3>
+  <p>Для остеклённой лоджии обычно хватает 50–100 мм XPS, а для более северных регионов — до 150 мм. Чем больше толщина, тем выше пол: учитывайте порог и дверь на лоджию.</p>
+  <h3>Выдержит ли плита перекрытия стяжку?</h3>
+  <p>Стяжка 50 мм весит около 95 кг на м², то есть для лоджии 3,6 м² это около 340 кг. Сухой пол на лагах заметно легче, поэтому для старых плит его чаще предпочитают. Точную допустимую нагрузку подскажет проектная организация.</p>
+</section>
+
+<script>
+DomCalc.register('uteplenie-pola-lodzhii', function (v, f) {
+  var L = v.dlina || 0, Wd = v.shirina || 0;
+  if (L <= 0 || Wd <= 0) { return f.note('Укажите длину и ширину лоджии — расчёт идёт от площади.'); }
+
+  var area = L * Wd;
+  var tip = v.tip || 'xps';
+  var d = (v.tolshchina > 0 ? v.tolshchina : 100);          // мм
+  var lambda = { xps: 0.034, pps: 0.040, mv: 0.040 }[tip] || 0.034;
+  var plate = { xps: 1.18 * 0.58, pps: 1.0 * 1.0, mv: 1.0 * 0.6 }[tip] || 0.68;
+  var reserve = 1.10;
+
+  var volume = area * (d / 1000) * reserve;                // м³ с запасом
+  var plates = Math.ceil(area * reserve / plate);
+  var R = (d / 1000) / lambda;
+
+  var tipName = { xps: 'XPS', pps: 'Пенопласт', mv: 'Минвата' }[tip] || 'Утеплитель';
+  var out = f.total('Утеплитель, ' + tipName + ' ' + d + ' мм', f.num(volume, 2) + ' м³',
+    plates + ' плит, площадь пола ' + f.num(area, 1) + ' м², с запасом 10%');
+
+  var rows = [];
+  rows.push(f.row('Площадь пола', f.num(area, 1) + ' м²', f.num(L, 1) + ' × ' + f.num(Wd, 1) + ' м'));
+  rows.push(f.row('Утеплитель', plates + ' плит', f.num(volume, 2) + ' м³, слой ' + d + ' мм'));
+  rows.push(f.row('R слоя утеплителя', f.num(R, 1) + ' м²·К/Вт', 'толщина / λ ' + lambda + ', без плиты и отделки'));
+
+  var perim = 2 * (L + Wd);
+  rows.push(f.row('Демпферная лента', f.num(perim, 1) + ' пог. м', 'по периметру у стен'));
+
+  if (v.pol === 'styazhka') {
+    var sm = (v.styazhkaMm > 0 ? v.styazhkaMm : 50);
+    var kg = area * sm * 1.9 * reserve;                    // ≈1,9 кг/м² на 1 мм слоя
+    var bags = Math.ceil(kg / 25);
+    rows.push(f.row('Стяжка (сухая смесь)', f.num(kg, 0) + ' кг', '≈ ' + bags + ' мешков по 25 кг, слой ' + sm + ' мм'));
+    rows.push(f.row('Нагрузка стяжки', f.num(area * sm * 1.9, 0) + ' кг', 'без утеплителя и отделки — сверьте с плитой'));
+    rows.push(f.row('Плёнка и армосетка', f.num(area * 1.15, 1) + ' м²', 'плёнка с нахлёстом 15%, сетка по площади'));
+  } else {
+    var step = 0.5;
+    var nLagi = Math.ceil(Wd / step) + 1;
+    var lagiM = nLagi * L;
+    var osb = Math.ceil(area * reserve / 3.125);
+    rows.push(f.row('Лаги (брус по толщине утеплителя)', f.num(lagiM, 1) + ' пог. м', nLagi + ' лаги вдоль, шаг 500 мм, сечение ' + d + ' мм'));
+    rows.push(f.row('OSB 22 мм', osb + ' лист.', '2500 × 1250 мм, с запасом 10%'));
+    rows.push(f.row('Пароизоляция', f.num(area * 1.15, 1) + ' м²', 'нахлёст 15%, швы проклеить'));
+  }
+
+  if (v.cena > 0) {
+    rows.push(f.row('Стоимость утеплителя', f.money(area * reserve * v.cena), 'без остальных материалов и работ'));
+  }
+
+  out += f.table(rows, 'Как получилось');
+  out += f.note('Расчёт — ориентир для закупки. Нагрузку на плиту и нужное сопротивление теплопередаче уточняйте в проекте; при толстом слое учитывайте высоту порога.');
+  return out;
+});
+</script>
