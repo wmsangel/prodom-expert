@@ -1,0 +1,152 @@
+<form class="calc" data-calc="zamena-provodki">
+  <fieldset>
+    <legend>Квартира</legend>
+    <div class="calc-fields">
+      <div class="calc-field">
+        <label for="zp-ploshchad">Площадь квартиры, м²</label>
+        <input type="number" id="zp-ploshchad" name="ploshchad" value="40" min="12" max="300" step="1" inputmode="decimal">
+      </div>
+      <div class="calc-field">
+        <label for="zp-komnaty">Жилых комнат</label>
+        <input type="number" id="zp-komnaty" name="komnaty" value="1" min="0" max="8" step="1" inputmode="numeric">
+        <span class="calc-field-hint">Студия — 0 или 1</span>
+      </div>
+      <div class="calc-field">
+        <label for="zp-rozetki">Розеток</label>
+        <input type="number" id="zp-rozetki" name="rozetki" value="25" min="4" max="200" step="1" inputmode="numeric">
+        <span class="calc-field-hint">Каждое посадочное место в двойной рамке считается отдельно</span>
+      </div>
+      <div class="calc-field">
+        <label for="zp-svet">Точек света (светильников)</label>
+        <input type="number" id="zp-svet" name="svet" value="8" min="1" max="120" step="1" inputmode="numeric">
+      </div>
+      <div class="calc-field">
+        <label for="zp-vykl">Выключателей</label>
+        <input type="number" id="zp-vykl" name="vykl" value="6" min="1" max="60" step="1" inputmode="numeric">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Мощные приборы (отдельная линия на каждый)</legend>
+    <div class="calc-fields">
+      <div class="calc-field calc-field--checkbox">
+        <input type="checkbox" id="zp-varka" name="varka" checked>
+        <label for="zp-varka">Электрическая варочная панель</label>
+      </div>
+      <div class="calc-field calc-field--checkbox">
+        <input type="checkbox" id="zp-duhovka" name="duhovka" checked>
+        <label for="zp-duhovka">Духовой шкаф</label>
+      </div>
+      <div class="calc-field calc-field--checkbox">
+        <input type="checkbox" id="zp-stiralka" name="stiralka" checked>
+        <label for="zp-stiralka">Стиральная машина</label>
+      </div>
+      <div class="calc-field calc-field--checkbox">
+        <input type="checkbox" id="zp-posudomoyka" name="posudomoyka">
+        <label for="zp-posudomoyka">Посудомоечная машина</label>
+      </div>
+      <div class="calc-field calc-field--checkbox">
+        <input type="checkbox" id="zp-boyler" name="boyler">
+        <label for="zp-boyler">Водонагреватель</label>
+      </div>
+      <div class="calc-field calc-field--checkbox">
+        <input type="checkbox" id="zp-konder" name="konder">
+        <label for="zp-konder">Кондиционер</label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Прокладка и цена (необязательно)</legend>
+    <div class="calc-fields">
+      <div class="calc-field">
+        <label for="zp-shtroby">Какая часть трасс идёт в штробах, %</label>
+        <input type="number" id="zp-shtroby" name="shtroby" value="35" min="0" max="100" step="5" inputmode="numeric">
+        <span class="calc-field-hint">Остальное — по полу в стяжке или за потолком</span>
+      </div>
+      <div class="calc-field">
+        <label for="zp-cena">Цена работы за одну точку, ₽</label>
+        <input type="number" id="zp-cena" name="cena" value="0" min="0" max="20000" step="50" inputmode="numeric">
+        <span class="calc-field-hint">Из прайса вашего электрика; 0 — не считать</span>
+      </div>
+    </div>
+  </fieldset>
+</form>
+
+<div class="calc-result" data-calc-result="zamena-provodki" role="status" aria-live="polite"></div>
+
+<section class="calc-article">
+  <h2>Что считает калькулятор замены проводки</h2>
+  <p>Калькулятор отвечает на первый вопрос перед ремонтом: сколько кабеля, подрозетников и автоматов купить, чтобы заменить электропроводку в квартире целиком. Вы задаёте площадь, число комнат, розеток, светильников и выключателей и отмечаете мощные приборы. На выходе — метраж медного кабеля по трём сечениям с запасом, число подрозетников и распределительных точек, длина штроб и состав щитка.</p>
+  <p>Пример для однокомнатной квартиры 40 м² (25 розеток, 8 светильников, 6 выключателей, варочная панель, духовка и стиральная машина): около 75 м кабеля 3×1,5, около 155 м кабеля 3×2,5 и около 12 м кабеля 3×6, 31 подрозетник. Это ориентир для закупки и разговора с мастером, а не проект: точный метраж даёт только схема с привязкой к стенам.</p>
+
+  <h2>Как считается</h2>
+  <ul>
+    <li><strong>Освещение, 3×1,5 мм².</strong> Спуск и участок до каждого светильника и выключателя плюс ввод линии от щитка. Автомат 10 А на группу.</li>
+    <li><strong>Розетки, 3×2,5 мм².</strong> Участок между соседними розетками плюс подводка каждой группы от щитка. На группу берётся не больше 8 розеток. Автомат 16 А.</li>
+    <li><strong>Мощные приборы.</strong> Варочная панель — отдельный кабель 3×6 мм², духовка, водонагреватель, стиральная, посудомоечная машина и кондиционер — отдельные линии 3×2,5 мм².</li>
+    <li><strong>Длина подводки от щитка</strong> зависит от площади: чем больше квартира, тем длиннее трассы.</li>
+    <li><strong>Запас 15%</strong> на подключение, обход углов и обрезки.</li>
+  </ul>
+
+  <h2>Порядок замены проводки в квартире</h2>
+  <ol>
+    <li>Нарисуйте план с мебелью и отметьте розетки, выключатели и свет.</li>
+    <li>Разбейте точки на группы и подберите защиту — поможет <a href="/calc/moshchnost-i-gruppy/">калькулятор мощности и групп</a>.</li>
+    <li>Проверьте сечение для длинных и нагруженных линий в <a href="/calc/sechenie-kabelya/">калькуляторе сечения кабеля</a>.</li>
+    <li>Разметьте трассы только по горизонтали и вертикали, затем штробите: <a href="/article/shtroblenie-bez-pyli/">как штробить без пыли</a>.</li>
+    <li>Проложите кабель, установите <a href="/slovar/podrozetnik/">подрозетники</a>, соберите щиток и до заделки штроб проверьте линии.</li>
+  </ol>
+  <p>Когда менять проводку целиком, а когда хватит частичной замены, разобрано в статье <a href="/article/zamena-provodki-v-kvartire/">замена электропроводки в квартире</a>. Для дома есть отдельный материал — <a href="/article/zamena-provodki-v-chastnom-dome/">замена проводки в частном доме</a>.</p>
+
+  <h2>Частые вопросы</h2>
+  <h3>Сколько кабеля нужно на замену проводки в однокомнатной квартире?</h3>
+  <p>Для квартиры 35–45 м² обычно уходит 220–300 м кабеля всех сечений: примерно треть на освещение и большая часть на розетки. Количество сильнее зависит от числа розеток и приборов, чем от площади.</p>
+  <h3>Сколько кабеля нужно на двухкомнатную квартиру?</h3>
+  <p>Задайте 50–60 м², две комнаты и своё число точек. Как правило, получается в полтора раза больше, чем для однокомнатной: растёт и число розеток, и длина подводок.</p>
+  <h3>Какой кабель брать для квартиры?</h3>
+  <p>Медный трёхжильный ВВГнг(А)-LS или NYM: 1,5 мм² на свет, 2,5 мм² на розетки, 6 мм² на варочную панель. Сечение конкретной линии проверяйте по мощности прибора и его инструкции.</p>
+  <h3>Сколько стоит замена проводки?</h3>
+  <p>Электрики чаще всего считают по точкам: розетка, выключатель, вывод света. Впишите цену точки из прайса своего мастера — калькулятор умножит её на число точек. Материалы, щиток и штробление в разных прайсах считают отдельно или включают в точку, это стоит уточнить заранее.</p>
+  <h3>Можно ли заменить проводку самому?</h3>
+  <p>Разметку, штробы и прокладку гофры часто делают своими руками. Сборку щитка, подключение и проверку изоляции лучше поручить электрику: ошибка здесь приводит к перегреву и пожару.</p>
+</section>
+
+<script>
+DomCalc.register('zamena-provodki', function (v, f) {
+  var S = v.ploshchad || 0, nR = Math.round(v.rozetki || 0), nS = Math.round(v.svet || 0), nV = Math.round(v.vykl || 0), nK = Math.round(v.komnaty || 0);
+  if (S <= 0 || nR <= 0 || nS <= 0) { return f.note('Укажите площадь, число розеток и точек света.'); }
+
+  var reserve = 1.15;
+  var feed = 3 + Math.sqrt(S);                    // средняя подводка от щитка, м
+  var gR = Math.max(Math.ceil(nR / 8), 1);        // розеточные группы
+  var gS = Math.max(1, Math.ceil((nK + 1) / 2));  // группы освещения
+
+  var c15 = ((nS + nV) * 4 + gS * feed) * reserve;
+  var c25 = nR * 3 + gR * feed;
+  var heavy = 0;
+  ['duhovka', 'stiralka', 'posudomoyka', 'boyler', 'konder'].forEach(function (k) { if (v[k]) { heavy++; } });
+  c25 = (c25 + heavy * (feed + 2)) * reserve;
+  var c6 = v.varka ? (feed + 1) * reserve : 0;
+
+  var boxes = nR + nV;
+  var points = nR + nV + nS;
+  var total = c15 + c25 + c6;
+  var share = Math.min(Math.max(v.shtroby || 0, 0), 100) / 100;
+  var groove = total * share;
+
+  var out = f.total('Кабель всего', f.num(total, 0) + ' м', 'медный трёхжильный, с запасом 15%');
+  var rows = [];
+  rows.push(f.row('Кабель 3×1,5 мм² (свет)', f.num(c15, 0) + ' м', gS + ' гр., автомат 10 А'));
+  rows.push(f.row('Кабель 3×2,5 мм² (розетки и техника)', f.num(c25, 0) + ' м', (gR + heavy) + ' линий, автомат 16 А'));
+  if (c6 > 0) { rows.push(f.row('Кабель 3×6 мм² (варочная панель)', f.num(c6, 0) + ' м', 'отдельная линия, обычно автомат 32 А')); }
+  rows.push(f.row('Подрозетники', boxes + ' шт.', 'под розетки и выключатели'));
+  rows.push(f.row('Отходящих линий в щитке', String(gS + gR + heavy + (v.varka ? 1 : 0)), 'плюс вводной автомат, УЗО или дифавтоматы и запас мест'));
+  rows.push(f.row('Штробы', f.num(groove, 0) + ' м', f.num(share * 100, 0) + '% трасс'));
+  if (v.cena > 0) { rows.push(f.row('Работа по точкам', f.money(points * v.cena), points + ' точек × ваша цена, без материалов')); }
+  out += f.table(rows, 'Что купить');
+  out += f.note('Это ориентир для черновой закупки. Точный метраж и защиту определяет схема электрики; щиток и подключение доверьте электрику.');
+  return out;
+});
+</script>

@@ -138,6 +138,8 @@ include __DIR__ . '/includes/header.php';
 
   function norm(s) { return (s || '').toLowerCase().replace(/ё/g, 'е').trim(); }
 
+  var searchT = null;
+
   input.addEventListener('input', function () {
     var q = norm(input.value);
     var shown = 0;
@@ -152,7 +154,11 @@ include __DIR__ . '/includes/header.php';
       sec.hidden = !any;
     });
     empty.hidden = shown !== 0;
-    if (window.duTrack && q.length >= 3) window.duTrack('glossary_search', { q: q.slice(0, 40) });
+    // Стандарт сети: текст запроса не отправляем — только длину и число найденных.
+    clearTimeout(searchT);
+    if (q.length >= 3) searchT = setTimeout(function () {
+      if (window.duTrack) window.duTrack('search', { kind: 'glossary', len: q.length, results: shown });
+    }, 1200);
   });
 })();
 </script>

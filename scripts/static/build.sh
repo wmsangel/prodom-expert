@@ -107,7 +107,7 @@ f = sys.argv[1]
 snip = '''<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
 <script src="/pagefind/pagefind-ui.js"></script>
 <div id="pagefind-search" class="container" style="margin:24px auto;max-width:880px"></div>
-<script>addEventListener("DOMContentLoaded",function(){var q=(new URLSearchParams(location.search)).get("q")||"";new PagefindUI({element:"#pagefind-search",showImages:false,showSubResults:true,translations:{placeholder:"Поиск по сайту ДомЭксперт",zero_results:"Ничего не найдено: «[SEARCH_TERM]»"}});if(q){var i=document.querySelector("#pagefind-search input");if(i){i.value=q;i.dispatchEvent(new Event("input"));}}});</script>'''
+<script>addEventListener("DOMContentLoaded",function(){var q=(new URLSearchParams(location.search)).get("q")||"";new PagefindUI({element:"#pagefind-search",showImages:false,showSubResults:true,translations:{placeholder:"Поиск по сайту ДомЭксперт",zero_results:"Ничего не найдено: «[SEARCH_TERM]»"}});var t=null;document.getElementById("pagefind-search").addEventListener("input",function(e){var n=(e.target.value||"").trim().length;clearTimeout(t);if(n<3)return;t=setTimeout(function(){var m=document.querySelector("#pagefind-search .pagefind-ui__message"),r=m&&/\\d+/.exec(m.textContent.replace(/«.*?»|:.*$/g,""));if(window.duTrack)window.duTrack("search",{kind:"site",len:n,results:r?+r[0]:0})},1500)});if(q){var i=document.querySelector("#pagefind-search input");if(i){i.value=q;i.dispatchEvent(new Event("input"));}}});</script>'''
 s = open(f, encoding='utf-8').read()
 s = s.replace('</body>', snip + '\n</body>', 1)
 open(f, 'w', encoding='utf-8').write(s)

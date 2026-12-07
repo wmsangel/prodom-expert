@@ -292,7 +292,7 @@ document.addEventListener('DOMContentLoaded', function () {
   window.duTrack = function (name, params) {
     params = params || {};
     if (params.item == null || params.item === '') {
-      params.item = params.calc || params.slug || params.dest || params.q || params.net || params.from || params.page || '';
+      params.item = params.calc || params.slug || params.dest || params.kind || params.net || params.from || params.page || '';
     }
     // Сетевой маячок без куки (b.izntools.com): шлём ВСЕГДА — согласия не требует,
     // сам отбирает стандартные ключи. Очередь — если b.js ещё не загрузился.
@@ -314,6 +314,27 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var SITE_HOST = location.hostname.replace(/^www\./, '');
+
+  // Денежный путь: партнёрский блок попал на экран (по одному событию на место за загрузку).
+  // Без этого шага не понять, не видят блок или видят и не нажимают.
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var place = en.target.getAttribute('data-placement') || 'in_article';
+        if (seen[place]) return;
+        seen[place] = true;
+        window.duTrack('affiliate_view', { item: place, placement: place, network: en.target.getAttribute('data-net') || '', page: location.pathname });
+      });
+    }, { threshold: 0.6 });
+    function watch() {
+      Array.prototype.forEach.call(document.querySelectorAll('a[rel~="sponsored"][data-go]'), function (a) { io.observe(a); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  })();
 
   // Делегированный трекинг кликов.
   document.addEventListener('click', function (e) {

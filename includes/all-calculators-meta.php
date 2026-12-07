@@ -188,6 +188,16 @@ function domexpert_all_calculators_meta(): array
                      'kuhonnyy-fartuk-plitka-skinali', 'gidroizolyatsiya-vannoy',
                      'remont-vannoy-komnaty-s-nulya-gid'],
     ],
+    'zamena-provodki' => [
+      'group'    => 'elektrika',
+      'title'    => 'Калькулятор замены проводки: сколько нужно кабеля',
+      'h1'       => 'Расчёт замены проводки в квартире',
+      'desc'     => 'Сколько кабеля, подрозетников и автоматов нужно, чтобы заменить проводку в квартире: по площади, числу розеток, светильников и приборов. Пример для однушки.',
+      'lead'     => 'Задаёте площадь, розетки, свет и мощные приборы — получаете метраж кабеля по сечениям, подрозетники, штробы и линии щитка.',
+      'level'    => 'простой',
+      'related'  => ['zamena-provodki-v-kvartire', 'proekt-elektriki-kvartiry-polnyy', 'shtroblenie-sten-pod-provodku',
+                     'shtroblenie-bez-pyli', 'zamena-provodki-v-chastnom-dome'],
+    ],
     'uteplenie-pola-lodzhii' => [
       'group'    => 'materialy',
       'title'    => 'Калькулятор утепления пола лоджии: толщина и материалы',
