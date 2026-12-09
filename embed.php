@@ -50,7 +50,7 @@ function embed_esc(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, follow">
-<title><?= embed_esc($calc['h1']) ?> — калькулятор ДомЭксперт</title>
+<title><?= embed_esc($calc['h1']) ?> — ДомЭксперт</title>
 <link rel="canonical" href="<?= embed_esc($canon) ?>">
 <base target="_blank">
 <link rel="stylesheet" href="<?= embed_esc(du_asset('/assets/css/style.css')) ?>">

@@ -11,7 +11,7 @@ $groups   = domexpert_calculator_groups();
 $allCalcs = domexpert_all_calculators_meta();
 
 $siteName  = 'ДомЭксперт';
-$pageTitle = 'Калькуляторы ремонта: смета, материалы, электрика, сантехника | ДомЭксперт';
+$pageTitle = 'Калькуляторы ремонта: смета, материалы, электрика';
 $pageDesc  = 'Бесплатные калькуляторы для ремонта квартиры: смета по этапам, стоимость за м², обои, краска, плитка, стяжка, сечение кабеля, радиаторы, бойлер и воздухообмен.';
 $pageUrl   = SITE_CANONICAL . '/calculators/';
 $ogTitle   = $pageTitle;

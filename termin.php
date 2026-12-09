@@ -68,7 +68,7 @@ foreach ($term['related_terms'] ?? [] as $s) {
 $aliasText = !empty($term['aliases']) ? ' (' . implode(', ', $term['aliases']) . ')' : '';
 // Опциональные seo_title/seo_desc в реестре термина перекрывают шаблон (для докрутки
 // под конкретный поисковый интент); без них — дефолт «X — что это такое простыми словами».
-$pageTitle = ($term['seo_title'] ?? ($term['term'] . ' — что это такое простыми словами')) . ' | ДомЭксперт';
+$pageTitle = du_page_title($term['seo_title'] ?? ($term['term'] . ' — что это такое простыми словами'));
 $pageDesc  = $term['seo_desc'] ?? $term['short'];
 $pageUrl   = du_term_url($slug);
 $ogTitle   = $pageTitle;
