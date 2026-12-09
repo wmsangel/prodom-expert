@@ -141,6 +141,9 @@ cat > "$OUT/_headers" <<'HED'
   Cache-Control: public, max-age=300, s-maxage=300
 HED
 
+# 5b) Заглушки и демо-данные (правило владельца 08.12.2026): код возврата 1 роняет сборку (set -e)
+python3 -I "$ROOT/scripts/static/check-stubs.py" "$OUT"
+
 # 6) Отчёт
 kill $SRV 2>/dev/null || true; trap - EXIT
 html=$(find "$OUT" -name '*.html' | wc -l | tr -d ' ')

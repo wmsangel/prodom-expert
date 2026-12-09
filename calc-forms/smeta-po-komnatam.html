@@ -1,0 +1,287 @@
+<style>
+.sk-rooms .calc-fields{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.sk-works{width:100%;border-collapse:collapse;font-size:.92rem}
+.sk-works th,.sk-works td{padding:.45rem .5rem;border-bottom:1px solid var(--border);vertical-align:middle;text-align:left}
+.sk-works th[scope=col]{font-weight:600;white-space:nowrap}
+.sk-works input[type=number]{width:6.5rem;padding:.35rem .5rem}
+.sk-wrap{overflow-x:auto}
+.sk-chk{white-space:nowrap}.sk-chk label{display:inline-flex;gap:.25rem;margin-right:.5rem;font-size:.85rem;align-items:center}
+.sk-chk label[hidden],.sk-rooms[hidden]{display:none}
+.sk-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.75rem 0}
+</style>
+<form class="calc" data-calc="smeta-po-komnatam">
+  <fieldset>
+    <legend>Сколько комнат считаем</legend>
+    <div class="calc-fields">
+      <div class="calc-field">
+        <label for="sk-n">Комнат и помещений</label>
+        <select id="sk-n" name="n">
+          <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+        <span class="calc-field-hint">Кухня, санузел и коридор считаются отдельно</span>
+      </div>
+      <div class="calc-field">
+        <label for="sk-zapas">Запас на непредвиденное, %</label>
+        <input type="number" id="sk-zapas" name="zapas" value="10" min="0" max="50" step="1" inputmode="numeric">
+        <span class="calc-field-hint">Добавляется к итогу; 0 — без запаса</span>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="sk-rooms" data-room="1">
+    <legend>Помещение 1</legend>
+    <div class="calc-fields">
+      <div class="calc-field"><label for="sk-nm1">Название</label><input type="text" id="sk-nm1" name="nm1" value="Гостиная" maxlength="24"></div>
+      <div class="calc-field"><label for="sk-l1">Длина, м</label><input type="number" id="sk-l1" name="l1" value="5" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-w1">Ширина, м</label><input type="number" id="sk-w1" name="w1" value="3.5" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-h1">Высота, м</label><input type="number" id="sk-h1" name="h1" value="2.7" min="2" max="5" step="0.05" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-op1">Окна и двери, м²</label><input type="number" id="sk-op1" name="op1" value="4" min="0" max="40" step="0.5" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-ro1">Розеток и выключателей, шт.</label><input type="number" id="sk-ro1" name="ro1" value="8" min="0" max="80" step="1" inputmode="numeric"></div>
+      <div class="calc-field"><label for="sk-sv1">Светильников, шт.</label><input type="number" id="sk-sv1" name="sv1" value="3" min="0" max="60" step="1" inputmode="numeric"></div>
+    </div>
+  </fieldset>
+  <fieldset class="sk-rooms" data-room="2">
+    <legend>Помещение 2</legend>
+    <div class="calc-fields">
+      <div class="calc-field"><label for="sk-nm2">Название</label><input type="text" id="sk-nm2" name="nm2" value="Кухня" maxlength="24"></div>
+      <div class="calc-field"><label for="sk-l2">Длина, м</label><input type="number" id="sk-l2" name="l2" value="3" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-w2">Ширина, м</label><input type="number" id="sk-w2" name="w2" value="3.5" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-h2">Высота, м</label><input type="number" id="sk-h2" name="h2" value="2.7" min="2" max="5" step="0.05" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-op2">Окна и двери, м²</label><input type="number" id="sk-op2" name="op2" value="2" min="0" max="40" step="0.5" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-ro2">Розеток и выключателей, шт.</label><input type="number" id="sk-ro2" name="ro2" value="8" min="0" max="80" step="1" inputmode="numeric"></div>
+      <div class="calc-field"><label for="sk-sv2">Светильников, шт.</label><input type="number" id="sk-sv2" name="sv2" value="2" min="0" max="60" step="1" inputmode="numeric"></div>
+    </div>
+  </fieldset>
+  <fieldset class="sk-rooms" data-room="3">
+    <legend>Помещение 3</legend>
+    <div class="calc-fields">
+      <div class="calc-field"><label for="sk-nm3">Название</label><input type="text" id="sk-nm3" name="nm3" value="Санузел" maxlength="24"></div>
+      <div class="calc-field"><label for="sk-l3">Длина, м</label><input type="number" id="sk-l3" name="l3" value="2" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-w3">Ширина, м</label><input type="number" id="sk-w3" name="w3" value="1.7" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-h3">Высота, м</label><input type="number" id="sk-h3" name="h3" value="2.7" min="2" max="5" step="0.05" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-op3">Окна и двери, м²</label><input type="number" id="sk-op3" name="op3" value="1" min="0" max="40" step="0.5" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-ro3">Розеток и выключателей, шт.</label><input type="number" id="sk-ro3" name="ro3" value="2" min="0" max="80" step="1" inputmode="numeric"></div>
+      <div class="calc-field"><label for="sk-sv3">Светильников, шт.</label><input type="number" id="sk-sv3" name="sv3" value="1" min="0" max="60" step="1" inputmode="numeric"></div>
+    </div>
+  </fieldset>
+  <fieldset class="sk-rooms" data-room="4" hidden>
+    <legend>Помещение 4</legend>
+    <div class="calc-fields">
+      <div class="calc-field"><label for="sk-nm4">Название</label><input type="text" id="sk-nm4" name="nm4" value="Коридор" maxlength="24"></div>
+      <div class="calc-field"><label for="sk-l4">Длина, м</label><input type="number" id="sk-l4" name="l4" value="4" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-w4">Ширина, м</label><input type="number" id="sk-w4" name="w4" value="1.2" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-h4">Высота, м</label><input type="number" id="sk-h4" name="h4" value="2.7" min="2" max="5" step="0.05" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-op4">Окна и двери, м²</label><input type="number" id="sk-op4" name="op4" value="2" min="0" max="40" step="0.5" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-ro4">Розеток и выключателей, шт.</label><input type="number" id="sk-ro4" name="ro4" value="2" min="0" max="80" step="1" inputmode="numeric"></div>
+      <div class="calc-field"><label for="sk-sv4">Светильников, шт.</label><input type="number" id="sk-sv4" name="sv4" value="2" min="0" max="60" step="1" inputmode="numeric"></div>
+    </div>
+  </fieldset>
+  <fieldset class="sk-rooms" data-room="5" hidden>
+    <legend>Помещение 5</legend>
+    <div class="calc-fields">
+      <div class="calc-field"><label for="sk-nm5">Название</label><input type="text" id="sk-nm5" name="nm5" value="Спальня" maxlength="24"></div>
+      <div class="calc-field"><label for="sk-l5">Длина, м</label><input type="number" id="sk-l5" name="l5" value="4" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-w5">Ширина, м</label><input type="number" id="sk-w5" name="w5" value="3" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-h5">Высота, м</label><input type="number" id="sk-h5" name="h5" value="2.7" min="2" max="5" step="0.05" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-op5">Окна и двери, м²</label><input type="number" id="sk-op5" name="op5" value="3" min="0" max="40" step="0.5" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-ro5">Розеток и выключателей, шт.</label><input type="number" id="sk-ro5" name="ro5" value="6" min="0" max="80" step="1" inputmode="numeric"></div>
+      <div class="calc-field"><label for="sk-sv5">Светильников, шт.</label><input type="number" id="sk-sv5" name="sv5" value="2" min="0" max="60" step="1" inputmode="numeric"></div>
+    </div>
+  </fieldset>
+  <fieldset class="sk-rooms" data-room="6" hidden>
+    <legend>Помещение 6</legend>
+    <div class="calc-fields">
+      <div class="calc-field"><label for="sk-nm6">Название</label><input type="text" id="sk-nm6" name="nm6" value="Детская" maxlength="24"></div>
+      <div class="calc-field"><label for="sk-l6">Длина, м</label><input type="number" id="sk-l6" name="l6" value="3.5" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-w6">Ширина, м</label><input type="number" id="sk-w6" name="w6" value="3" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-h6">Высота, м</label><input type="number" id="sk-h6" name="h6" value="2.7" min="2" max="5" step="0.05" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-op6">Окна и двери, м²</label><input type="number" id="sk-op6" name="op6" value="3" min="0" max="40" step="0.5" inputmode="decimal"></div>
+      <div class="calc-field"><label for="sk-ro6">Розеток и выключателей, шт.</label><input type="number" id="sk-ro6" name="ro6" value="6" min="0" max="80" step="1" inputmode="numeric"></div>
+      <div class="calc-field"><label for="sk-sv6">Светильников, шт.</label><input type="number" id="sk-sv6" name="sv6" value="2" min="0" max="60" step="1" inputmode="numeric"></div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Работы и ваши расценки</legend>
+    <p class="calc-field-hint">Впишите цены из своего прайса или сметы бригады. Пустая или нулевая цена — работа учитывается только по объёму. Отметьте комнаты, где работа нужна.</p>
+    <div class="sk-wrap"><table class="sk-works">
+      <thead><tr><th scope="col">Работа</th><th scope="col">Ед.</th><th scope="col">Работа, ₽ за ед.</th><th scope="col">Материалы, ₽ за ед.</th><th scope="col">Где делать</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Демонтаж старого покрытия пола</th><td>м² пола</td>
+          <td><input type="number" name="w1a" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Демонтаж старого покрытия пола: цена работы"></td>
+          <td><input type="number" name="w1b" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Демонтаж старого покрытия пола: цена материалов"></td>
+          <td class="sk-chk"><label data-room="1"><input type="checkbox" name="w1r1" checked aria-label="Демонтаж старого покрытия пола, помещение 1"> 1</label><label data-room="2"><input type="checkbox" name="w1r2" checked aria-label="Демонтаж старого покрытия пола, помещение 2"> 2</label><label data-room="3"><input type="checkbox" name="w1r3" checked aria-label="Демонтаж старого покрытия пола, помещение 3"> 3</label><label data-room="4" hidden><input type="checkbox" name="w1r4" checked aria-label="Демонтаж старого покрытия пола, помещение 4"> 4</label><label data-room="5" hidden><input type="checkbox" name="w1r5" checked aria-label="Демонтаж старого покрытия пола, помещение 5"> 5</label><label data-room="6" hidden><input type="checkbox" name="w1r6" checked aria-label="Демонтаж старого покрытия пола, помещение 6"> 6</label></td></tr>
+        <tr><th scope="row">Стяжка или выравнивание пола</th><td>м² пола</td>
+          <td><input type="number" name="w2a" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Стяжка или выравнивание пола: цена работы"></td>
+          <td><input type="number" name="w2b" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Стяжка или выравнивание пола: цена материалов"></td>
+          <td class="sk-chk"><label data-room="1"><input type="checkbox" name="w2r1" checked aria-label="Стяжка или выравнивание пола, помещение 1"> 1</label><label data-room="2"><input type="checkbox" name="w2r2" checked aria-label="Стяжка или выравнивание пола, помещение 2"> 2</label><label data-room="3"><input type="checkbox" name="w2r3" checked aria-label="Стяжка или выравнивание пола, помещение 3"> 3</label><label data-room="4" hidden><input type="checkbox" name="w2r4" checked aria-label="Стяжка или выравнивание пола, помещение 4"> 4</label><label data-room="5" hidden><input type="checkbox" name="w2r5" checked aria-label="Стяжка или выравнивание пола, помещение 5"> 5</label><label data-room="6" hidden><input type="checkbox" name="w2r6" checked aria-label="Стяжка или выравнивание пола, помещение 6"> 6</label></td></tr>
+        <tr><th scope="row">Укладка напольного покрытия</th><td>м² пола</td>
+          <td><input type="number" name="w3a" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Укладка напольного покрытия: цена работы"></td>
+          <td><input type="number" name="w3b" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Укладка напольного покрытия: цена материалов"></td>
+          <td class="sk-chk"><label data-room="1"><input type="checkbox" name="w3r1" checked aria-label="Укладка напольного покрытия, помещение 1"> 1</label><label data-room="2"><input type="checkbox" name="w3r2" checked aria-label="Укладка напольного покрытия, помещение 2"> 2</label><label data-room="3"><input type="checkbox" name="w3r3" checked aria-label="Укладка напольного покрытия, помещение 3"> 3</label><label data-room="4" hidden><input type="checkbox" name="w3r4" checked aria-label="Укладка напольного покрытия, помещение 4"> 4</label><label data-room="5" hidden><input type="checkbox" name="w3r5" checked aria-label="Укладка напольного покрытия, помещение 5"> 5</label><label data-room="6" hidden><input type="checkbox" name="w3r6" checked aria-label="Укладка напольного покрытия, помещение 6"> 6</label></td></tr>
+        <tr><th scope="row">Монтаж плинтуса</th><td>пог. м</td>
+          <td><input type="number" name="w4a" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Монтаж плинтуса: цена работы"></td>
+          <td><input type="number" name="w4b" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Монтаж плинтуса: цена материалов"></td>
+          <td class="sk-chk"><label data-room="1"><input type="checkbox" name="w4r1" checked aria-label="Монтаж плинтуса, помещение 1"> 1</label><label data-room="2"><input type="checkbox" name="w4r2" checked aria-label="Монтаж плинтуса, помещение 2"> 2</label><label data-room="3"><input type="checkbox" name="w4r3" checked aria-label="Монтаж плинтуса, помещение 3"> 3</label><label data-room="4" hidden><input type="checkbox" name="w4r4" checked aria-label="Монтаж плинтуса, помещение 4"> 4</label><label data-room="5" hidden><input type="checkbox" name="w4r5" checked aria-label="Монтаж плинтуса, помещение 5"> 5</label><label data-room="6" hidden><input type="checkbox" name="w4r6" checked aria-label="Монтаж плинтуса, помещение 6"> 6</label></td></tr>
+        <tr><th scope="row">Подготовка стен: штукатурка, шпаклёвка</th><td>м² стен</td>
+          <td><input type="number" name="w5a" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Подготовка стен: штукатурка, шпаклёвка: цена работы"></td>
+          <td><input type="number" name="w5b" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Подготовка стен: штукатурка, шпаклёвка: цена материалов"></td>
+          <td class="sk-chk"><label data-room="1"><input type="checkbox" name="w5r1" checked aria-label="Подготовка стен: штукатурка, шпаклёвка, помещение 1"> 1</label><label data-room="2"><input type="checkbox" name="w5r2" checked aria-label="Подготовка стен: штукатурка, шпаклёвка, помещение 2"> 2</label><label data-room="3"><input type="checkbox" name="w5r3" checked aria-label="Подготовка стен: штукатурка, шпаклёвка, помещение 3"> 3</label><label data-room="4" hidden><input type="checkbox" name="w5r4" checked aria-label="Подготовка стен: штукатурка, шпаклёвка, помещение 4"> 4</label><label data-room="5" hidden><input type="checkbox" name="w5r5" checked aria-label="Подготовка стен: штукатурка, шпаклёвка, помещение 5"> 5</label><label data-room="6" hidden><input type="checkbox" name="w5r6" checked aria-label="Подготовка стен: штукатурка, шпаклёвка, помещение 6"> 6</label></td></tr>
+        <tr><th scope="row">Покраска стен или поклейка обоев</th><td>м² стен</td>
+          <td><input type="number" name="w6a" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Покраска стен или поклейка обоев: цена работы"></td>
+          <td><input type="number" name="w6b" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Покраска стен или поклейка обоев: цена материалов"></td>
+          <td class="sk-chk"><label data-room="1"><input type="checkbox" name="w6r1" checked aria-label="Покраска стен или поклейка обоев, помещение 1"> 1</label><label data-room="2"><input type="checkbox" name="w6r2" checked aria-label="Покраска стен или поклейка обоев, помещение 2"> 2</label><label data-room="3"><input type="checkbox" name="w6r3" checked aria-label="Покраска стен или поклейка обоев, помещение 3"> 3</label><label data-room="4" hidden><input type="checkbox" name="w6r4" checked aria-label="Покраска стен или поклейка обоев, помещение 4"> 4</label><label data-room="5" hidden><input type="checkbox" name="w6r5" checked aria-label="Покраска стен или поклейка обоев, помещение 5"> 5</label><label data-room="6" hidden><input type="checkbox" name="w6r6" checked aria-label="Покраска стен или поклейка обоев, помещение 6"> 6</label></td></tr>
+        <tr><th scope="row">Отделка потолка</th><td>м² потолка</td>
+          <td><input type="number" name="w7a" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Отделка потолка: цена работы"></td>
+          <td><input type="number" name="w7b" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Отделка потолка: цена материалов"></td>
+          <td class="sk-chk"><label data-room="1"><input type="checkbox" name="w7r1" checked aria-label="Отделка потолка, помещение 1"> 1</label><label data-room="2"><input type="checkbox" name="w7r2" checked aria-label="Отделка потолка, помещение 2"> 2</label><label data-room="3"><input type="checkbox" name="w7r3" checked aria-label="Отделка потолка, помещение 3"> 3</label><label data-room="4" hidden><input type="checkbox" name="w7r4" checked aria-label="Отделка потолка, помещение 4"> 4</label><label data-room="5" hidden><input type="checkbox" name="w7r5" checked aria-label="Отделка потолка, помещение 5"> 5</label><label data-room="6" hidden><input type="checkbox" name="w7r6" checked aria-label="Отделка потолка, помещение 6"> 6</label></td></tr>
+        <tr><th scope="row">Розетки и выключатели</th><td>шт.</td>
+          <td><input type="number" name="w8a" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Розетки и выключатели: цена работы"></td>
+          <td><input type="number" name="w8b" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Розетки и выключатели: цена материалов"></td>
+          <td class="sk-chk"><label data-room="1"><input type="checkbox" name="w8r1" checked aria-label="Розетки и выключатели, помещение 1"> 1</label><label data-room="2"><input type="checkbox" name="w8r2" checked aria-label="Розетки и выключатели, помещение 2"> 2</label><label data-room="3"><input type="checkbox" name="w8r3" checked aria-label="Розетки и выключатели, помещение 3"> 3</label><label data-room="4" hidden><input type="checkbox" name="w8r4" checked aria-label="Розетки и выключатели, помещение 4"> 4</label><label data-room="5" hidden><input type="checkbox" name="w8r5" checked aria-label="Розетки и выключатели, помещение 5"> 5</label><label data-room="6" hidden><input type="checkbox" name="w8r6" checked aria-label="Розетки и выключатели, помещение 6"> 6</label></td></tr>
+        <tr><th scope="row">Светильники</th><td>шт.</td>
+          <td><input type="number" name="w9a" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Светильники: цена работы"></td>
+          <td><input type="number" name="w9b" value="0" min="0" max="1000000" step="10" inputmode="decimal" aria-label="Светильники: цена материалов"></td>
+          <td class="sk-chk"><label data-room="1"><input type="checkbox" name="w9r1" checked aria-label="Светильники, помещение 1"> 1</label><label data-room="2"><input type="checkbox" name="w9r2" checked aria-label="Светильники, помещение 2"> 2</label><label data-room="3"><input type="checkbox" name="w9r3" checked aria-label="Светильники, помещение 3"> 3</label><label data-room="4" hidden><input type="checkbox" name="w9r4" checked aria-label="Светильники, помещение 4"> 4</label><label data-room="5" hidden><input type="checkbox" name="w9r5" checked aria-label="Светильники, помещение 5"> 5</label><label data-room="6" hidden><input type="checkbox" name="w9r6" checked aria-label="Светильники, помещение 6"> 6</label></td></tr>
+      </tbody></table></div>
+  </fieldset>
+</form>
+
+<div class="calc-result" data-calc-result="smeta-po-komnatam" role="status" aria-live="polite"></div>
+
+<section class="calc-article">
+  <h2>Что делает калькулятор сметы по комнатам</h2>
+  <p>Калькулятор строит смету ремонта не «на квартиру в целом», а помещение за помещением. Вы вводите размеры комнат, площадь окон и дверей, число розеток и светильников, отмечаете, какие работы нужны в каждой комнате, и вписываете собственные расценки. Дальше он сам считает площадь пола, стен и потолка, длину плинтуса и объём каждой работы, а затем стоимость работ и материалов по комнатам и по видам работ.</p>
+  <p>Цен в калькулятор мы не закладываем: расценки у бригад и в регионах сильно расходятся, а чужая цифра сделала бы смету неверной. Вы подставляете цены из прайса или предложения подрядчика и сразу видите, из чего складывается итог и где можно сократить. Готовую смету можно скачать в CSV для Excel и Google Таблиц, распечатать или отправить по ссылке: все введённые значения хранятся в адресе страницы, на сервер ничего не отправляется.</p>
+
+  <h2>Как считаются объёмы</h2>
+  <ul>
+    <li><strong>Пол и потолок</strong> — длина × ширина комнаты.</li>
+    <li><strong>Стены</strong> — периметр × высота за вычетом окон и дверей, которые вы указали.</li>
+    <li><strong>Плинтус</strong> — периметр комнаты. Порог двери в калькулятор не вычитается: для покупки добавьте 5–10%.</li>
+    <li><strong>Розетки, выключатели и светильники</strong> — в штуках, как вы их задали для комнаты.</li>
+  </ul>
+  <p>Пример: гостиная 5 × 3,5 м с высотой 2,7 м и окнами с дверью 4 м² даёт 17,5 м² пола и потолка, 42 м² стен без проёмов и 17 м плинтуса. Если в этой комнате укладка покрытия стоит у вас 800 ₽ за м², то работа по полу составит 14 000 ₽ — остальное считается так же, по каждой строке.</p>
+
+  <h2>Как составить смету по шагам</h2>
+  <ol>
+    <li>Замерьте комнаты и впишите размеры. Окна и двери можно оценить по стандартной коробке, точный расчёт окон есть в <a href="/calc/razmer-okna/">калькуляторе размера окна</a>.</li>
+    <li>Для каждой работы отметьте комнаты. Например, плитку и гидроизоляцию отмечают только для санузла, а демонтаж пола — только там, где пол действительно меняют.</li>
+    <li>Запросите прайс у бригады или возьмите расценки из предложений нескольких подрядчиков и впишите их по строкам. Материалы можно оценить отдельно: расход на м² считают калькуляторы <a href="/calc/shpaklevka/">шпаклёвки</a>, <a href="/calc/kraska/">краски</a>, <a href="/calc/plitka/">плитки</a> и <a href="/calc/styazhka/">стяжки</a>.</li>
+    <li>Задайте запас на непредвиденное: в старом жилье скрытые дефекты вскрываются при демонтаже, поэтому запас там нужен больше, чем в новостройке.</li>
+    <li>Скачайте CSV или распечатайте смету и сравните её с предложениями бригад построчно.</li>
+  </ol>
+  <p>Если нужна быстрая прикидка без собственных цен, откройте <a href="/calc/smeta-remonta/">калькулятор сметы на ремонт</a>, а долю бюджета по этапам покажет <a href="/calc/byudzhet-po-etapam/">калькулятор бюджета по этапам</a>. Порядок работ и что учитывать при приёмке, разобраны в статьях <a href="/article/posledovatelnost-remonta-chek-list/">последовательность ремонта</a> и <a href="/article/zamena-provodki-v-kvartire/">замена проводки в квартире</a>.</p>
+
+  <h2>Частые вопросы</h2>
+  <h3>Как составить смету на ремонт квартиры самостоятельно?</h3>
+  <p>Разбейте квартиру на помещения, посчитайте объёмы по каждой работе, затем умножьте их на расценки и сложите работы и материалы. Калькулятор делает первые две части сам, а цены вы берёте из прайса бригады или нескольких предложений.</p>
+  <h3>Какие расценки подставлять?</h3>
+  <p>Те, что назвал подрядчик, или средние по нескольким предложениям в вашем городе. Цены зависят от региона, сезона и сложности работ, поэтому универсальной цифры нет.</p>
+  <h3>Что входит в смету, а что нет?</h3>
+  <p>Здесь считаются отделочные работы по комнатам, плинтус, розетки и светильники. Сантехнику, кухню, двери, окна, вывоз мусора и услуги дизайнера добавляйте отдельными строками в выгруженный CSV.</p>
+  <h3>Как поделиться или сохранить смету?</h3>
+  <p>Нажмите «Скопировать ссылку на расчёт»: все значения лежат в адресе. Для Excel и Google Таблиц скачайте CSV, для бумаги нажмите «Печать».</p>
+  <h3>Откуда берётся площадь стен?</h3>
+  <p>Периметр комнаты умножается на высоту, из результата вычитаются окна и двери, которые вы указали. Нишу, арку или скошенный потолок учитывайте поправкой в размерах.</p>
+</section>
+
+<script>
+DomCalc.register('smeta-po-komnatam', function (v, f) {
+  var W = [
+    ['Демонтаж старого покрытия пола', 'м² пола', 'pol'],
+    ['Стяжка или выравнивание пола', 'м² пола', 'pol'],
+    ['Укладка напольного покрытия', 'м² пола', 'pol'],
+    ['Монтаж плинтуса', 'пог. м', 'per'],
+    ['Подготовка стен: штукатурка, шпаклёвка', 'м² стен', 'sten'],
+    ['Покраска стен или поклейка обоев', 'м² стен', 'sten'],
+    ['Отделка потолка', 'м² потолка', 'pol'],
+    ['Розетки и выключатели', 'шт.', 'ro'],
+    ['Светильники', 'шт.', 'sv']
+  ];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var n = Math.max(1, Math.min(6, parseInt(v.n, 10) || 1));
+  // показываем только выбранное число помещений
+  Array.prototype.forEach.call(document.querySelectorAll('[data-room]'), function (el) { el.hidden = (+el.getAttribute('data-room') > n); });
+
+  var rooms = [], i, k;
+  for (i = 1; i <= n; i++) {
+    var L = v['l' + i] || 0, Wd = v['w' + i] || 0, H = v['h' + i] || 0, op = v['op' + i] || 0;
+    if (L <= 0 || Wd <= 0 || H <= 0) { return f.note('Укажите длину, ширину и высоту помещения ' + i + '.'); }
+    var per = 2 * (L + Wd), pol = L * Wd, sten = Math.max(per * H - op, 0);
+    rooms.push({ i: i, nm: (v['nm' + i] || ('Помещение ' + i)).slice(0, 24), pol: pol, per: per, sten: sten, ro: Math.round(v['ro' + i] || 0), sv: Math.round(v['sv' + i] || 0), cost: 0 });
+  }
+  var lines = [], tot = [], anyPrice = false, sumA = 0, sumB = 0;
+  for (k = 0; k < W.length; k++) {
+    var pa = v['w' + (k + 1) + 'a'] || 0, pb = v['w' + (k + 1) + 'b'] || 0;
+    var qty = 0, a = 0, b = 0;
+    rooms.forEach(function (r) {
+      if (!v['w' + (k + 1) + 'r' + r.i]) { return; }
+      var q = r[W[k][2]];
+      qty += q;
+      lines.push([r.nm, W[k][0], W[k][1], q, pa, pb, q * (pa + pb)]);
+      r.cost += q * (pa + pb);
+      a += q * pa; b += q * pb;
+    });
+    if (qty > 0) { tot.push({ nm: W[k][0], u: W[k][1], q: qty, a: a, b: b }); }
+    if (pa > 0 || pb > 0) { anyPrice = true; }
+    sumA += a; sumB += b;
+  }
+  var zapas = Math.max(v.zapas || 0, 0), base = sumA + sumB, reserve = base * zapas / 100, grand = base + reserve;
+
+  var out = anyPrice
+    ? f.total('Итого по смете', f.money(grand), 'работы ' + f.money(sumA) + ', материалы ' + f.money(sumB) + (zapas > 0 ? ', запас ' + zapas + '%' : ''))
+    : f.total('Объёмы по комнатам', n + ' ' + (n === 1 ? 'помещение' : (n < 5 ? 'помещения' : 'помещений')), 'впишите расценки в таблицу ниже — появится стоимость');
+
+  var t1 = '<div class="calc-table-wrap"><table class="calc-table"><caption>По комнатам</caption><thead><tr><th scope="col">Помещение</th><th scope="col">Пол, м²</th><th scope="col">Стены, м²</th><th scope="col">Плинтус, м</th><th scope="col">Стоимость</th></tr></thead><tbody>';
+  rooms.forEach(function (r) {
+    t1 += '<tr><th scope="row">' + esc(r.nm) + '</th><td>' + f.num(r.pol, 1) + '</td><td>' + f.num(r.sten, 1) + '</td><td>' + f.num(r.per, 1) + '</td><td>' + (anyPrice ? f.money(r.cost) : '—') + '</td></tr>';
+  });
+  t1 += '</tbody></table></div>';
+  var t2 = '<div class="calc-table-wrap"><table class="calc-table"><caption>По видам работ</caption><thead><tr><th scope="col">Работа</th><th scope="col">Объём</th><th scope="col">Работа</th><th scope="col">Материалы</th><th scope="col">Итого</th></tr></thead><tbody>';
+  tot.forEach(function (t) {
+    t2 += '<tr><th scope="row">' + esc(t.nm) + '</th><td>' + f.num(t.q, t.u === 'шт.' ? 0 : 1) + ' ' + esc(t.u) + '</td><td>' + (anyPrice ? f.money(t.a) : '—') + '</td><td>' + (anyPrice ? f.money(t.b) : '—') + '</td><td>' + (anyPrice ? f.money(t.a + t.b) : '—') + '</td></tr>';
+  });
+  t2 += '</tbody></table></div>';
+  out += t1 + t2;
+  out += '<div class="sk-actions"><button type="button" class="btn btn-primary" data-sk="csv">Скачать CSV</button> <button type="button" class="btn btn-outline" data-sk="print">Печать</button></div>';
+  out += f.note('Объёмы посчитаны по введённым размерам, цены — ваши. Это основа для сравнения предложений бригад, а не договорная смета: уточните объёмы замером на месте.');
+
+  window.__skData = { lines: lines, grand: grand, base: base, zapas: zapas, reserve: reserve, rooms: rooms, anyPrice: anyPrice, html: t1 + t2, total: f.money(grand) };
+  return out;
+});
+
+(function () {
+  if (window.__skBound) { return; }
+  window.__skBound = true;
+  function track(name, p) { if (window.duTrack) { window.duTrack(name, p); } }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-sk]') : null;
+    var d = window.__skData;
+    if (!b || !d) { return; }
+    if (b.getAttribute('data-sk') === 'csv') {
+      var q = function (x) { x = String(x); return /[;"\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+      var rows = [['Помещение', 'Работа', 'Ед.', 'Объём', 'Работа, ₽ за ед.', 'Материалы, ₽ за ед.', 'Сумма, ₽']];
+      d.lines.forEach(function (l) { rows.push([l[0], l[1], l[2], String(Math.round(l[3] * 100) / 100).replace('.', ','), l[4], l[5], Math.round(l[6])]); });
+      if (d.zapas > 0) { rows.push(['', 'Запас на непредвиденное', '%', d.zapas, '', '', Math.round(d.reserve)]); }
+      rows.push(['', 'Итого', '', '', '', '', Math.round(d.grand)]);
+      var csv = '﻿' + rows.map(function (r) { return r.map(q).join(';'); }).join('\r\n');
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'smeta-remonta-po-komnatam.csv';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      track('download', { tool: 'smeta-po-komnatam', format: 'csv' });
+    } else {
+      var fr = document.createElement('iframe');
+      fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+      document.body.appendChild(fr);
+      var doc = fr.contentWindow.document;
+      doc.open();
+      doc.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Смета ремонта по комнатам</title><style>body{font:14px/1.4 Arial,sans-serif;color:#111;margin:24px}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #999;padding:5px 8px;text-align:left}caption{font-weight:700;text-align:left;margin-bottom:4px}h1{font-size:20px}</style></head><body><h1>Смета ремонта по комнатам</h1>' + d.html + (d.anyPrice ? '<p><b>Итого' + (d.zapas > 0 ? ' с запасом ' + d.zapas + '%' : '') + ': ' + d.total + '</b></p>' : '') + '<p>prodom-expert.com/calc/smeta-po-komnatam/</p></body></html>');
+      doc.close();
+      fr.contentWindow.focus();
+      setTimeout(function () { fr.contentWindow.print(); setTimeout(function () { fr.remove(); }, 1500); }, 300);
+      track('print', { tool: 'smeta-po-komnatam' });
+    }
+  });
+})();
+</script>

@@ -188,6 +188,16 @@ function domexpert_all_calculators_meta(): array
                      'kuhonnyy-fartuk-plitka-skinali', 'gidroizolyatsiya-vannoy',
                      'remont-vannoy-komnaty-s-nulya-gid'],
     ],
+    'smeta-po-komnatam' => [
+      'group'    => 'smeta',
+      'title'    => 'Смета ремонта по комнатам: калькулятор с экспортом',
+      'h1'       => 'Смета ремонта по комнатам',
+      'desc'     => 'Составьте смету ремонта по комнатам: площади стен, пола и потолка, объёмы работ и стоимость по вашим расценкам. Скачайте в CSV для Excel или распечатайте.',
+      'lead'     => 'Вводите размеры комнат и свои расценки — получаете объёмы и стоимость по комнатам и видам работ, CSV и печать.',
+      'level'    => 'средний',
+      'related'  => ['posledovatelnost-remonta-chek-list', 'zamena-provodki-v-kvartire', 'podgotovka-sten-pod-pokrasku',
+                     'chernovaya-otdelka-kvartiry-etapy'],
+    ],
     'zamena-provodki' => [
       'group'    => 'elektrika',
       'title'    => 'Калькулятор замены проводки: сколько нужно кабеля',
