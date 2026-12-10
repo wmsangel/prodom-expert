@@ -27,6 +27,8 @@ $dry   = in_array('--dry', $args, true);
 $count = 1;
 foreach ($args as $a) { if (ctype_digit((string) $a)) { $count = max(1, (int) $a); } }
 
+require_once __DIR__ . '/tg-net.php';
+
 function c_env(): array {
     $env = ['TG_BOT_TOKEN' => '', 'TG_CHANNEL' => ''];
     if (is_readable(C_ENV)) {
@@ -41,25 +43,7 @@ function c_env(): array {
 }
 
 function c_call(string $token, string $method, array $params): array {
-    $url = "https://api.telegram.org/bot{$token}/{$method}";
-    if (function_exists('curl_init')) {
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_POST => true, CURLOPT_POSTFIELDS => $params,
-            CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25,
-        ]);
-        $body = (string) curl_exec($ch);
-        curl_close($ch);
-    } else {
-        $ctx = stream_context_create(['http' => [
-            'method' => 'POST', 'timeout' => 25, 'ignore_errors' => true,
-            'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
-            'content' => http_build_query($params),
-        ]]);
-        $body = (string) @file_get_contents($url, false, $ctx);
-    }
-    $j = json_decode($body, true);
-    return is_array($j) ? $j : ['ok' => false, 'description' => 'bad response'];
+    return tg_net_call($token, $method, $params);
 }
 
 // Загрузка контента
@@ -114,7 +98,7 @@ for ($i = 0; $i < $count; $i++) {
     else { fwrite(STDERR, "   ✗ ошибка: " . ($res['description'] ?? '?') . "\n"); }
 }
 
-if (!$dry) {
+if (!$dry && $ok > 0) {
     @file_put_contents(C_STATE, json_encode(['pos' => $pos], JSON_UNESCAPED_UNICODE));
 }
 echo "Готово: {$ok} из {$count}" . ($dry ? " (dry-run)" : "") . "\n";

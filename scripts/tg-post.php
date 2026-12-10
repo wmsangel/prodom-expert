@@ -28,6 +28,7 @@
  */
 
 require_once __DIR__ . '/../includes/all-articles-meta.php';
+require_once __DIR__ . '/tg-net.php';
 
 const TG_BASE      = 'https://prodom-expert.ru';
 const TG_STATE     = __DIR__ . '/tg-state.json';
@@ -114,27 +115,9 @@ function tg_caption(string $slug, array $m): string {
     return "<b>{$title}</b>\n\n{$desc}\n\n🏷 {$cat}   ⏱ {$read}\n👉 <a href=\"{$url}\">Читать на сайте</a>";
 }
 
-/** Вызов Telegram Bot API. */
+/** Вызов Telegram Bot API (диагностика и безопасный повтор — в tg-net.php). */
 function tg_call(string $token, string $method, array $params): array {
-    $url = "https://api.telegram.org/bot{$token}/{$method}";
-    if (function_exists('curl_init')) {
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_POST => true, CURLOPT_POSTFIELDS => $params,
-            CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25,
-        ]);
-        $body = (string) curl_exec($ch);
-        curl_close($ch);
-    } else {
-        $ctx = stream_context_create(['http' => [
-            'method' => 'POST', 'timeout' => 25, 'ignore_errors' => true,
-            'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
-            'content' => http_build_query($params),
-        ]]);
-        $body = (string) @file_get_contents($url, false, $ctx);
-    }
-    $j = json_decode($body, true);
-    return is_array($j) ? $j : ['ok' => false, 'description' => 'bad response'];
+    return tg_net_call($token, $method, $params);
 }
 
 /** Скачивает файл по URL (для загрузки картинки multipart-ом). */
@@ -164,6 +147,8 @@ function tg_send_photo(array $env, string $photoUrl, string $caption): array {
         'caption' => $caption, 'parse_mode' => 'HTML',
     ]);
     if (!empty($res['ok'])) { return $res; }
+    // сеть: либо не дошло после повторов, либо неясно, ушёл ли запрос — вторую отправку не делаем (дубль)
+    if (!empty($res['net'])) { return $res; }
 
     if (function_exists('curl_file_create')) {
         $img = tg_fetch($photoUrl);
@@ -214,7 +199,8 @@ foreach ($slugs as $slug) {
         $ok++;
         echo "   ✓ отправлено\n";
     } else {
-        // если фото не приняли (битый URL) — пробуем текстом
+        // если фото не приняли (битый URL) — пробуем текстом; при сетевом сбое не дублируем
+        if (!empty($res['net'])) { fwrite(STDERR, "   ✗ ошибка: " . ($res['description'] ?? '?') . "\n"); continue; }
         $res2 = tg_call($env['TG_BOT_TOKEN'], 'sendMessage', [
             'chat_id' => $env['TG_CHANNEL'], 'text' => $caption,
             'parse_mode' => 'HTML', 'disable_web_page_preview' => false,
@@ -225,7 +211,7 @@ foreach ($slugs as $slug) {
 }
 
 // Сохраняем курсор только если реально публиковали (в dry — не двигаем).
-if (!$dry) {
+if (!$dry && $ok > 0) {
     @file_put_contents(TG_STATE, json_encode($state, JSON_UNESCAPED_UNICODE));
 }
 echo "Готово: {$ok} из " . count($slugs) . ($dry ? " (dry-run, состояние не менялось)" : "") . "\n";

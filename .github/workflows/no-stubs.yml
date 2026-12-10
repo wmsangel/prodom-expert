@@ -27,6 +27,8 @@ jobs:
         run: |
           set -e
           find . -name '*.php' -not -path './node_modules/*' -not -path './scripts/static/dist/*' -print0 | xargs -0 -n1 php -l > /tmp/php-lint.log 2>&1 || { grep -v '^No syntax errors' /tmp/php-lint.log; exit 1; }
+      - name: Автопостинг Telegram, имитация сбоев сети
+        run: php scripts/tg-net-test.php
       - name: Сборка и проверка заглушек и источников
         run: |
           mkdir -p cache
