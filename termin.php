@@ -147,7 +147,7 @@ include __DIR__ . '/includes/header.php';
                 <li><?= esc($src['text']) ?><?php if (!empty($src['url'])): ?> — <a href="<?= esc($src['url']) ?>" rel="noopener" target="_blank">документ</a><?php endif; ?></li>
               <?php endforeach; ?>
             </ul>
-            <p>Источники проверены <?= esc($term['sources_checked'] ?? '10.12.2026') ?>.</p>
+            <p>Источники проверены <?= esc($term['sources_checked'] ?? '10 декабря 2026 года') ?>.</p>
           </section>
           <?php endif; ?>
 

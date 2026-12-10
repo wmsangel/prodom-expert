@@ -198,7 +198,7 @@ include __DIR__ . '/includes/header.php';
             <li><?= htmlspecialchars($src['text'], ENT_QUOTES, 'UTF-8') ?><?php if (!empty($src['url'])): ?> — <a href="<?= htmlspecialchars($src['url'], ENT_QUOTES, 'UTF-8') ?>" rel="noopener" target="_blank">документ</a><?php endif; ?></li>
             <?php endforeach; ?>
           </ul>
-          <p class="calc-sources-date">Источники проверены <?= htmlspecialchars($calc['sources_checked'] ?? '10.12.2026', ENT_QUOTES, 'UTF-8') ?>.</p>
+          <p class="calc-sources-date">Источники проверены <?= htmlspecialchars($calc['sources_checked'] ?? '10 декабря 2026 года', ENT_QUOTES, 'UTF-8') ?>.</p>
         </section>
         <?php endif; ?>
         <section class="calc-disclaimer" aria-label="Как пользоваться расчётом">

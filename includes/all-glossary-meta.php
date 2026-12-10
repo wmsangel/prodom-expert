@@ -451,7 +451,7 @@ function domexpert_all_glossary_meta(): array
       ['text' => 'IEK, каталог электроустановочных изделий: расстояние между центрами изделий при групповом монтаже 71 мм (практика производителей, не норма).', 'url' => 'https://www.iek.ru/upload/pictures/katalogi/ru/6_Elektroustanovochnye_izdeliya_i_udliniteli.pdf'],
       ['text' => 'Legrand, каталог F00348RU-01: вертикальные монтажные коробки с межосевым расстоянием 71 мм.', 'url' => 'https://assets.legrand.com/pim/NP-FT-GT/F00348RU-01.pdf'],
     ],
-    'sources_checked' => '10.12.2026',
+    'sources_checked' => '10 декабря 2026 года',
     'related_articles' => ['shtroblenie-sten-pod-provodku', 'montazh-elektroshchita-svoimi-rukami', 'domashniy-ofis-v-kvartire'],
     'related_calcs'    => ['zamena-provodki', 'moshchnost-i-gruppy'],
     'related_terms'    => ['shtroba', 'sechenie-kabelya', 'osveshchenie'],

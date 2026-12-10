@@ -115,7 +115,7 @@ function domexpert_all_calculators_meta(): array
         ['text' => 'EN 13300 / ISO 11998: классы стойкости к мокрому истиранию 1–5, класс 1 — наивысший (по описанию Brillux: класс R ≥ 3 нельзя заявлять как моющийся). Текст стандарта платный, формулировки взяты из пояснения производителя.', 'url' => 'https://www.brillux.com/applications/interior/interior-paints-for-every-requirement/en-13300-standard/'],
         ['text' => 'Коэффициенты основания (1,0 / 1,1 / 1,35), снижение расхода последующих слоёв на 15% и цена краски по умолчанию — допущения автора калькулятора, а не опубликованные нормативы.'],
       ],
-      'sources_checked' => '10.12.2026',
+      'sources_checked' => '10 декабря 2026 года',
     ],
     'gidroizolyaciya' => [
       'group'    => 'santehnika',
