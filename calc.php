@@ -190,14 +190,24 @@ include __DIR__ . '/includes/header.php';
         <?php endif; ?>
 
         <?php if ($calcFile): ?>
+        <?php if (!empty($calc['sources'])): ?>
+        <section class="calc-sources" aria-label="Источники и нормативы">
+          <h2 class="section-title">Источники и нормативы</h2>
+          <ul>
+            <?php foreach ($calc['sources'] as $src): ?>
+            <li><?= htmlspecialchars($src['text'], ENT_QUOTES, 'UTF-8') ?><?php if (!empty($src['url'])): ?> — <a href="<?= htmlspecialchars($src['url'], ENT_QUOTES, 'UTF-8') ?>" rel="noopener" target="_blank">документ</a><?php endif; ?></li>
+            <?php endforeach; ?>
+          </ul>
+          <p class="calc-sources-date">Источники проверены <?= htmlspecialchars($calc['sources_checked'] ?? '10.12.2026', ENT_QUOTES, 'UTF-8') ?>.</p>
+        </section>
+        <?php endif; ?>
         <section class="calc-disclaimer" aria-label="Как пользоваться расчётом">
           <h2 class="section-title">Насколько точен этот расчёт</h2>
           <p>
             Калькулятор даёт <strong>ориентир для планирования</strong>, а не готовую смету или проект.
             Формула и коэффициенты описаны выше — вы можете проверить логику и пересчитать вручную.
-            Цены приведены в рублях по состоянию на 2026 год для крупных городов; в вашем регионе
-            они могут отличаться на 20–30%, а нормы расхода — зависеть от конкретного материала
-            и состояния основания.
+            Если в расчёте есть цены, это подставленные по умолчанию ориентиры, а не прайс магазина:
+            укажите свои. Нормы расхода зависят от конкретного материала и состояния основания.
           </p>
           <p>
             Всё считается прямо в браузере: введённые значения никуда не отправляются и нигде

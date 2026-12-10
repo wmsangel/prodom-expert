@@ -109,6 +109,13 @@ function domexpert_all_calculators_meta(): array
       'related'  => ['pokraska-sten-kvartiry-sovety', 'podgotovka-sten-pod-pokrasku',
                      'potolok-pod-pokrasku-vyravnivanie', 'gruntovka-sten-osnovy',
                      'ciklevka-parketa-svoimi-rukami'],
+      'sources'  => [
+        ['text' => 'Tikkurila, технический лист Prof Euro 7 (PDS от 09.06.2022): расход 10–14 м²/л на гладкой невпитывающей и 7–9 м²/л на шероховатой впитывающей поверхности; сухость до перекрытия 1,5–2 ч при 20 °C; класс стойкости к мокрому истиранию I по SFS-EN 13300.', 'url' => 'https://tikkurila.com/sites/default/files/prof-euro-7-en-pds-tikkurila-1655905744.pdf'],
+        ['text' => 'Henkel/Ceresit, технический лист CT 17 PROFI (2025): расход грунта 0,1–0,2 л/м² за слой, сушка 4–6 ч при +20 °C и влажности 60%.', 'url' => 'https://datasheets.tdx.henkel.com/CERESIT-CT-17-ru_KZ.pdf'],
+        ['text' => 'EN 13300 / ISO 11998: классы стойкости к мокрому истиранию 1–5, класс 1 — наивысший (по описанию Brillux: класс R ≥ 3 нельзя заявлять как моющийся). Текст стандарта платный, формулировки взяты из пояснения производителя.', 'url' => 'https://www.brillux.com/applications/interior/interior-paints-for-every-requirement/en-13300-standard/'],
+        ['text' => 'Коэффициенты основания (1,0 / 1,1 / 1,35), снижение расхода последующих слоёв на 15% и цена краски по умолчанию — допущения автора калькулятора, а не опубликованные нормативы.'],
+      ],
+      'sources_checked' => '10.12.2026',
     ],
     'gidroizolyaciya' => [
       'group'    => 'santehnika',

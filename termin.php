@@ -139,6 +139,18 @@ include __DIR__ . '/includes/header.php';
             <?= $term['body'] ?>
           </div>
 
+          <?php if (!empty($term['sources'])): ?>
+          <section class="term-related term-sources">
+            <h2>Источники и нормативы</h2>
+            <ul>
+              <?php foreach ($term['sources'] as $src): ?>
+                <li><?= esc($src['text']) ?><?php if (!empty($src['url'])): ?> — <a href="<?= esc($src['url']) ?>" rel="noopener" target="_blank">документ</a><?php endif; ?></li>
+              <?php endforeach; ?>
+            </ul>
+            <p>Источники проверены <?= esc($term['sources_checked'] ?? '10.12.2026') ?>.</p>
+          </section>
+          <?php endif; ?>
+
           <?php if ($relCalcs): ?>
           <section class="term-related">
             <h2>Посчитать</h2>

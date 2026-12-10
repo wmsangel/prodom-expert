@@ -1,0 +1,35 @@
+name: no-stubs
+
+# Правило владельца 08.12.2026: заглушек, демо-данных и страниц с цифрами без источника в проде нет.
+# Сборка статического сайта (scripts/static/build.sh) в конце запускает scripts/static/check-stubs.py:
+# он падает на словах-заглушках в видимом тексте и на страницах с расценками без видимой строки
+# «Источник … 20ГГ». Проходит в чистом checkout без .env: у проекта нет секретов в сборке.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  no-stubs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Синтаксис PHP
+        run: |
+          set -e
+          find . -name '*.php' -not -path './node_modules/*' -not -path './scripts/static/dist/*' -print0 | xargs -0 -n1 php -l > /tmp/php-lint.log 2>&1 || { grep -v '^No syntax errors' /tmp/php-lint.log; exit 1; }
+      - name: Сборка и проверка заглушек и источников
+        run: |
+          mkdir -p cache
+          bash scripts/static/build.sh > /tmp/build.log 2>&1; code=$?
+          tail -n 25 /tmp/build.log
+          exit $code
