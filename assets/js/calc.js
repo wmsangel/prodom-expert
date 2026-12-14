@@ -130,6 +130,7 @@
       } catch (err) {
         out.innerHTML = '<p class="calc-note">Проверьте введённые значения — расчёт не получился.</p>';
         out.hidden = false;
+        if (window.duTrack) { window.duTrack('tool_error', { tool: name, reason: 'calc_exception' }); }
         if (window.console && console.warn) { console.warn('[calc:' + name + ']', err); }
       }
     },
@@ -151,6 +152,9 @@
             self.run(name);
             // Аналитика: инструмент сделал работу — одно событие на форму за загрузку.
             if (!form._duTracked) { form._duTracked = true; if (window.duTrack) window.duTrack('tool_used', { tool: name, action: 'calc' }); }
+            // Воронка: вовлечённость — три и больше изменений полей за визит (один раз на форму).
+            form._duInputs = (form._duInputs || 0) + 1;
+            if (form._duInputs === 3 && window.duTrack) { window.duTrack('tool_used', { tool: name, action: 'engaged' }); }
           });
           form.addEventListener('change', function () { self.run(name); });
           form.addEventListener('submit', function (e) { e.preventDefault(); self.run(name); });
