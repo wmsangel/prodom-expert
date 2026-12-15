@@ -59,6 +59,9 @@ cp site.webmanifest "$OUT/" 2>/dev/null || true
 # 3) Статика: assets, favicon, ads.txt (ads.txt пустой — AdSense снят 21.11.2026)
 cp -R assets "$OUT/assets"
 cp favicon.ico ads.txt "$OUT/" 2>/dev/null || true
+cp llms.txt bdc0699bb43e072d7f5351a49c7f95f3.txt "$OUT/"
+# Адресов старого домена в выдаче быть не должно: его выкупят другие.
+# (проверка — ниже, после сборки)
 
 # 3-404) Страница 404. Cloudflare Pages отдаёт dist/404.html со статусом 404 на
 # любой несуществующий путь (иначе Pages отдавал бы главную 200 = soft-404).
@@ -148,4 +151,8 @@ python3 -I "$ROOT/scripts/static/check-stubs.py" "$OUT"
 kill $SRV 2>/dev/null || true; trap - EXIT
 html=$(find "$OUT" -name '*.html' | wc -l | tr -d ' ')
 php=$(find "$OUT" -name '*.php' | wc -l | tr -d ' ')
+# Старый домен .ru истечёт и достанется другому: в выдаче на .com его быть не должно.
+if grep -rIl "prodom-expert\.ru" "$OUT" >/tmp/ru-refs.log 2>/dev/null; then
+  echo "ОШИБКА: ссылки на prodom-expert.ru в выдаче:"; head -20 /tmp/ru-refs.log; exit 1
+fi
 echo "Готово: $html .html + $php .php страниц, обойдено $n маршрутов → $OUT"

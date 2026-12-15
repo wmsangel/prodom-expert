@@ -6,7 +6,7 @@
 if (!defined('SITE_CANONICAL')) {
   // env SITE_CANONICAL позволяет собрать статику под другой домен (prodom-expert.com)
   // без правки файла; на проде переменной нет — остаётся .ru.
-  define('SITE_CANONICAL', getenv('SITE_CANONICAL') ?: 'https://prodom-expert.ru');
+  define('SITE_CANONICAL', getenv('SITE_CANONICAL') ?: 'https://prodom-expert.com');
 }
 
 /* Google AdSense удалён 21.11.2026 (решение владельца: AdSense отказал в

@@ -74,7 +74,7 @@ function brand(x, y, light = true) {
   const col = light ? C.ink : C.onAccent;
   return `
     <text x="${x}" y="${y}" font-family="${FONT}" font-weight="700" font-size="34" fill="${col}">ДомЭксперт</text>
-    <text x="${x}" y="${y + 30}" font-family="${FONT}" font-weight="500" font-size="22" fill="${light ? C.accentL : C.onAccent}" opacity="0.85">prodom-expert.ru</text>`;
+    <text x="${x}" y="${y + 30}" font-family="${FONT}" font-weight="500" font-size="22" fill="${light ? C.accentL : C.onAccent}" opacity="0.85">prodom-expert.com</text>`;
 }
 
 // Чип рубрики

@@ -36,7 +36,7 @@ const POSTS = [
   {
     id: 'p1', week: 1, day: 'Пн', rubric: 'Разбор', format: 'carousel',
     page: '/calc/sechenie-kabelya/',
-    target: 'https://prodom-expert.ru/calc/sechenie-kabelya/',
+    target: 'https://prodom-expert.com/calc/sechenie-kabelya/',
     caption: 'Сечение кабеля считают не «на глаз», а от нагрузки линии: список потребителей → мощность → ток → сечение. И автомат подбирают под кабель, а не под прибор — иначе тонкая линия годами греется, а защита не срабатывает.\n\nКороткая шпаргалка по меди — в карусели. А точное сечение под свою линию посчитает калькулятор (ссылка в профиле).',
     hashtags: `${HASH.base} ${HASH.elec} #сечениекабеля`,
     slides: [
@@ -51,7 +51,7 @@ const POSTS = [
   {
     id: 'p2', week: 1, day: 'Вт', rubric: 'Миф vs факт', format: 'post',
     page: '/article/elektrika-v-kvartire-chastye-voprosy/',
-    target: 'https://prodom-expert.ru/article/elektrika-v-kvartire-chastye-voprosy/',
+    target: 'https://prodom-expert.com/article/elektrika-v-kvartire-chastye-voprosy/',
     caption: 'Частое заблуждение про щиток. Автомат не бережёт вашу технику — он спасает кабель в стене от перегрева и пожара. Технику прикрывает её собственный предохранитель, человека от удара током — УЗО.\n\nРазбор частых вопросов по электрике — в профиле.',
     hashtags: `${HASH.base} ${HASH.elec} #мифыоремонте`,
     slides: [
@@ -62,7 +62,7 @@ const POSTS = [
   {
     id: 'p3', week: 1, day: 'Ср', rubric: 'Чек-лист', format: 'carousel',
     page: '/article/chek-list-zakupok-do-nachala-remonta/',
-    target: 'https://prodom-expert.ru/article/chek-list-zakupok-do-nachala-remonta/',
+    target: 'https://prodom-expert.com/article/chek-list-zakupok-do-nachala-remonta/',
     caption: 'Половина простоев на ремонте — из-за того, что чего-то «не довезли». Что реально берут заранее, а что спокойно ждёт своей очереди — в карусели.\n\nПолный чек-лист закупок — в профиле.',
     hashtags: `${HASH.base} #чеклист #планированиеремонта`,
     slides: [
@@ -84,7 +84,7 @@ const POSTS = [
   {
     id: 'p4', week: 1, day: 'Чт', rubric: 'Промо', format: 'post',
     page: '/calc/smeta-remonta/',
-    target: 'https://prodom-expert.ru/calc/smeta-remonta/',
+    target: 'https://prodom-expert.com/calc/smeta-remonta/',
     caption: 'Чтобы разговаривать с бригадой на равных, полезно заранее прикинуть структуру затрат. Калькулятор сметы считает работы и материалы по этапам — по площади, типу жилья и уровню отделки.\n\nБесплатно, без регистрации, считает прямо в браузере. Ссылка в профиле.',
     hashtags: `${HASH.base} ${HASH.fin}`,
     slides: [
@@ -95,7 +95,7 @@ const POSTS = [
   {
     id: 'p5', week: 1, day: 'Пт', rubric: 'Сторис', format: 'story',
     page: '/calc/sekcii-radiatorov/',
-    target: 'https://prodom-expert.ru/calc/sekcii-radiatorov/',
+    target: 'https://prodom-expert.com/calc/sekcii-radiatorov/',
     caption: 'Опрос в сторис: сколько секций радиатора на комнату 18 м²? Ответ и калькулятор — в профиле. (Ориентир: ~100 Вт на м², при секции ~180 Вт это ≈10 секций, угловая комната — с запасом.)',
     hashtags: `${HASH.base} ${HASH.heat}`,
     sticker: 'Опрос «Сколько секций на 18 м²?» — варианты: 8 · 10 · 13',
@@ -107,7 +107,7 @@ const POSTS = [
   {
     id: 'p6', week: 1, day: 'Сб', rubric: 'Разбор', format: 'carousel',
     page: '/calc/shtukaturka/',
-    target: 'https://prodom-expert.ru/calc/shtukaturka/',
+    target: 'https://prodom-expert.com/calc/shtukaturka/',
     caption: 'Сколько мешков смеси брать? Расход зависит не от площади, а от толщины слоя и типа смеси. Гипс сохнет ~7 суток на каждый сантиметр, цемент — дольше. Шпаргалка — в карусели.\n\nТочный расчёт по своей площади — калькулятор в профиле.',
     hashtags: `${HASH.base} ${HASH.mat}`,
     slides: [
@@ -126,7 +126,7 @@ const POSTS = [
   {
     id: 'p7', week: 1, day: 'Вс', rubric: 'Миф vs факт', format: 'post',
     page: '/article/shtukaturka-styazhka-chastye-voprosy/',
-    target: 'https://prodom-expert.ru/article/shtukaturka-styazhka-chastye-voprosy/',
+    target: 'https://prodom-expert.com/article/shtukaturka-styazhka-chastye-voprosy/',
     caption: 'Ещё один миф про полы. Наливной пол растекается по основанию и повторяет его уклон — он не создаёт горизонт. При завале состав уйдёт в низкую сторону и сойдёт на нет в высокой, где отслоится. Уровень задаёт стяжка по маякам.\n\nЧастые вопросы про штукатурку и стяжку — в профиле.',
     hashtags: `${HASH.base} ${HASH.mat} #мифыоремонте`,
     slides: [

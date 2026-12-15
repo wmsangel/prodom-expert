@@ -30,7 +30,7 @@
 require_once __DIR__ . '/../includes/all-articles-meta.php';
 require_once __DIR__ . '/tg-net.php';
 
-const TG_BASE      = 'https://prodom-expert.ru';
+const TG_BASE      = 'https://prodom-expert.com';
 const TG_STATE     = __DIR__ . '/tg-state.json';
 const TG_ENV       = __DIR__ . '/tg.env';
 const TG_UTM       = '?utm_source=telegram&utm_medium=channel';

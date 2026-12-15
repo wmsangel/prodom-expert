@@ -6,22 +6,22 @@
  * Ключ лежит в корне сайта: /bdc0699bb43e072d7f5351a49c7f95f3.txt
  * Один POST на api.indexnow.org рассылается всем участникам протокола.
  *
- * ВАЖНО: пингуются ЖИВЫЕ адреса prodom-expert.ru, поэтому запускать ПОСЛЕ
+ * ВАЖНО: пингуются ЖИВЫЕ адреса prodom-expert.com, поэтому запускать ПОСЛЕ
  * заливки изменений на сервер, а не до.
  *
  * Использование:
  *   php scripts/indexnow.php --changed              # URL из последнего git-коммита
  *   php scripts/indexnow.php --sitemap              # все URL из sitemap
  *   php scripts/indexnow.php /article/foo/ /calc/bar/   # конкретные адреса
- *   php scripts/indexnow.php https://prodom-expert.ru/  # полный URL
+ *   php scripts/indexnow.php https://prodom-expert.com/  # полный URL
  *   (без аргументов — главная страница)
  */
 
-const IN_HOST     = 'prodom-expert.ru';
+const IN_HOST     = 'prodom-expert.com';
 const IN_KEY      = 'bdc0699bb43e072d7f5351a49c7f95f3';
-const IN_KEY_URL  = 'https://prodom-expert.ru/bdc0699bb43e072d7f5351a49c7f95f3.txt';
+const IN_KEY_URL  = 'https://prodom-expert.com/bdc0699bb43e072d7f5351a49c7f95f3.txt';
 const IN_ENDPOINT = 'https://api.indexnow.org/indexnow';
-const IN_BASE     = 'https://prodom-expert.ru';
+const IN_BASE     = 'https://prodom-expert.com';
 
 $root = dirname(__DIR__);
 

@@ -62,7 +62,7 @@ REPORT = Path(__file__).resolve().parent / "photo_fetch_report.json"
 
 API = "https://commons.wikimedia.org/w/api.php"
 OPENVERSE = "https://api.openverse.org/v1/images/"
-UA = "ProDomExpertPhotoBot/1.0 (https://prodom-expert.ru/; info@prodom-expert.ru)"
+UA = "ProDomExpertPhotoBot/1.0 (https://prodom-expert.com/; info@prodom-expert.com)"
 # CDN Flickr отвечает ботам 502, поэтому сами файлы качаем с обычным
 # браузерным заголовком. К API это не относится — там UA честный.
 DOWNLOAD_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "

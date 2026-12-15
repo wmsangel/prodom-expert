@@ -25,7 +25,7 @@
 <!-- Веб-аналитика: GA4 + Яндекс.Метрика. Старт только на боевом хосте; Метрика с региональным opt-in. -->
 <script>
 (function(){
-  var PROD_HOSTS = ['prodom-expert.com','www.prodom-expert.com','prodom-expert.ru','www.prodom-expert.ru'];
+  var PROD_HOSTS = ['prodom-expert.com','www.prodom-expert.com'];
   if (PROD_HOSTS.indexOf(location.hostname) === -1) { return; } // зеркало/localhost/превью — без аналитики
 
   // Регионы, где аналитические cookie нельзя ставить без явного согласия (EEA + UK + CH).

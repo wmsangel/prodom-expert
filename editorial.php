@@ -110,7 +110,7 @@ include __DIR__ . '/includes/header.php';
           </ul>
 
           <h2>Обратная связь и сотрудничество</h2>
-          <p>Вопросы по материалам, предложения тем и сообщения об ошибках — <a href="mailto:info@prodom-expert.com">info@prodom-expert.com</a>. Вопросы размещения рекламы — <a href="mailto:ads@prodom-expert.ru">ads@prodom-expert.ru</a>. Другие способы связи указаны на странице <a href="/contacts.php">контактов</a>, а общая информация о проекте — на странице <a href="/about.php">о сайте</a>.</p>
+          <p>Вопросы по материалам, предложения тем и сообщения об ошибках — <a href="mailto:info@prodom-expert.com">info@prodom-expert.com</a>. Вопросы размещения рекламы — <a href="mailto:ads@prodom-expert.com">ads@prodom-expert.com</a>. Другие способы связи указаны на странице <a href="/contacts.php">контактов</a>, а общая информация о проекте — на странице <a href="/about.php">о сайте</a>.</p>
 
           <p style="color:#666;font-size:0.92rem;margin-top:2rem;">Последнее обновление: 31 июля 2026 года.</p>
 

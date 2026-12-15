@@ -246,12 +246,12 @@ document.addEventListener('DOMContentLoaded', function () {
           form.reset();
           setTimeout(closeModal, 1800);
         } else {
-          status.textContent = 'Не удалось отправить. Напишите на info@prodom-expert.ru';
+          status.textContent = 'Не удалось отправить. Напишите на info@prodom-expert.com';
           status.className = 'fb-status err';
         }
       })
       .catch(function () {
-        status.textContent = 'Ошибка сети. Напишите на info@prodom-expert.ru';
+        status.textContent = 'Ошибка сети. Напишите на info@prodom-expert.com';
         status.className = 'fb-status err';
       })
       .finally(function () { submit.disabled = false; submit.textContent = 'Отправить'; });

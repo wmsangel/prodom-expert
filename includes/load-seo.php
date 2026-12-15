@@ -9,7 +9,7 @@ if (!defined('SITE_CANONICAL')) {
     require_once $__seoCfg;
   }
   if (!defined('SITE_CANONICAL')) {
-    define('SITE_CANONICAL', 'https://prodom-expert.ru');
+    define('SITE_CANONICAL', 'https://prodom-expert.com');
   }
 }
 

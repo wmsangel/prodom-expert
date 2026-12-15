@@ -23,7 +23,7 @@ $groups   = domexpert_calculator_groups();
 if ($slug === '' || !isset($allCalcs[$slug])) {
   http_response_code(404);
   header('Content-Type: text/html; charset=utf-8');
-  echo '<!doctype html><meta charset="utf-8"><p style="font:14px sans-serif">Калькулятор не найден. <a href="https://prodom-expert.ru/calculators/">Все калькуляторы ДомЭксперт</a>.</p>';
+  echo '<!doctype html><meta charset="utf-8"><p style="font:14px sans-serif">Калькулятор не найден. <a href="https://prodom-expert.com/calculators/">Все калькуляторы ДомЭксперт</a>.</p>';
   return;
 }
 
@@ -33,7 +33,7 @@ $calcHtml = is_readable($calcPath) ? (string) file_get_contents($calcPath) : '';
 if ($calcHtml === '') {
   http_response_code(404);
   header('Content-Type: text/html; charset=utf-8');
-  echo '<!doctype html><meta charset="utf-8"><p style="font:14px sans-serif">Калькулятор недоступен. <a href="https://prodom-expert.ru/calculators/">Все калькуляторы</a>.</p>';
+  echo '<!doctype html><meta charset="utf-8"><p style="font:14px sans-serif">Калькулятор недоступен. <a href="https://prodom-expert.com/calculators/">Все калькуляторы</a>.</p>';
   return;
 }
 

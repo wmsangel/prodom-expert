@@ -20,7 +20,6 @@ import { OFFERS } from "./offers.js";
 
 const NOINDEX = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
 const OUR_HOSTS = [
-  "prodom-expert.ru", "www.prodom-expert.ru",
   "prodom-expert.com", "www.prodom-expert.com", "prodom-expert.pages.dev",
 ];
 const BEACON = "https://b.izntools.com/e";

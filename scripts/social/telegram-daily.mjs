@@ -29,7 +29,7 @@ import { POSTS } from './posts.js';
 import PROFILE from './profile.js';
 
 const PROJECT = 'ДомЭксперт';
-const SITE = 'prodom-expert.ru';
+const SITE = 'prodom-expert.com';
 const HUB_URL = 'https://claude.ai/artifact/8TbDJekuzJwP87TC1vQuhw';
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'out');

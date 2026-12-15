@@ -6,7 +6,7 @@
  */
 'use strict';
 
-const LINK = 'https://prodom-expert.ru/?utm_source=instagram&utm_medium=social&utm_campaign=bio';
+const LINK = 'https://prodom-expert.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio';
 
 // Имя профиля (≤30) с ключевым словом для поиска IG.
 const NAME = 'ДомЭксперт · Ремонт квартиры'; // 28 символов
@@ -24,7 +24,7 @@ const BIO = [
 const CATEGORY = 'Образование'; // в IG-списке; альт.: «Блогер» / «Издание»
 const ACCOUNT_TYPE = 'Автор (Creator)'; // альт.: Бизнес — если нужна кнопка «Эл. адрес»
 
-const CONTACT_EMAIL = 'info@prodom-expert.ru';
+const CONTACT_EMAIL = 'info@prodom-expert.com';
 
 // Обложки «Актуального»: id → имя (для IG) + иконка (рисует gen-profile.js).
 const HIGHLIGHTS = [

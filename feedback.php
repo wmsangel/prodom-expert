@@ -2,7 +2,7 @@
 /**
  * feedback.php — приём отзыва/сообщения об ошибке из плавающего виджета.
  * POST: message (обяз.), email (опц.), page (опц.), company (honeypot — должен быть пуст).
- * Шлёт письмо на info@prodom-expert.ru через mail() (почта домена на Timeweb, SPF настроен).
+ * Шлёт письмо на info@prodom-expert.com через mail() (почта домена на Timeweb, SPF настроен).
  * Возвращает JSON {ok:bool, error?:string}. База не нужна.
  */
 require_once __DIR__ . '/includes/seo-config.php';
@@ -48,7 +48,7 @@ if ($email !== '') {
 $page = preg_replace('/[\r\n]+/', ' ', mb_substr($page, 0, 300));
 if ($page === '') { $page = '(страница не указана)'; }
 
-$to      = defined('DOMEXPERT_CONTACT_EMAIL') ? DOMEXPERT_CONTACT_EMAIL : 'info@prodom-expert.ru';
+$to      = defined('DOMEXPERT_CONTACT_EMAIL') ? DOMEXPERT_CONTACT_EMAIL : 'info@prodom-expert.com';
 $subject = '=?UTF-8?B?' . base64_encode('Отзыв с сайта: ' . mb_substr($page, 0, 120)) . '?=';
 
 $ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '—';
