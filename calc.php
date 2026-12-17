@@ -156,6 +156,11 @@ include __DIR__ . '/includes/header.php';
           <?php if ($calc['lead'] !== ''): ?>
             <p class="calc-lead"><?= htmlspecialchars($calc['lead'], ENT_QUOTES, 'UTF-8') ?></p>
           <?php endif; ?>
+          <?php if (!empty($calc['lead_links'])): ?>
+            <p class="calc-lead-links"><strong>Смотрите также:</strong>
+              <?php foreach ($calc['lead_links'] as $k => $l): ?><?= $k ? ' · ' : ' ' ?><a href="<?= htmlspecialchars($l['url'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($l['text'], ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?>
+            </p>
+          <?php endif; ?>
           <?php if ($calc['level'] !== ''): ?>
             <p class="article-meta"><span>🧮 Калькулятор · <?= htmlspecialchars($calc['level'], ENT_QUOTES, 'UTF-8') ?> · считает в браузере, ничего не отправляется</span></p>
           <?php endif; ?>

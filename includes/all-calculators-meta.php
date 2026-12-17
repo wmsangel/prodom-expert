@@ -57,6 +57,10 @@ function domexpert_all_calculators_meta(): array
       'h1'       => 'Смета на ремонт квартиры',
       'desc'     => 'Расчёт сметы по комнатам и этапам работ: демонтаж, черновая отделка, инженерия, чистовая. Отдельно работы и материалы, три уровня отделки, цены 2026 года.',
       'lead'     => 'Считает работы и материалы по этапам для каждой комнаты. Уровень отделки задаёт цену за м², набор этапов — их состав.',
+      'lead_links' => [
+        ['text' => 'Ремонт частного дома: смета по этапам', 'url' => '/article/smeta-remonta-chastnogo-doma/'],
+        ['text' => 'Смета по комнатам с выгрузкой в таблицу', 'url' => '/calc/smeta-po-komnatam/'],
+      ],
       'level'    => 'сложный',
       'related'  => ['smeta-remonta-kvartiry', 'byudzhet-kapitalnogo-remonta-raschet',
                      'kontrol-smety-remonta-po-etapam', 'raschet-materialov-dlya-remonta',
