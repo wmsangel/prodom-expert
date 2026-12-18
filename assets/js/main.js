@@ -406,3 +406,51 @@ document.addEventListener('DOMContentLoaded', function () {
     else if (/[?&]ny=1(&|$)/.test(location.search)) { document.documentElement.classList.add('ny'); } // предпросмотр
   } catch (e) {}
 })();
+
+
+/* Проба 18.12–25.12.2026: выезжающая плашка «Подпишитесь на Telegram-канал».
+   Автоотключение по дате (конец 25.12 включительно). Показ: через 20 с или на 50 % прокрутки,
+   только после выбора в cookie-баннере; после закрытия не показываем 7 дней. */
+(function () {
+  try {
+    if (Date.now() >= Date.UTC(2026, 11, 26)) return;
+    var KEY = 'tg_slidein_closed';
+    var closed = parseInt(localStorage.getItem(KEY) || '0', 10);
+    if (closed && Date.now() - closed < 7 * 864e5) return;
+    if (!localStorage.getItem('cookie_consent')) { /* баннер ещё на экране — не перекрываем */
+      var t0 = setInterval(function () { if (localStorage.getItem('cookie_consent')) { clearInterval(t0); arm(); } }, 2000);
+      setTimeout(function () { clearInterval(t0); }, 120000);
+      return;
+    }
+    arm();
+  } catch (e) {}
+  function arm() {
+    var shown = false;
+    function show() {
+      if (shown) return; shown = true;
+      window.removeEventListener('scroll', onScroll);
+      var el = document.createElement('aside');
+      el.className = 'tg-slidein'; el.setAttribute('role', 'complementary'); el.setAttribute('aria-label', 'Telegram-канал');
+      el.innerHTML = '<p>Новые статьи о ремонте и расчёты — в Telegram-канале «ДомЭксперт».</p>' +
+        '<a class="tg-slidein-btn" href="https://t.me/prodom_expert" target="_blank" rel="noopener">Подписаться</a>' +
+        '<button type="button" class="tg-slidein-close" aria-label="Закрыть">×</button>';
+      document.body.appendChild(el);
+      requestAnimationFrame(function () { el.classList.add('is-on'); });
+      if (window.duTrack) window.duTrack('tg_promo_shown', { placement: 'slidein' });
+      el.querySelector('.tg-slidein-btn').addEventListener('click', function () {
+        if (window.duTrack) window.duTrack('cta_click', { placement: 'tg_slidein' });
+      });
+      el.querySelector('.tg-slidein-close').addEventListener('click', function () {
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+        if (window.duTrack) window.duTrack('tg_promo_closed', { placement: 'slidein' });
+        el.classList.remove('is-on'); setTimeout(function () { el.remove(); }, 300);
+      });
+    }
+    function onScroll() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h > 0 && window.scrollY / h >= 0.5) show();
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    setTimeout(show, 20000);
+  }
+})();
