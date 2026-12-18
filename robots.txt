@@ -19,6 +19,8 @@ Disallow: /*?utm_
 
 # Sitemap: индекс карт — из него обходчик берёт sitemap.xml и sitemap-feeds.xml
 Sitemap: https://prodom-expert.ru/sitemap_index.xml
+# Только на .ru (в сборку .com не попадает): карта старых адресов с 301 на .com
+Sitemap: https://prodom-expert.ru/sitemap-move.xml
 
 # Публичный контент: явно разрешаем распространённым обходчикам (при необходимости ограничьте сами)
 User-agent: GPTBot
