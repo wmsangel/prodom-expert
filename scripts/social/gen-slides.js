@@ -106,7 +106,7 @@ function tplCover(s, size) {
     </defs>
     <rect width="${W}" height="${H}" fill="url(#grad)"/>
     ${brand(pad, pad + 24, true)}
-    ${chip(pad, titleTop - 74, s.rubric)}
+    ${chip(pad, titleTop - titleSize - 56, s.rubric)}
     <text font-family="${FONT}" font-weight="700" font-size="${titleSize}" fill="#fff" letter-spacing="-0.5">
       ${tspans(lines, pad, titleTop, lineH)}
     </text>
