@@ -2381,3 +2381,10 @@ h1, h2, h3, h4, h5 { font-family: var(--font-display); line-height: 1.3; color: 
 .tg-slidein-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; background: transparent; font-size: 1.5rem; line-height: 1; cursor: pointer; color: #555; }
 @media (max-width: 600px) { .tg-slidein { left: 12px; right: 12px; bottom: 76px; max-width: none; } }
 @media (prefers-reduced-motion: reduce) { .tg-slidein { transition: none; transform: none; } }
+/* Цвета плашки заданы явно для обеих тем: не наследуем --text (21.12: белое на белом в тёмной) */
+.tg-slidein p { color: #222222; }
+.tg-slidein .tg-slidein-btn, .tg-slidein .tg-slidein-btn:hover, .tg-slidein .tg-slidein-btn:visited { background: #17719f; color: #ffffff; }
+.tg-slidein .tg-slidein-close { color: #444444; }
+:root[data-theme="dark"] .tg-slidein { background: #1f2329; border-color: #444b56; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+:root[data-theme="dark"] .tg-slidein p { color: #f1f3f5; }
+:root[data-theme="dark"] .tg-slidein .tg-slidein-close { color: #d5d9e0; }
