@@ -408,12 +408,12 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 
-/* Проба 18.12–25.12.2026: выезжающая плашка «Подпишитесь на Telegram-канал».
-   Автоотключение по дате (конец 25.12 включительно). Показ: через 20 с или на 50 % прокрутки,
+/* Проба 18.12–31.12.2026: выезжающая плашка «Подпишитесь на Telegram-канал».
+   Автоотключение по дате (конец 31.12 включительно). Показ: через 20 с или на 50 % прокрутки,
    только после выбора в cookie-баннере; после закрытия не показываем 7 дней. */
 (function () {
   try {
-    if (Date.now() >= Date.UTC(2026, 11, 26)) return;
+    if (Date.now() >= Date.UTC(2027, 0, 1)) return;
     var KEY = 'tg_slidein_closed';
     var closed = parseInt(localStorage.getItem(KEY) || '0', 10);
     if (closed && Date.now() - closed < 7 * 864e5) return;
