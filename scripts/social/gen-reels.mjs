@@ -38,10 +38,12 @@ for (const post of posts) {
   args.push('-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo');
 
   const frames = Math.round(DUR * FPS);
+  const Z = `(540*(1-1/(1+0.06*in/${frames})))`;
   const f = slides.map((_, i) =>
     `[${i}:v]split[a${i}][b${i}];` +
     `[a${i}]scale=1920:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.25,loop=loop=${frames - 1}:size=1,fps=${FPS},setpts=N/${FPS}/TB[bg${i}];` +
-    `[b${i}]scale=3240:3240,zoompan=z='1+0.06*on/${frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1080:fps=${FPS}[fg${i}];` +
+    `[b${i}]scale=1080:1080,loop=loop=${frames - 1}:size=1,fps=${FPS},setpts=N/${FPS}/TB,` +
+    `perspective=x0='${Z}':y0='${Z}':x1='1080-${Z}':y1='${Z}':x2='${Z}':y2='1080-${Z}':x3='1080-${Z}':y3='1080-${Z}':eval=frame:interpolation=linear[fg${i}];` +
     `[bg${i}][fg${i}]overlay=0:420:shortest=1,setsar=1,format=yuv420p[v${i}]`);
   let last = '[v0]';
   for (let i = 1; i < slides.length; i++) {
