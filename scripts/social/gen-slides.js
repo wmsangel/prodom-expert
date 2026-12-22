@@ -77,6 +77,9 @@ function brand(x, y, light = true) {
     <text x="${x}" y="${y + 30}" font-family="${FONT}" font-weight="500" font-size="22" fill="${light ? C.accentL : C.onAccent}" opacity="0.85">prodom-expert.com</text>`;
 }
 
+// Анимируемый элемент (рилсы): при LAYERS-рендере выделяется в отдельный слой
+const anim = (inner) => `<g data-anim="1">${inner}</g>`;
+
 // Чип рубрики
 function chip(x, y, label, bg = C.accent, fg = C.onAccent) {
   const w = 40 + label.length * 15;
@@ -106,10 +109,8 @@ function tplCover(s, size) {
     </defs>
     <rect width="${W}" height="${H}" fill="url(#grad)"/>
     ${brand(pad, pad + 24, true)}
-    ${chip(pad, titleTop - titleSize - 56, s.rubric)}
-    <text font-family="${FONT}" font-weight="700" font-size="${titleSize}" fill="#fff" letter-spacing="-0.5">
-      ${tspans(lines, pad, titleTop, lineH)}
-    </text>
+    ${anim(chip(pad, titleTop - titleSize - 56, s.rubric))}
+    ${lines.map((l, i) => anim(`<text font-family="${FONT}" font-weight="700" font-size="${titleSize}" fill="#fff" letter-spacing="-0.5">${tspans([l], pad, titleTop + i * lineH, lineH)}</text>`)).join('\n    ')}
   </svg>`;
   return { svg, photo: s.photo };
 }
@@ -194,14 +195,14 @@ function tplMythFact(s, size) {
   const fact = wrap(s.fact, fSize, W - pad * 2, 0.52);
   const top = W === H ? 250 : 430;
   const mTop = top + 60;
-  const factTop = mTop + myth.length * mH + 110;
+  const factTop = mTop + myth.length * mH + 150;
   const fBodyTop = factTop + fact.length * fH + 30;
   const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
     <rect width="${W}" height="${H}" fill="${C.bg}"/>
     ${brand(pad, pad + 20, true)}
     ${chip(pad, top - 20, 'Миф', C.bad, '#fff')}
     <text font-family="${FONT}" font-weight="600" font-size="${mSize}" fill="${C.muted}"><tspan>${tspans(myth, pad, mTop + 40, mH)}</tspan></text>
-    ${chip(pad, factTop - 70, 'Факт', C.ok, '#06210f')}
+    ${chip(pad, factTop - 104, 'Факт', C.ok, '#06210f')}
     <text font-family="${FONT}" font-weight="700" font-size="${fSize}" fill="${C.ink}" letter-spacing="-0.5">${tspans(fact, pad, factTop, fH)}</text>
     <text x="${pad}" y="${Math.min(H - pad, fBodyTop + 40)}" font-family="${FONT}" font-weight="500" font-size="32" fill="${C.accentL}">${esc(s.cta || 'Разбор — в профиле →')}</text>
   </svg>`;
@@ -244,6 +245,22 @@ async function renderSlide(spec, size, outFile) {
   if (built.photo) {
     const base = await sharp(built.photo).resize(size.W, size.H, { fit: 'cover', position: 'attention' }).toBuffer();
     await sharp(base).composite([{ input: svgBuf, top: 0, left: 0 }]).png().toFile(outFile);
+    // слои для рилсов: фон без анимируемых элементов + по слою на элемент
+    const groups = [...built.svg.matchAll(/<g data-anim="1">[\s\S]*?<\/g>/g)].map((m) => m[0]);
+    if (groups.length) {
+      const head = built.svg.slice(0, built.svg.indexOf('>') + 1);
+      let rest = built.svg;
+      for (const g of groups) rest = rest.replace(g, '');
+      const lay = outFile.replace(/\.png$/, '');
+      await sharp(base).composite([{ input: Buffer.from(rest), top: 0, left: 0 }]).png().toFile(lay + '.base.png');
+      const layers = [];
+      for (let i = 0; i < groups.length; i++) {
+        const f = `${lay}.layer${i}.png`;
+        await sharp(Buffer.from(head + groups[i] + '</svg>'), { density: 72 }).resize(size.W, size.H).png().toFile(f);
+        layers.push({ file: f, y: 0 });
+      }
+      fs.writeFileSync(lay + '.layers.json', JSON.stringify({ base: lay + '.base.png', layers }, null, 1));
+    }
   } else {
     await sharp(svgBuf, { density: 72 }).resize(size.W, size.H).png().toFile(outFile);
   }
