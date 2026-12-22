@@ -17,7 +17,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'out');
 const { POSTS } = createRequire(import.meta.url)('./posts.js');
 
-const DUR = 3.6;   // секунд на слайд
+const DUR = +process.env.DUR || 3.6;   // секунд на слайд
 const FADE = 0.4;  // перелистывание
 const FPS = 30;
 

@@ -1,0 +1,23 @@
+{
+ "account": "prodom_expert",
+ "published": [
+  {
+   "n": "p1",
+   "kind": "carousel",
+   "date": "2026-12-22",
+   "url": "https://www.instagram.com/prodom_expert/p/DhPFg_6CNdp/"
+  },
+  {
+   "n": "p1-reel",
+   "kind": "reel",
+   "date": "2026-12-22",
+   "url": "https://www.instagram.com/prodom_expert/reel/DhPFuSBP36Y/"
+  }
+ ],
+ "skipped": [
+  {
+   "n": "p5",
+   "reason": "сторис, через веб не публикуется"
+  }
+ ]
+}
