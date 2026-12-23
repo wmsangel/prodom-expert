@@ -7,6 +7,7 @@
 .sk-wrap{overflow-x:auto}
 .sk-chk{white-space:nowrap}.sk-chk label{display:inline-flex;gap:.25rem;margin-right:.5rem;font-size:.85rem;align-items:center}
 .sk-chk label[hidden],.sk-rooms[hidden]{display:none}
+.sk-tpl{margin:.25rem 0 0}.sk-tpl select{max-width:100%}
 .sk-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.75rem 0}
 </style>
 <form class="calc" data-calc="smeta-po-komnatam">
@@ -21,6 +22,17 @@
         <span class="calc-field-hint">Кухня, санузел и коридор считаются отдельно</span>
       </div>
       <div class="calc-field">
+        <label for="sk-tpl">Шаблон квартиры</label>
+        <select id="sk-tpl" name="tpl" data-sk-tpl>
+          <option value="">— заполню сам —</option>
+          <option value="stud">Студия: комната, санузел, коридор</option>
+          <option value="1k">1-комнатная: комната, кухня, санузел, коридор</option>
+          <option value="2k">2-комнатная: гостиная, спальня, кухня, санузел, коридор</option>
+          <option value="3k">3-комнатная: гостиная, спальня, детская, кухня, санузел, коридор</option>
+        </select>
+        <span class="calc-field-hint">Подставит типовые размеры для старта: замените их своими замерами</span>
+      </div>
+      <div class="calc-field">
         <label for="sk-zapas">Запас на непредвиденное, %</label>
         <input type="number" id="sk-zapas" name="zapas" value="10" min="0" max="50" step="1" inputmode="numeric">
         <span class="calc-field-hint">Добавляется к итогу; 0 — без запаса</span>
@@ -30,6 +42,7 @@
   <fieldset class="sk-rooms" data-room="1">
     <legend>Помещение 1</legend>
     <div class="calc-fields">
+      <div class="calc-field"><label for="sk-t1">Тип помещения</label><select id="sk-t1" name="t1" data-sk-type="1"><option value="">— свой вариант —</option><option value="gost">Гостиная</option><option value="spal">Спальня</option><option value="det">Детская</option><option value="kuh">Кухня</option><option value="san">Санузел</option><option value="kor">Коридор</option><option value="lodzh">Лоджия</option><option value="stud">Студия</option></select></div>
       <div class="calc-field"><label for="sk-nm1">Название</label><input type="text" id="sk-nm1" name="nm1" value="Гостиная" maxlength="24"></div>
       <div class="calc-field"><label for="sk-l1">Длина, м</label><input type="number" id="sk-l1" name="l1" value="5" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
       <div class="calc-field"><label for="sk-w1">Ширина, м</label><input type="number" id="sk-w1" name="w1" value="3.5" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
@@ -42,6 +55,7 @@
   <fieldset class="sk-rooms" data-room="2">
     <legend>Помещение 2</legend>
     <div class="calc-fields">
+      <div class="calc-field"><label for="sk-t2">Тип помещения</label><select id="sk-t2" name="t2" data-sk-type="2"><option value="">— свой вариант —</option><option value="gost">Гостиная</option><option value="spal">Спальня</option><option value="det">Детская</option><option value="kuh">Кухня</option><option value="san">Санузел</option><option value="kor">Коридор</option><option value="lodzh">Лоджия</option><option value="stud">Студия</option></select></div>
       <div class="calc-field"><label for="sk-nm2">Название</label><input type="text" id="sk-nm2" name="nm2" value="Кухня" maxlength="24"></div>
       <div class="calc-field"><label for="sk-l2">Длина, м</label><input type="number" id="sk-l2" name="l2" value="3" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
       <div class="calc-field"><label for="sk-w2">Ширина, м</label><input type="number" id="sk-w2" name="w2" value="3.5" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
@@ -54,6 +68,7 @@
   <fieldset class="sk-rooms" data-room="3">
     <legend>Помещение 3</legend>
     <div class="calc-fields">
+      <div class="calc-field"><label for="sk-t3">Тип помещения</label><select id="sk-t3" name="t3" data-sk-type="3"><option value="">— свой вариант —</option><option value="gost">Гостиная</option><option value="spal">Спальня</option><option value="det">Детская</option><option value="kuh">Кухня</option><option value="san">Санузел</option><option value="kor">Коридор</option><option value="lodzh">Лоджия</option><option value="stud">Студия</option></select></div>
       <div class="calc-field"><label for="sk-nm3">Название</label><input type="text" id="sk-nm3" name="nm3" value="Санузел" maxlength="24"></div>
       <div class="calc-field"><label for="sk-l3">Длина, м</label><input type="number" id="sk-l3" name="l3" value="2" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
       <div class="calc-field"><label for="sk-w3">Ширина, м</label><input type="number" id="sk-w3" name="w3" value="1.7" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
@@ -66,6 +81,7 @@
   <fieldset class="sk-rooms" data-room="4" hidden>
     <legend>Помещение 4</legend>
     <div class="calc-fields">
+      <div class="calc-field"><label for="sk-t4">Тип помещения</label><select id="sk-t4" name="t4" data-sk-type="4"><option value="">— свой вариант —</option><option value="gost">Гостиная</option><option value="spal">Спальня</option><option value="det">Детская</option><option value="kuh">Кухня</option><option value="san">Санузел</option><option value="kor">Коридор</option><option value="lodzh">Лоджия</option><option value="stud">Студия</option></select></div>
       <div class="calc-field"><label for="sk-nm4">Название</label><input type="text" id="sk-nm4" name="nm4" value="Коридор" maxlength="24"></div>
       <div class="calc-field"><label for="sk-l4">Длина, м</label><input type="number" id="sk-l4" name="l4" value="4" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
       <div class="calc-field"><label for="sk-w4">Ширина, м</label><input type="number" id="sk-w4" name="w4" value="1.2" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
@@ -78,6 +94,7 @@
   <fieldset class="sk-rooms" data-room="5" hidden>
     <legend>Помещение 5</legend>
     <div class="calc-fields">
+      <div class="calc-field"><label for="sk-t5">Тип помещения</label><select id="sk-t5" name="t5" data-sk-type="5"><option value="">— свой вариант —</option><option value="gost">Гостиная</option><option value="spal">Спальня</option><option value="det">Детская</option><option value="kuh">Кухня</option><option value="san">Санузел</option><option value="kor">Коридор</option><option value="lodzh">Лоджия</option><option value="stud">Студия</option></select></div>
       <div class="calc-field"><label for="sk-nm5">Название</label><input type="text" id="sk-nm5" name="nm5" value="Спальня" maxlength="24"></div>
       <div class="calc-field"><label for="sk-l5">Длина, м</label><input type="number" id="sk-l5" name="l5" value="4" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
       <div class="calc-field"><label for="sk-w5">Ширина, м</label><input type="number" id="sk-w5" name="w5" value="3" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
@@ -90,6 +107,7 @@
   <fieldset class="sk-rooms" data-room="6" hidden>
     <legend>Помещение 6</legend>
     <div class="calc-fields">
+      <div class="calc-field"><label for="sk-t6">Тип помещения</label><select id="sk-t6" name="t6" data-sk-type="6"><option value="">— свой вариант —</option><option value="gost">Гостиная</option><option value="spal">Спальня</option><option value="det">Детская</option><option value="kuh">Кухня</option><option value="san">Санузел</option><option value="kor">Коридор</option><option value="lodzh">Лоджия</option><option value="stud">Студия</option></select></div>
       <div class="calc-field"><label for="sk-nm6">Название</label><input type="text" id="sk-nm6" name="nm6" value="Детская" maxlength="24"></div>
       <div class="calc-field"><label for="sk-l6">Длина, м</label><input type="number" id="sk-l6" name="l6" value="3.5" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
       <div class="calc-field"><label for="sk-w6">Ширина, м</label><input type="number" id="sk-w6" name="w6" value="3" min="0.5" max="30" step="0.1" inputmode="decimal"></div>
@@ -163,11 +181,12 @@
 
   <h2>Как составить смету по шагам</h2>
   <ol>
+    <li>Для быстрого старта выберите шаблон квартиры (студия, 1-, 2- или 3-комнатная) или тип у отдельного помещения: калькулятор подставит типовые размеры, число розеток и светильников. Это стартовые значения для примера, а не норма — замените их своими замерами.</li>
     <li>Замерьте комнаты и впишите размеры. Окна и двери можно оценить по стандартной коробке, точный расчёт окон есть в <a href="/calc/razmer-okna/">калькуляторе размера окна</a>.</li>
     <li>Для каждой работы отметьте комнаты. Например, плитку и гидроизоляцию отмечают только для санузла, а демонтаж пола — только там, где пол действительно меняют.</li>
     <li>Запросите прайс у бригады или возьмите расценки из предложений нескольких подрядчиков и впишите их по строкам. Материалы можно оценить отдельно: расход на м² считают калькуляторы <a href="/calc/shpaklevka/">шпаклёвки</a>, <a href="/calc/kraska/">краски</a>, <a href="/calc/plitka/">плитки</a> и <a href="/calc/styazhka/">стяжки</a>.</li>
     <li>Задайте запас на непредвиденное: в старом жилье скрытые дефекты вскрываются при демонтаже, поэтому запас там нужен больше, чем в новостройке.</li>
-    <li>Скачайте CSV или распечатайте смету и сравните её с предложениями бригад построчно.</li>
+    <li>Скачайте смету в Excel (.xlsx) или CSV либо распечатайте её и сравните её с предложениями бригад построчно.</li>
   </ol>
   <p>Если нужна быстрая прикидка без собственных цен, откройте <a href="/calc/smeta-remonta/">калькулятор сметы на ремонт</a>, а долю бюджета по этапам покажет <a href="/calc/byudzhet-po-etapam/">калькулятор бюджета по этапам</a>. Порядок работ и что учитывать при приёмке, разобраны в статьях <a href="/article/posledovatelnost-remonta-chek-list/">последовательность ремонта</a> и <a href="/article/zamena-provodki-v-kvartire/">замена проводки в квартире</a>.</p>
 
@@ -179,7 +198,7 @@
   <h3>Что входит в смету, а что нет?</h3>
   <p>Здесь считаются отделочные работы по комнатам, плинтус, розетки и светильники. Сантехнику, кухню, двери, окна, вывоз мусора и услуги дизайнера добавляйте отдельными строками в выгруженный CSV.</p>
   <h3>Как поделиться или сохранить смету?</h3>
-  <p>Нажмите «Скопировать ссылку на расчёт»: все значения лежат в адресе. Для Excel и Google Таблиц скачайте CSV, для бумаги нажмите «Печать».</p>
+  <p>Нажмите «Скопировать ссылку на расчёт»: все значения лежат в адресе после #, на сервер они не отправляются, и по ссылке смета откроется у любого с теми же цифрами. Для Excel скачайте файл .xlsx: в нём суммы строк, запас и итог — формулы, поэтому можно менять цены прямо в таблице. Для Google Таблиц подойдёт тот же .xlsx или CSV, для бумаги — «Печать».</p>
   <h3>Откуда берётся площадь стен?</h3>
   <p>Периметр комнаты умножается на высоту, из результата вычитаются окна и двери, которые вы указали. Нишу, арку или скошенный потолок учитывайте поправкой в размерах.</p>
 </section>
@@ -207,7 +226,7 @@ DomCalc.register('smeta-po-komnatam', function (v, f) {
     var L = v['l' + i] || 0, Wd = v['w' + i] || 0, H = v['h' + i] || 0, op = v['op' + i] || 0;
     if (L <= 0 || Wd <= 0 || H <= 0) { return f.note('Укажите длину, ширину и высоту помещения ' + i + '.'); }
     var per = 2 * (L + Wd), pol = L * Wd, sten = Math.max(per * H - op, 0);
-    rooms.push({ i: i, nm: (v['nm' + i] || ('Помещение ' + i)).slice(0, 24), pol: pol, per: per, sten: sten, ro: Math.round(v['ro' + i] || 0), sv: Math.round(v['sv' + i] || 0), cost: 0 });
+    rooms.push({ L: L, Wd: Wd, H: H, op: op, i: i, nm: (v['nm' + i] || ('Помещение ' + i)).slice(0, 24), pol: pol, per: per, sten: sten, ro: Math.round(v['ro' + i] || 0), sv: Math.round(v['sv' + i] || 0), cost: 0 });
   }
   var lines = [], tot = [], anyPrice = false, sumA = 0, sumB = 0;
   for (k = 0; k < W.length; k++) {
@@ -242,12 +261,60 @@ DomCalc.register('smeta-po-komnatam', function (v, f) {
   });
   t2 += '</tbody></table></div>';
   out += t1 + t2;
-  out += '<div class="sk-actions"><button type="button" class="btn btn-primary" data-sk="csv">Скачать CSV</button> <button type="button" class="btn btn-outline" data-sk="print">Печать</button></div>';
+  out += '<div class="sk-actions"><button type="button" class="btn btn-primary" data-sk="xlsx">Скачать Excel (.xlsx)</button> <button type="button" class="btn btn-outline" data-sk="csv">Скачать CSV</button> <button type="button" class="btn btn-outline" data-sk="print">Печать</button></div>';
   out += f.note('Объёмы посчитаны по введённым размерам, цены — ваши. Это основа для сравнения предложений бригад, а не договорная смета: уточните объёмы замером на месте.');
 
   window.__skData = { lines: lines, grand: grand, base: base, zapas: zapas, reserve: reserve, rooms: rooms, anyPrice: anyPrice, html: t1 + t2, total: f.money(grand) };
   return out;
 });
+
+/* Шаблоны помещений: стартовые значения для примера (не нормативы), пользователь их меняет.
+   [название, длина, ширина, высота, окна и двери м², розетки, светильники, работы, которые по умолчанию не нужны] */
+(function () {
+  if (window.__skTplBound) { return; }
+  window.__skTplBound = true;
+  var T = {
+    gost: ['Гостиная', 5, 3.5, 2.7, 4, 8, 3, []],
+    spal: ['Спальня', 4, 3.2, 2.7, 2.5, 6, 2, []],
+    det: ['Детская', 3.5, 3, 2.7, 2.5, 7, 2, []],
+    kuh: ['Кухня', 3, 3.5, 2.7, 2.5, 10, 2, []],
+    san: ['Санузел', 2, 1.7, 2.7, 1.6, 3, 1, [4, 6]],
+    kor: ['Коридор', 4, 1.4, 2.7, 2, 4, 2, []],
+    lodzh: ['Лоджия', 3, 1.2, 2.6, 3, 2, 1, [1, 2, 7]],
+    stud: ['Студия', 6, 4, 2.7, 5, 10, 4, []]
+  };
+  var A = { stud: ['stud', 'san', 'kor'], '1k': ['gost', 'kuh', 'san', 'kor'], '2k': ['gost', 'spal', 'kuh', 'san', 'kor'], '3k': ['gost', 'spal', 'det', 'kuh', 'san', 'kor'] };
+  function setv(form, name, val) {
+    var el = form.elements[name];
+    if (!el) { return; }
+    if (el.type === 'checkbox') { el.checked = !!val; } else { el.value = val; }
+  }
+  function fill(form, i, key) {
+    var t = T[key];
+    if (!t) { return; }
+    setv(form, 't' + i, key);
+    setv(form, 'nm' + i, t[0]); setv(form, 'l' + i, t[1]); setv(form, 'w' + i, t[2]); setv(form, 'h' + i, t[3]);
+    setv(form, 'op' + i, t[4]); setv(form, 'ro' + i, t[5]); setv(form, 'sv' + i, t[6]);
+    for (var k = 1; k <= 9; k++) { setv(form, 'w' + k + 'r' + i, t[7].indexOf(k) < 0); }
+  }
+  function rerun(form) { form.dispatchEvent(new Event('input', { bubbles: true })); form.dispatchEvent(new Event('change', { bubbles: true })); }
+  document.addEventListener('change', function (e) {
+    var el = e.target, form = el && el.form;
+    if (!form || form.getAttribute('data-calc') !== 'smeta-po-komnatam') { return; }
+    if (el.hasAttribute('data-sk-tpl')) {
+      var list = A[el.value];
+      if (!list) { return; }
+      setv(form, 'n', list.length);
+      list.forEach(function (key, idx) { fill(form, idx + 1, key); });
+      if (window.duTrack) { window.duTrack('tool_used', { tool: 'smeta-po-komnatam', action: 'template_' + el.value }); }
+      rerun(form);
+    } else if (el.hasAttribute('data-sk-type') && el.value) {
+      fill(form, +el.getAttribute('data-sk-type'), el.value);
+      if (window.duTrack) { window.duTrack('tool_used', { tool: 'smeta-po-komnatam', action: 'room_type' }); }
+      rerun(form);
+    }
+  });
+})();
 
 (function () {
   if (window.__skBound) { return; }
@@ -257,7 +324,40 @@ DomCalc.register('smeta-po-komnatam', function (v, f) {
     var b = e.target && e.target.closest ? e.target.closest('[data-sk]') : null;
     var d = window.__skData;
     if (!b || !d) { return; }
-    if (b.getAttribute('data-sk') === 'csv') {
+    if (b.getAttribute('data-sk') === 'xlsx') {
+      var go = function () {
+        var hdr = ['Помещение', 'Работа', 'Ед.', 'Объём', 'Работа, ₽ за ед.', 'Материалы, ₽ за ед.', 'Сумма, ₽'].map(function (v) { return { v: v, s: 'h' }; });
+        var rows = [hdr], r = 1;
+        d.lines.forEach(function (l) {
+          r++;
+          rows.push([l[0], l[1], l[2], { v: Math.round(l[3] * 100) / 100, s: 'd' }, l[4], l[5], { f: 'D' + r + '*(E' + r + '+F' + r + ')', v: Math.round(l[6]), s: 'n' }]);
+        });
+        var last = r;
+        r++;
+        rows.push(['', 'Запас на непредвиденное', '%', d.zapas, '', '', { f: last > 1 ? 'ROUND(SUM(G2:G' + last + ')*D' + r + '/100,0)' : '0', v: Math.round(d.reserve), s: 'n' }]);
+        r++;
+        rows.push([{ v: 'Итого', s: 'b' }, '', '', '', '', '', { f: 'SUM(G2:G' + (r - 1) + ')', v: Math.round(d.grand), s: 'bn' }]);
+        rows.push([]);
+        rows.push(['Цены в таблице — ваши, объёмы рассчитаны по введённым размерам. Меняйте цены в столбцах E и F: суммы и итог пересчитаются. prodom-expert.com/calc/smeta-po-komnatam/']);
+        var rr = [['Помещение', 'Длина, м', 'Ширина, м', 'Высота, м', 'Окна и двери, м²', 'Пол, м²', 'Стены, м²', 'Плинтус, м', 'Розетки, шт.', 'Светильники, шт.'].map(function (v) { return { v: v, s: 'h' }; })];
+        d.rooms.forEach(function (m) {
+          rr.push([m.nm, m.L, m.Wd, m.H, m.op, { v: Math.round(m.pol * 100) / 100, s: 'd' }, { v: Math.round(m.sten * 100) / 100, s: 'd' }, { v: Math.round(m.per * 100) / 100, s: 'd' }, m.ro, m.sv]);
+        });
+        window.DuXlsx.download([
+          { name: 'Смета', widths: [20, 38, 12, 10, 16, 20, 14], rows: rows },
+          { name: 'Комнаты', widths: [20, 10, 10, 10, 16, 10, 10, 11, 12, 15], rows: rr }
+        ], 'smeta-remonta-po-komnatam.xlsx');
+        track('download', { tool: 'smeta-po-komnatam', format: 'xlsx' });
+      };
+      if (window.DuXlsx) { go(); }
+      else {
+        var sc = document.createElement('script');
+        sc.src = '/assets/js/xlsx-lite.js?v=1';
+        sc.onload = go;
+        sc.onerror = function () { b.textContent = 'Не удалось собрать файл: скачайте CSV'; };
+        document.head.appendChild(sc);
+      }
+    } else if (b.getAttribute('data-sk') === 'csv') {
       var q = function (x) { x = String(x); return /[;"\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
       var rows = [['Помещение', 'Работа', 'Ед.', 'Объём', 'Работа, ₽ за ед.', 'Материалы, ₽ за ед.', 'Сумма, ₽']];
       d.lines.forEach(function (l) { rows.push([l[0], l[1], l[2], String(Math.round(l[3] * 100) / 100).replace('.', ','), l[4], l[5], Math.round(l[6])]); });
