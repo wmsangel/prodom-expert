@@ -76,6 +76,19 @@ if ($isPrefetch || $looksLikeBot || !$cameFromUs || $notNavigation || $noUserGes
 // только для Admitad-deeplink (путь /g/ или /c/), чтобы не ломать ссылки других
 // сетей (Indoleads и пр. — другой формат меток).
 $p = isset($_GET['p']) ? preg_replace('/[^A-Za-z0-9_-]/', '', (string) $_GET['p']) : '';
+// Категорийный диплинк: на странице-источнике ведём в профильную категорию магазина
+// (Admitad — ulp, Indoleads — url). Нет записи — главная магазина, как раньше.
+$dlTarget = ($p !== '') ? (domexpert_go_deeplinks()[$id][$p] ?? '') : '';
+if ($dlTarget !== '') {
+  $dlPath = (string) parse_url($url, PHP_URL_PATH);
+  $dlHost = strtolower((string) parse_url($url, PHP_URL_HOST));
+  $dlSep  = (strpos($url, '?') !== false ? '&' : '?');
+  if (preg_match('#/[gc]/#', $dlPath)) {
+    $url .= $dlSep . 'ulp=' . rawurlencode($dlTarget);
+  } elseif (preg_match('/^ru\.|\.xyz$|trackerpro|gettracker|io0\d|io10|z0\d|i0\d/', $dlHost)) {
+    $url .= $dlSep . 'url=' . rawurlencode($dlTarget);
+  }
+}
 if ($p !== '') {
   $path = (string) parse_url($url, PHP_URL_PATH);
   $host = strtolower((string) parse_url($url, PHP_URL_HOST));

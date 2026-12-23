@@ -16,7 +16,7 @@
  *     (разбор версии в UA), считается отдельно как click-legacy.
  * Каждый исход шлётся в сетевой маячок событием go_hit{reason, net} — без IP и UA.
  */
-import { OFFERS } from "./offers.js";
+import { OFFERS, DEEPLINKS } from "./offers.js";
 
 const NOINDEX = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
 const OUR_HOSTS = [
@@ -117,6 +117,12 @@ export const onRequest = async ({ params, request, waitUntil }) => {
   //  • Indoleads → p1=<p>
   const p = (new URL(request.url)).searchParams.get("p") || "";
   const psafe = p.replace(/[^A-Za-z0-9_-]/g, "");
+  // Категорийный диплинк: на странице-источнике ведём в профильную категорию магазина.
+  // Admitad — параметр ulp, Indoleads — параметр url. Нет записи — главная, как раньше.
+  const target = psafe && DEEPLINKS[id] ? DEEPLINKS[id][psafe] : "";
+  if (target && (net === "admitad" || net === "indoleads")) {
+    url += (url.includes("?") ? "&" : "?") + (net === "admitad" ? "ulp" : "url") + "=" + encodeURIComponent(target);
+  }
   if (psafe) {
     const param = net === "admitad" ? "subid" : net === "leadssu" ? "aff_sub1" : net === "indoleads" ? "p1" : net === "planner5d" ? "sub1" : "";
     const val = net === "planner5d" ? "prodom-" + psafe : psafe;   // Affise: sub1 = prodom-<страница>

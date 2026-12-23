@@ -680,6 +680,39 @@ if (!function_exists('domexpert_affiliate_url_by_id')) {
   }
 }
 
+if (!function_exists('domexpert_go_deeplinks')) {
+  /**
+   * Категорийные диплинки (24.12.2026): оффер → слаг страницы-источника (?p= из /go) →
+   * целевая страница магазина. Без записи клик ведёт на главную магазина, как раньше.
+   * Адреса категорий проверены в браузере 24.12.2026; ссылки через сеть проверены кликом
+   * (Admitad — параметр ulp, Indoleads — параметр url; sub-id сохраняется).
+   * Адреса — с обычными (не процентными) символами: редиректор кодирует их сам, один раз.
+   * Твой Дом: категорий стройматериалов в каталоге нет, но товары есть — ведём в поиск
+   * по сайту; обоев там нет (поиск «обои» → 404), поэтому для oboi записи нет.
+   */
+  function domexpert_go_deeplinks(): array {
+    return [
+      'petrovich' => [
+        'oboi'        => 'https://petrovich.ru/catalog/12102/',
+        'laminat'     => 'https://petrovich.ru/catalog/1550/',
+        'plitka'      => 'https://petrovich.ru/catalog/1351/',
+        'shtukaturka' => 'https://petrovich.ru/catalog/1447/',
+      ],
+      'megastroy' => [
+        'oboi'        => 'https://megastroy.com/catalog/dekorativnye-oboi',
+        'laminat'     => 'https://megastroy.com/catalog/laminat',
+        'plitka'      => 'https://megastroy.com/catalog/plitka',
+        'shtukaturka' => 'https://megastroy.com/catalog/shtukaturka',
+      ],
+      'tvoydom' => [
+        'laminat'     => 'https://tvoydom.ru/search/?q=ламинат',
+        'plitka'      => 'https://tvoydom.ru/search/?q=плитка',
+        'shtukaturka' => 'https://tvoydom.ru/search/?q=штукатурка',
+      ],
+    ];
+  }
+}
+
 if (!function_exists('domexpert_go_attrs')) {
   /**
    * Вариант B' (сетевой стандарт 27.11): в статическом HTML нет ни /go-URL, ни

@@ -84,6 +84,9 @@ $json = json_encode($m, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETT
 $out = "// АВТО-ГЕНЕРАЦИЯ build.sh из includes/affiliate.php — руками не править.\n";
 $out .= "// Карта id → партнёрский deeplink для functions/go/[id].js (.com).\n";
 $out .= "export const OFFERS = ".$json.";\n";
+$dl = json_encode(domexpert_go_deeplinks(), JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT);
+$out .= "// Категорийные диплинки: оффер → слаг страницы (?p=) → адрес категории магазина.\n";
+$out .= "export const DEEPLINKS = ".$dl.";\n";
 file_put_contents("scripts/static/functions/go/offers.js", $out);
 fwrite(STDERR, "  ✓ offers.js: ".count($m)." партнёрских целей для /go\n");
 '

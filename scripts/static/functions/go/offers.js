@@ -37,3 +37,23 @@ export const OFFERS = {
     "banner-divanboss": "https://zallj.com/g/g3odrskrah5593ebc048fb3b97602e/?i=4&erid=2bL9aMPo2e49hMef4rqUKy1pYL",
     "banner-profi": "https://dkfrh.com/g/9oieanlurm5593ebc0487e4bf1243c/?i=4&erid=2bL9aMPo2e49hMef4rqyCujmBL"
 };
+// Категорийные диплинки: оффер → слаг страницы (?p=) → адрес категории магазина.
+export const DEEPLINKS = {
+    "petrovich": {
+        "oboi": "https://petrovich.ru/catalog/12102/",
+        "laminat": "https://petrovich.ru/catalog/1550/",
+        "plitka": "https://petrovich.ru/catalog/1351/",
+        "shtukaturka": "https://petrovich.ru/catalog/1447/"
+    },
+    "megastroy": {
+        "oboi": "https://megastroy.com/catalog/dekorativnye-oboi",
+        "laminat": "https://megastroy.com/catalog/laminat",
+        "plitka": "https://megastroy.com/catalog/plitka",
+        "shtukaturka": "https://megastroy.com/catalog/shtukaturka"
+    },
+    "tvoydom": {
+        "laminat": "https://tvoydom.ru/search/?q=ламинат",
+        "plitka": "https://tvoydom.ru/search/?q=плитка",
+        "shtukaturka": "https://tvoydom.ru/search/?q=штукатурка"
+    }
+};
