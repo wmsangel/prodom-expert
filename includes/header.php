@@ -266,6 +266,10 @@ if (!function_exists('esc')) {
        события (duTrack в main.js/calc.js) не терялись до загрузки b.js. -->
   <script>window.iznTrack=window.iznTrack||function(){(window.iznTrackQ=window.iznTrackQ||[]).push(arguments)}</script>
   <script defer src="https://b.izntools.com/b.js"></script>
+  <!-- Новогодний снег со снеговиком (владелец, 23.12.2026): скрипт сам выключается после
+       14.01.2027, строку убрать потом. Холст не ловит клики, z-index 40; кнопки .fab и
+       .tg-slidein выше (900). -->
+  <script defer src="https://b.izntools.com/snow.js"></script>
 </head>
 <body>
 
