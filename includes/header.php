@@ -270,6 +270,9 @@ if (!function_exists('esc')) {
        14.01.2027, строку убрать потом. Холст не ловит клики, z-index 40; кнопки .fab и
        .tg-slidein выше (900). -->
   <script defer src="https://b.izntools.com/snow.js"></script>
+  <!-- Новогоднее поздравление (NETWORK-NOTICES 21.12): 24.12.2026–10.01.2027, потом убрать.
+       Класс ставится до отрисовки, чтобы полоса не сдвигала страницу. -->
+  <script>try{var d=new Date();if(d>=new Date(2026,11,24)&&d<new Date(2027,0,11)&&!localStorage.getItem('ny2027_off'))document.documentElement.classList.add('ny-on')}catch(e){}</script>
 </head>
 <body>
 
@@ -308,3 +311,12 @@ if (!function_exists('esc')) {
     </div>
   </div>
 </header>
+
+<?php if (strpos((string)($_SERVER['REQUEST_URI'] ?? ''), 'podderzhat') === false): ?>
+<aside class="ny-banner" aria-label="Новогоднее поздравление">
+  <span class="ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <p class="ny-text"><span aria-hidden="true">🎄</span> <strong>С Новым годом!</strong> Пусть в 2027-м ремонт идёт по смете, а дома будет тепло.
+    <a href="/calc/smeta-po-komnatam/" onclick="window.duTrack&&window.duTrack('cta_click',{placement:'newyear'})">Составить смету</a></p>
+  <button type="button" class="ny-close" aria-label="Закрыть поздравление" onclick="document.documentElement.classList.remove('ny-on');try{localStorage.setItem('ny2027_off','1')}catch(e){}">×</button>
+</aside>
+<?php endif; ?>
