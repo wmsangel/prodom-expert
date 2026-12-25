@@ -127,6 +127,8 @@ fi
 for f in sitemap.xml sitemap-feeds.xml sitemap_index.xml; do
   [ -f "$f" ] && sed "s#$OLD#$NEW#g" "$f" > "$OUT/$f"
 done
+# lastmod в sitemap_index — самая свежая дата из самих карт, а не вписанная руками
+python3 scripts/static/sitemap-index-lastmod.py "$OUT"
 grep -v -e "sitemap-move" -e "Только на .ru" robots.txt | sed "s#$OLD#$NEW#g" > "$OUT/robots.txt"
 
 # 5) Cloudflare Pages: .php отдаём как HTML; rss.php — как XML

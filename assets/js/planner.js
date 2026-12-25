@@ -1489,7 +1489,7 @@
       if (stages[s.key] <= 0) { return; }
       var d = Math.max(1, Math.round(area * s.perM2));
       work += d;
-      rows.push({ name: s.name, days: d, hue: s.hue });
+      rows.push({ key: s.key, name: s.name, days: d, hue: s.hue });
     });
     // Стяжка сохнет около недели на первые 40 мм, ждать приходится календарно.
     var pause = stages.rough > 0 ? 14 : 0;
@@ -1632,8 +1632,149 @@
       plural(s.calendar, 'дня', 'дней', 'дней') + ', это ' + num(s.months, 1) + ' мес. ' +
       (s.pause ? 'В срок включено ' + s.pause + ' дней на набор прочности стяжки — ждать придётся независимо от числа рабочих.' : '') +
       '</p>';
+    html += '<div class="pl-dates"><label class="pl-inline"><span>Дата начала работ</span>' +
+      '<input type="date" id="pl-start" value="' + esc(startDate) + '"></label>' +
+      '<div id="pl-dates-table"></div>' +
+      '<div class="pl-group-row"><button type="button" class="pl-btn pl-btn-accent" data-plan="xlsx">Скачать график (.xlsx)</button>' +
+      '<button type="button" class="pl-btn" data-plan="ics">Добавить в календарь (.ics)</button></div></div>';
     box.innerHTML = html;
+    renderDates(s);
   }
+
+  // ── План-график по датам ──────────────────────────────────────────────────
+
+  var START_KEY = 'pl_start';
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoDate(d) { return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()); }
+  function ruDate(d) { return pad2(d.getUTCDate()) + '.' + pad2(d.getUTCMonth() + 1) + '.' + d.getUTCFullYear(); }
+  function parseIso(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m || +m[1] < 2000 || +m[1] > 2100) { return null; }
+    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  }
+  function addDays(d, n) { return new Date(d.getTime() + n * 864e5); }
+  function toWorkday(d) { while (d.getUTCDay() === 0 || d.getUTCDay() === 6) { d = addDays(d, 1); } return d; }
+  function nextMonday() {
+    var now = new Date();
+    var d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    return isoDate(addDays(d, ((8 - d.getUTCDay()) % 7) || 7));
+  }
+  var startDate = (function () {
+    var v = '';
+    try { v = window.localStorage.getItem(START_KEY) || ''; } catch (e) { v = ''; }
+    return parseIso(v) ? v : nextMonday();
+  })();
+
+  /** Этапы идут подряд по будням; после черновой отделки — календарная пауза на стяжку. */
+  function datedPlan(s) {
+    var cur = parseIso(startDate), out = [];
+    if (!cur) { return out; }
+    s.rows.forEach(function (row) {
+      var from = toWorkday(cur), to = from, i;
+      for (i = 1; i < row.days; i++) { to = toWorkday(addDays(to, 1)); }
+      out.push({ name: row.name, from: from, to: to, days: row.days, note: '' });
+      cur = addDays(to, 1);
+      if (s.pause && row.key === 'rough') {
+        out.push({ name: 'Набор прочности стяжки', from: cur, to: addDays(cur, s.pause - 1), days: 0,
+                   note: s.pause + ' календарных дней, работы по полу не ведутся' });
+        cur = addDays(cur, s.pause);
+      }
+    });
+    return out;
+  }
+
+  function renderDates(s) {
+    var box = el('pl-dates-table');
+    if (!box) { return; }
+    var plan = datedPlan(s);
+    if (!plan.length) { box.innerHTML = '<p class="pl-note">Укажите дату начала — появятся даты этапов.</p>'; return; }
+    var html = '<div class="pl-table-wrap"><table class="pl-table"><thead><tr><th>Этап</th><th>Начало</th><th>Окончание</th><th>Рабочих дней</th></tr></thead><tbody>';
+    plan.forEach(function (p) {
+      html += '<tr><td>' + esc(p.name) + '</td><td>' + ruDate(p.from) + '</td><td>' + ruDate(p.to) + '</td><td>' + (p.days || '—') + '</td></tr>';
+    });
+    box.innerHTML = html + '</tbody></table></div><p class="pl-note">Окончание всех этапов — <strong>' +
+      ruDate(plan[plan.length - 1].to) + '</strong>. Выходные пропущены, праздники не учтены: сдвиньте даты под свой календарь.</p>';
+  }
+
+  function saveBlob(text, type, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  /** Строки iCalendar длиннее 75 байт переносятся с пробелом (RFC 5545). */
+  function foldIcs(line) {
+    var out = '', len = 0;
+    Array.from(line).forEach(function (ch) {
+      var n = new TextEncoder().encode(ch).length;
+      if (len + n > 74) { out += '\r\n '; len = 1; }
+      out += ch; len += n;
+    });
+    return out;
+  }
+
+  function buildIcs(plan) {
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z/, 'Z');
+    var text = function (v) { return String(v).replace(/[\\;,]/g, '\\$&'); };
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//prodom-expert.com//planner//RU', 'CALSCALE:GREGORIAN'];
+    plan.forEach(function (p, i) {
+      lines.push('BEGIN:VEVENT', 'UID:' + stamp + '-' + i + '@prodom-expert.com', 'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + isoDate(p.from).replace(/-/g, ''),
+        'DTEND;VALUE=DATE:' + isoDate(addDays(p.to, 1)).replace(/-/g, ''),
+        'SUMMARY:' + text('Ремонт: ' + p.name),
+        'DESCRIPTION:' + text((p.note || ('Рабочих дней: ' + p.days)) + '. Ориентир планировщика prodom-expert.com'),
+        'TRANSP:TRANSPARENT', 'END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    return lines.map(foldIcs).join('\r\n') + '\r\n';
+  }
+
+  function track(name, params) { if (window.duTrack) { window.duTrack(name, params); } }
+
+  function exportPlan(format, button) {
+    var plan = datedPlan(calc().schedule);
+    if (!plan.length) { return; }
+    if (format === 'ics') {
+      saveBlob(buildIcs(plan), 'text/calendar;charset=utf-8', 'grafik-remonta.ics');
+      track('download', { tool: 'planirovshchik-remonta', format: 'ics' });
+      return;
+    }
+    var go = function () {
+      var rows = [['Этап', 'Начало', 'Окончание', 'Рабочих дней', 'Примечание', 'Сделано'].map(function (v) { return { v: v, s: 'h' }; })];
+      plan.forEach(function (p) { rows.push([p.name, ruDate(p.from), ruDate(p.to), p.days || '', p.note, '']); });
+      rows.push([]);
+      rows.push(['Сроки — ориентир по площади плана. Праздники не учтены. prodom-expert.com/calc/planirovshchik-remonta/']);
+      window.DuXlsx.download([{ name: 'График', widths: [28, 14, 14, 15, 46, 10], rows: rows }], 'grafik-remonta.xlsx');
+      track('download', { tool: 'planirovshchik-remonta', format: 'xlsx' });
+    };
+    if (window.DuXlsx) { go(); return; }
+    var sc = document.createElement('script');
+    sc.src = '/assets/js/xlsx-lite.js?v=1';
+    sc.onload = go;
+    sc.onerror = function () { button.textContent = 'Не удалось собрать файл: скачайте .ics'; };
+    document.head.appendChild(sc);
+  }
+
+  (function () {
+    var box = el('pl-schedule');
+    if (!box) { return; }
+    var onDate = function (ev) {
+      if (ev.target.id !== 'pl-start') { return; }
+      if (ev.target.value && !parseIso(ev.target.value)) { return; }
+      startDate = ev.target.value;
+      try { window.localStorage.setItem(START_KEY, startDate); } catch (e) { /* приватный режим */ }
+      renderDates(calc().schedule);
+      if (ev.type === 'change') { track('tool_used', { tool: 'planirovshchik-remonta', action: 'start_date' }); }
+    };
+    box.addEventListener('input', onDate);
+    box.addEventListener('change', onDate);
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-plan]') : null;
+      if (b) { exportPlan(b.getAttribute('data-plan'), b); }
+    });
+  })();
 
   // ── Панель выбранного объекта ─────────────────────────────────────────────
 
@@ -1946,8 +2087,8 @@
       snapshot(); state.replaceWindows = this.checked; refresh();
     });
 
-    el('pl-png').addEventListener('click', exportPng);
-    el('pl-print').addEventListener('click', function () { window.print(); });
+    el('pl-png').addEventListener('click', function () { exportPng(); track('download', { tool: 'planirovshchik-remonta', format: 'png' }); });
+    el('pl-print').addEventListener('click', function () { track('print', { tool: 'planirovshchik-remonta' }); window.print(); });
   }
 
   function exportPng() {

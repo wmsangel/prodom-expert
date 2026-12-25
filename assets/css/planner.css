@@ -409,6 +409,9 @@
 
 /* === Печать === */
 
+.pl-dates { margin: 14px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; justify-items: start; }
+.pl-dates > div { min-width: 0; width: 100%; }
+
 @media print {
   .pl-toolbar, .pl-globals, .pl-panel, .pl-zoom, .pl-flash,
   .pl-btn, .calc-disclaimer, .sidebar, .site-header, .site-footer { display: none !important; }

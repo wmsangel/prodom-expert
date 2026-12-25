@@ -63,8 +63,8 @@ AI-обложка (Pollinations, [[prodom-article-covers-ai]]); словарь �
 - **s1★ опыт с выпавшими страницами:** группы A/B в [docs/experiment-s1-2026-12.md](docs/experiment-s1-2026-12.md); 18.12 подана варочная панель, 23.12 — редуктор и повысительный насос (на третьей квота исчерпана); осталось 2: /calc/osveshchenie/ и высота потолка — 25.12 (24.12 в 00:50 квота ещё исчерпана, сброс ~14:00 по Бишкеку). <!-- due:2026-12-25 --> <!-- crm:0mxr89q8w7 -->
 - **s1 сверка опыта:** прирост показов A против B (через 14 дней после последней подачи). <!-- due:2027-01-06 --> <!-- crm:0mxr89qpd7 -->
 - ✅ **s4 robots.txt на .ru:** строка Sitemap: …/sitemap-move.xml добавлена и залита по FTP 18.12 (в .com не попадает). <!-- crm:0mxr89tfy1 -->
-- **F1 PDF сметы + 3 образца + s4 lastmod в sitemap_index:** (xlsx готов 23.12; сборщик `assets/js/xlsx-lite.js` годится для F3) <!-- due:2026-12-25 --> <!-- crm:0mxr89r545 -->
-- **F3 план-график ремонта xlsx/.ics:** <!-- due:2026-12-25 --> <!-- crm:0mxr89rki3 -->
+- ✅ **F1 PDF сметы + 3 образца + s4 lastmod в sitemap_index** (25.12): образцы для 1-, 2-, 3-комнатной (PDF и xlsx, цены пустые) на /calc/smeta-po-komnatam/, свой расчёт в PDF — кнопка «PDF / печать»; lastmod sitemap_index считается при сборке. Образцы пересобирать `node scripts/gen-smeta-samples.mjs`. <!-- crm:0mxr89r545 -->
+- ✅ **F3 план-график ремонта xlsx/.ics** (25.12): дата начала в /calc/planirovshchik-remonta/, даты этапов, выгрузка, ссылка из статьи про этапы, события download/print/tool_used. <!-- crm:0mxr89rki3 -->
 - **F2 «Схема щитка» (moshchnost-i-gruppy):** <!-- due:2026-12-30 --> <!-- crm:0mxr89s2ob -->
 - **s3 .com в Яндекс Вебмастере (переезд 12.01):** <!-- due:2027-01-12 --> <!-- crm:0mxr89sjv7 -->
 - **Статистика: добавить .com в collect_yandex.py** (делает сессия stats-db-crm, не мы). <!-- due:2027-01-08 --> <!-- crm:0mxr8ajdl4 -->

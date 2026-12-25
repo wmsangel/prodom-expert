@@ -5,6 +5,7 @@
 .sk-works th[scope=col]{font-weight:600;white-space:nowrap}
 .sk-works input[type=number]{width:6.5rem;padding:.35rem .5rem}
 .sk-wrap{overflow-x:auto}
+form[data-calc="smeta-po-komnatam"] fieldset{min-width:0}
 .sk-chk{white-space:nowrap}.sk-chk label{display:inline-flex;gap:.25rem;margin-right:.5rem;font-size:.85rem;align-items:center}
 .sk-chk label[hidden],.sk-rooms[hidden]{display:none}
 .sk-tpl{margin:.25rem 0 0}.sk-tpl select{max-width:100%}
@@ -170,6 +171,15 @@
   <p>Калькулятор строит смету ремонта не «на квартиру в целом», а помещение за помещением. Вы вводите размеры комнат, площадь окон и дверей, число розеток и светильников, отмечаете, какие работы нужны в каждой комнате, и вписываете собственные расценки. Дальше он сам считает площадь пола, стен и потолка, длину плинтуса и объём каждой работы, а затем стоимость работ и материалов по комнатам и по видам работ.</p>
   <p>Цен в калькулятор мы не закладываем: расценки у бригад и в регионах сильно расходятся, а чужая цифра сделала бы смету неверной. Вы подставляете цены из прайса или предложения подрядчика и сразу видите, из чего складывается итог и где можно сократить. Готовую смету можно скачать в CSV для Excel и Google Таблиц, распечатать или отправить по ссылке: все введённые значения хранятся в адресе страницы, на сервер ничего не отправляется.</p>
 
+  <h2>Образец сметы на ремонт квартиры: PDF и Excel</h2>
+  <p>Три готовых бланка с объёмами по комнатам и пустыми графами цен. Размеры помещений типовые, для примера: замените их своими замерами, а расценки возьмите у бригады. PDF удобно распечатать и отдать подрядчикам, чтобы все считали по одному списку работ; в .xlsx суммы и итог пересчитываются формулами.</p>
+  <ul>
+    <li><strong>1-комнатная</strong> (комната, кухня, санузел, коридор): <a href="/assets/samples/smeta-obrazec-1k.pdf" data-sk-sample="1k-pdf" download>PDF</a> · <a href="/assets/samples/smeta-obrazec-1k.xlsx" data-sk-sample="1k-xlsx" download>Excel (.xlsx)</a></li>
+    <li><strong>2-комнатная</strong> (гостиная, спальня, кухня, санузел, коридор): <a href="/assets/samples/smeta-obrazec-2k.pdf" data-sk-sample="2k-pdf" download>PDF</a> · <a href="/assets/samples/smeta-obrazec-2k.xlsx" data-sk-sample="2k-xlsx" download>Excel (.xlsx)</a></li>
+    <li><strong>3-комнатная</strong> (гостиная, спальня, детская, кухня, санузел, коридор): <a href="/assets/samples/smeta-obrazec-3k.pdf" data-sk-sample="3k-pdf" download>PDF</a> · <a href="/assets/samples/smeta-obrazec-3k.xlsx" data-sk-sample="3k-xlsx" download>Excel (.xlsx)</a></li>
+  </ul>
+  <p><img src="/assets/samples/smeta-obrazec-preview.png" alt="Первая страница образца сметы на ремонт двухкомнатной квартиры: помещения, объёмы и пустые графы цен" width="662" height="936" loading="lazy" style="max-width:420px;width:100%;height:auto;border:1px solid var(--border)"></p>
+
   <h2>Как считаются объёмы</h2>
   <ul>
     <li><strong>Пол и потолок</strong> — длина × ширина комнаты.</li>
@@ -199,6 +209,8 @@
   <p>Здесь считаются отделочные работы по комнатам, плинтус, розетки и светильники. Сантехнику, кухню, двери, окна, вывоз мусора и услуги дизайнера добавляйте отдельными строками в выгруженный CSV.</p>
   <h3>Как поделиться или сохранить смету?</h3>
   <p>Нажмите «Скопировать ссылку на расчёт»: все значения лежат в адресе после #, на сервер они не отправляются, и по ссылке смета откроется у любого с теми же цифрами. Для Excel скачайте файл .xlsx: в нём суммы строк, запас и итог — формулы, поэтому можно менять цены прямо в таблице. Для Google Таблиц подойдёт тот же .xlsx или CSV, для бумаги — «Печать».</p>
+  <h3>Как сохранить свою смету в PDF?</h3>
+  <p>Нажмите «PDF / печать» под результатом и в окне печати выберите «Сохранить как PDF». В файл попадут таблицы по комнатам и видам работ с вашими ценами и итогом.</p>
   <h3>Откуда берётся площадь стен?</h3>
   <p>Периметр комнаты умножается на высоту, из результата вычитаются окна и двери, которые вы указали. Нишу, арку или скошенный потолок учитывайте поправкой в размерах.</p>
 </section>
@@ -261,7 +273,7 @@ DomCalc.register('smeta-po-komnatam', function (v, f) {
   });
   t2 += '</tbody></table></div>';
   out += t1 + t2;
-  out += '<div class="sk-actions"><button type="button" class="btn btn-primary" data-sk="xlsx">Скачать Excel (.xlsx)</button> <button type="button" class="btn btn-outline" data-sk="csv">Скачать CSV</button> <button type="button" class="btn btn-outline" data-sk="print">Печать</button></div>';
+  out += '<div class="sk-actions"><button type="button" class="btn btn-primary" data-sk="xlsx">Скачать Excel (.xlsx)</button> <button type="button" class="btn btn-outline" data-sk="csv">Скачать CSV</button> <button type="button" class="btn btn-outline" data-sk="print">PDF / печать</button></div>';
   out += f.note('Объёмы посчитаны по введённым размерам, цены — ваши. Это основа для сравнения предложений бригад, а не договорная смета: уточните объёмы замером на месте.');
 
   window.__skData = { lines: lines, grand: grand, base: base, zapas: zapas, reserve: reserve, rooms: rooms, anyPrice: anyPrice, html: t1 + t2, total: f.money(grand) };
@@ -315,6 +327,14 @@ DomCalc.register('smeta-po-komnatam', function (v, f) {
     }
   });
 })();
+
+if (!window.__skSampleBound) {
+  window.__skSampleBound = true;
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-sk-sample]') : null;
+    if (a && window.duTrack) { var p = a.getAttribute('data-sk-sample').split('-'); window.duTrack('download', { tool: 'smeta-po-komnatam', format: p[1], sample: p[0] }); }
+  });
+}
 
 (function () {
   if (window.__skBound) { return; }
