@@ -11,6 +11,10 @@
  * 5xx и любые другие ответы НЕ повторяются: пост мог уйти, повтор дал бы дубль.
  * Паузы между повторами 10..120 с, всего около 5 минут. Пропущенные посты пачкой
  * не публикуются: повторяется только текущий запрос.
+ *
+ * Неясный исход (таймаут ответа и т.п.) разбирает tg_net_send: смотрит публичную ленту
+ * t.me/s/<канал>. Пост там есть — считаем отправленным; ленту прочитали дважды и поста
+ * нет — один повтор; ленту прочитать не удалось — не повторяем.
  */
 
 /** Коды curl «запрос не отправлен»: 5/6 — не разрешился прокси/хост, 7 — нет соединения. */
@@ -27,7 +31,7 @@ function tg_net_transport(string $url, array $params): array {
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_POST => true, CURLOPT_POSTFIELDS => $params,
-            CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25, CURLOPT_CONNECTTIMEOUT => 15,
+            CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 60, CURLOPT_CONNECTTIMEOUT => 15,
         ]);
         $body = curl_exec($ch);
         $r = [
@@ -40,7 +44,7 @@ function tg_net_transport(string $url, array $params): array {
         return $r;
     }
     $ctx = stream_context_create(['http' => [
-        'method' => 'POST', 'timeout' => 25, 'ignore_errors' => true,
+        'method' => 'POST', 'timeout' => 60, 'ignore_errors' => true,
         'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
         'content' => http_build_query($params),
     ]]);
@@ -96,5 +100,66 @@ function tg_net_call(string $token, string $method, array $params, ?callable $tr
         echo "[tg-net {$when}] {$method}: {$msg}\n";
         // 5xx/неJSON не повторяем: запрос мог быть принят
         return ['ok' => false, 'description' => "bad response ({$msg})", 'net' => true, 'sent_unknown' => true];
+    }
+}
+
+/** Текст без тегов, сущностей и пробелов — для сравнения с лентой. */
+function tg_net_plain(string $html): string {
+    return (string) preg_replace('/[\s\x{00A0}]+/u', '', html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+}
+
+/** Публичная лента канала; '' если не прочиталась. */
+function tg_net_feed_fetch(string $url): string {
+    $ctx = stream_context_create(['http' => ['timeout' => 25, 'header' => "User-Agent: Mozilla/5.0\r\n"]]);
+    return (string) @file_get_contents($url, false, $ctx);
+}
+
+/**
+ * Есть ли в ленте пост не старше $since с $needle (кусок ссылки или текста).
+ * null — ленту прочитать или разобрать не удалось.
+ */
+function tg_net_feed_has(string $html, string $needle, int $since): ?bool {
+    $seen = false;
+    $plainNeedle = tg_net_plain($needle);
+    foreach (array_slice(explode('data-post="', $html), 1) as $block) {
+        if (!preg_match('/<time[^>]*datetime="([^"]+)"/', $block, $m)) { continue; }
+        $seen = true;
+        if (strtotime($m[1]) < $since) { continue; }
+        if (str_contains($block, $needle)) { return true; }
+        // атрибуты первого тега (до «>») не текст поста
+        $text = substr($block, (int) strpos($block, '>') + 1);
+        if ($plainNeedle !== '' && str_contains(tg_net_plain($text), $plainNeedle)) { return true; }
+    }
+    return $seen ? false : null;
+}
+
+/** Отправка с проверкой по ленте после неясного исхода. Только для каналов вида @name. */
+function tg_net_send(string $token, string $method, array $params, string $needle, ?callable $transport = null,
+                     ?callable $sleep = null, ?callable $feed = null): array {
+    $sleep = $sleep ?? static function (int $s): void { sleep($s); };
+    $feed = $feed ?? 'tg_net_feed_fetch';
+    $since = time() - 120;
+    $channel = (string) ($params['chat_id'] ?? '');
+    $url = 'https://t.me/s/' . ltrim($channel, '@');
+    $res = tg_net_call($token, $method, $params, $transport, $sleep);
+    if (empty($res['sent_unknown']) || $needle === '' || ($channel[0] ?? '') !== '@') { return $res; }
+
+    for ($retried = false; ; $retried = true) {
+        for ($check = 1; $check <= 2; $check++) {
+            $sleep(60);
+            $has = tg_net_feed_has($feed($url), $needle, $since);
+            if ($has === true) {
+                echo "[tg-net] {$method}: пост найден в ленте канала — считаем отправленным\n";
+                return ['ok' => true, 'confirmed_by_feed' => true];
+            }
+            if ($has === null) {
+                echo "[tg-net] {$method}: ленту канала прочитать не удалось — не повторяем\n";
+                return $res;
+            }
+        }
+        if ($retried) { return $res; }
+        echo "[tg-net] {$method}: в ленте поста нет — повторяем один раз\n";
+        $res = tg_net_call($token, $method, $params, $transport, $sleep);
+        if (empty($res['sent_unknown'])) { return $res; }
     }
 }

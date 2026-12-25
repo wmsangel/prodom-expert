@@ -49,4 +49,25 @@ $calls = 0;
 $tgerr = ['body' => '{"ok":false,"error_code":400,"description":"Bad Request: chat not found"}', 'errno' => 0, 'error' => '', 'http' => 400, 'connect' => 0.1];
 ob_start(); $r = tg_net_call($token, 'sendMessage', [], seq([$tgerr], $calls), $nosleep); ob_end_clean();
 check('ответ Telegram ok=false: один запрос, описание сохранено', $calls === 1 && ($r['description'] ?? '') === 'Bad Request: chat not found');
+
+// 7. Неясный исход: проверка по публичной ленте
+$post = fn (string $body, int $t) => '<div data-post="c/1">' . $body . '<time datetime="' . date('c', $t) . '"></time></div>';
+$p = ['chat_id' => '@c'];
+$run = function (array $steps, string $html, string $needle = '/article/x/') use ($token, $p, $nosleep, &$calls) {
+    $calls = 0;
+    ob_start(); $r = tg_net_send($token, 'sendMessage', $p, $needle, seq($steps, $calls), $nosleep, fn ($u) => $html); ob_end_clean();
+    return $r;
+};
+$r = $run([$to], $post('<a href="https://s/article/x/?u=1">x</a>', time()));
+check('лента: пост есть — успех без повтора', !empty($r['ok']) && $calls === 1);
+$r = $run([$to, $okr], $post('другое', time()));
+check('лента: поста нет — один повтор', !empty($r['ok']) && $calls === 2);
+$r = $run([$to, $okr], $post('<a href="https://s/article/x/">x</a>', time() - 86400));
+check('лента: старый пост с той же ссылкой не считается', $calls === 2);
+$r = $run([$to, $okr], '');
+check('лента не читается — без повтора', empty($r['ok']) && $calls === 1);
+$r = $run([$to, $to], $post('другое', time()));
+check('повтор тоже неясен — не больше двух отправок', empty($r['ok']) && $calls === 2);
+$r = $run([$to], $post('<i><b>🧮</b></i> Калькулятор в&nbsp;деле:<br/>ещё', time()), '🧮 Калькулятор в деле:');
+check('лента: поиск по тексту с эмодзи и тегами', !empty($r['ok']) && $calls === 1);
 exit($fail ? 1 : 0);

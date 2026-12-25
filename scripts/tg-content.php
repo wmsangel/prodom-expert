@@ -43,7 +43,9 @@ function c_env(): array {
 }
 
 function c_call(string $token, string $method, array $params): array {
-    return tg_net_call($token, $method, $params);
+    // по первой строке (или вопросу опроса) пост ищется в ленте, если исход неясен
+    $first = explode("\n", trim(strip_tags((string) ($params['text'] ?? $params['question'] ?? ''))))[0];
+    return tg_net_send($token, $method, $params, mb_substr($first, 0, 60));
 }
 
 // Загрузка контента

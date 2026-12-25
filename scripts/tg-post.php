@@ -116,8 +116,8 @@ function tg_caption(string $slug, array $m): string {
 }
 
 /** Вызов Telegram Bot API (диагностика и безопасный повтор — в tg-net.php). */
-function tg_call(string $token, string $method, array $params): array {
-    return tg_net_call($token, $method, $params);
+function tg_call(string $token, string $method, array $params, string $needle): array {
+    return tg_net_send($token, $method, $params, $needle);
 }
 
 /** Скачивает файл по URL (для загрузки картинки multipart-ом). */
@@ -141,11 +141,11 @@ function tg_fetch(string $url): string {
  * Если Telegram не смог скачать URL ("failed to get HTTP URL content" — бывает
  * из-за фильтра хостинга на IP Telegram) — качаем картинку сами и грузим файлом.
  */
-function tg_send_photo(array $env, string $photoUrl, string $caption): array {
+function tg_send_photo(array $env, string $photoUrl, string $caption, string $needle): array {
     $res = tg_call($env['TG_BOT_TOKEN'], 'sendPhoto', [
         'chat_id' => $env['TG_CHANNEL'], 'photo' => $photoUrl,
         'caption' => $caption, 'parse_mode' => 'HTML',
-    ]);
+    ], $needle);
     if (!empty($res['ok'])) { return $res; }
     // сеть: либо не дошло после повторов, либо неясно, ушёл ли запрос — вторую отправку не делаем (дубль)
     if (!empty($res['net'])) { return $res; }
@@ -159,7 +159,7 @@ function tg_send_photo(array $env, string $photoUrl, string $caption): array {
                     'chat_id' => $env['TG_CHANNEL'],
                     'photo'   => curl_file_create($png, 'image/png', 'cover.png'),
                     'caption' => $caption, 'parse_mode' => 'HTML',
-                ]);
+                ], $needle);
                 @unlink($png);
                 if (!empty($res2['ok'])) { return $res2; }
                 return $res2;
@@ -194,7 +194,8 @@ foreach ($slugs as $slug) {
 
     if ($dry) { $ok++; continue; }
 
-    $res = tg_send_photo($env, $photo, $caption);
+    $needle = "/article/{$slug}/";
+    $res = tg_send_photo($env, $photo, $caption, $needle);
     if (!empty($res['ok'])) {
         $ok++;
         echo "   ✓ отправлено\n";
@@ -204,7 +205,7 @@ foreach ($slugs as $slug) {
         $res2 = tg_call($env['TG_BOT_TOKEN'], 'sendMessage', [
             'chat_id' => $env['TG_CHANNEL'], 'text' => $caption,
             'parse_mode' => 'HTML', 'disable_web_page_preview' => false,
-        ]);
+        ], $needle);
         if (!empty($res2['ok'])) { $ok++; echo "   ✓ отправлено текстом\n"; }
         else { fwrite(STDERR, "   ✗ ошибка: " . ($res['description'] ?? '?') . "\n"); }
     }
