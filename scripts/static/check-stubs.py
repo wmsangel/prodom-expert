@@ -13,7 +13,7 @@ STUB = re.compile(r"\b(placeholder|lorem|ipsum|TODO|FIXME|TBD|coming soon|dummy|
                   r"скоро появится|скоро будет|тестовый текст|до запуска|before launch|"
                   r"демо[- ]?данн\w*|данные для примера|текст-?рыба)\b", re.I)
 # страницы, где на странице стоят расчётные ставки или цены: нужна видимая строка источника с датой
-DATA_PAGES = ['calc/smeta-remonta', 'calc/stoimost-remonta-za-m2', 'calc/kraska','calc/gipsokarton', 'calc/vodyanoy-teplyy-pol', 'calc/sechenie-kabelya', 'slovar/podrozetnik','slovar/balkonnyy-blok', 'article/podgotovka-sten-pod-pokrasku']   # новые страницы с расценками добавлять сюда: без источника сборка падает
+DATA_PAGES = ['calc/smeta-remonta', 'calc/stoimost-remonta-za-m2', 'calc/kraska','calc/gipsokarton', 'calc/vodyanoy-teplyy-pol', 'calc/sechenie-kabelya', 'slovar/podrozetnik','slovar/balkonnyy-blok','slovar/otkosy','slovar/plintus','slovar/sekciya-radiatora','slovar/shtroba','slovar/zatirka','slovar/podlozhka','slovar/gidroizolyaciya', 'article/podgotovka-sten-pod-pokrasku']   # новые страницы с расценками добавлять сюда: без источника сборка падает
 # Известный долг (09.12): ставки калькуляторов зашиты в код без видимого источника. Сборку не роняем,
 # пока владелец не решит (реальные источники или noindex); печатается в каждой сборке. См. ROADMAP.
 DEBT_PAGES = []
