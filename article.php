@@ -8,7 +8,6 @@ require_once __DIR__ . '/includes/load-seo.php';
 require_once __DIR__ . '/includes/article-cover.php';
 require_once __DIR__ . '/includes/all-articles-meta.php';
 require_once __DIR__ . '/includes/article-toc.php';
-require_once __DIR__ . '/includes/partner-ads.php';
 require_once __DIR__ . '/includes/affiliate.php';
 require_once __DIR__ . '/includes/self-promo.php';
 require_once __DIR__ . '/includes/all-glossary-meta.php';

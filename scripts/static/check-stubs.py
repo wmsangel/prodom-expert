@@ -20,6 +20,15 @@ DEBT_PAGES = []
 # точка внутри даты (10.12.2026) не обрывает предложение: «цифра.цифра» допускается
 SOURCE = re.compile(r"Источник[и]?:?(?:[^.]|(?<=\d)\.(?=\d)){0,200}?(20\d\d)", re.I)
 
+# Решение владельца 27.12.2026: сквозных списков сайтов сети нет. Ссылка на сайт сети допустима
+# только по смыслу в тексте, поэтому один домен не может стоять больше чем на NET_MAX страницах.
+# izagorodnyi.dev («кто сделал») сюда не входит.
+NETWORK = ('24zdorovie.com', 'calclumen.com', 'thecryptotools.com', 'costtrek.com', 'iznkit.com',
+           'izngames.com', 'izntools.com', 'bilimjol.com', 'foldoutkit.com', 'foundaday.com',
+           'dasha-motion.com', 'ocrsnip.com', 'testsweep.com', 'pawdget.com')
+NET_MAX = 3
+NET_LINK = re.compile(r'<a\b[^>]*?href="https?://(?:www\.)?(' + '|'.join(map(re.escape, NETWORK)) + r')\b', re.I)
+
 def visible(path):
     s = open(path, encoding='utf-8').read()
     s = re.sub(r'<(script|style|noscript)\b.*?</\1>', '', s, flags=re.S | re.I)
@@ -28,11 +37,14 @@ def visible(path):
 
 bad = []
 pages = 0
+net = {}
 for f in glob.glob(DIST + '/**/*.html', recursive=True):
     rel = f.split('dist/')[-1]
     if rel.startswith('pagefind'):
         continue
     pages += 1
+    for d in set(NET_LINK.findall(open(f, encoding='utf-8').read())):
+        net.setdefault(d.lower(), []).append(rel)
     t = visible(f)
     for m in STUB.finditer(t):
         bad.append(f'{rel}: «{m[0]}» … {re.sub(chr(10), " ", t[max(0, m.start()-40):m.end()+40]).strip()}')
@@ -43,6 +55,14 @@ for p in DATA_PAGES:
         bad.append(f'{p}: страницы нет в сборке'); continue
     if not SOURCE.search(t):
         bad.append(f'{p}: нет видимой строки «Источник … 20ГГ» для расценок')
+for d, on in net.items():
+    if len(on) > NET_MAX:
+        bad.append(f'сквозная ссылка сети: {d} на {len(on)} страницах, например {sorted(on)[:3]}')
+listed = {r for on in net.values() for r in on}
+for r in sorted(listed):
+    n = sum(r in on for on in net.values())
+    if n > 2:
+        bad.append(f'{r}: список сайтов сети ({n} разных доменов на одной странице)')
 debt = []
 for p in DEBT_PAGES:
     try:

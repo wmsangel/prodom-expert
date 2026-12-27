@@ -9,7 +9,6 @@
  */
 
 require_once __DIR__ . '/all-articles-meta.php';
-require_once __DIR__ . '/partner-ads.php';
 require_once __DIR__ . '/affiliate.php';
 require_once __DIR__ . '/self-promo.php';
 
@@ -81,12 +80,5 @@ foreach ($catConfig as $catSlugSide => $cfg) {
     }
   ?>
   <?= domexpert_sidebar_banner($bannerTags) ?>
-
-  <!-- Кросс-промо: наш проект из сети. Решение владельца 24.11.2026: ссылки на сайты
-       сети — не сквозные, только на главной и «О сайте» (и всегда nofollow). -->
-  <?php $sbPath = strtok((string) ($_SERVER['REQUEST_URI'] ?? ''), '?');
-  if (in_array($sbPath, ['/', '/index.php', '/about.php'], true)): ?>
-  <?= domexpert_partner_ad('card', $sidebarArticleSlug ?? '', 1) ?>
-  <?php endif; ?>
 
 </aside>
