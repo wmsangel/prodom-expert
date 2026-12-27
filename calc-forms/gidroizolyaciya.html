@@ -29,8 +29,8 @@
       <div class="calc-field">
         <label for="gi-tip">Тип гидроизоляции</label>
         <select id="gi-tip" name="tip">
-          <option value="cem" selected>Обмазочная цементная (≈1,5 кг/м²/слой)</option>
-          <option value="poly">Обмазочная полимерная (≈1,0 кг/м²/слой)</option>
+          <option value="cem" selected>Обмазочная цементная (≈1,75 кг/м²/слой)</option>
+          <option value="poly">Обмазочная полимерная (≈0,7 кг/м²/слой)</option>
           <option value="bitum">Битумная мастика (≈1,2 кг/м²/слой)</option>
           <option value="rulon">Рулонная (наплавляемая/самоклейка)</option>
         </select>
@@ -82,7 +82,7 @@
   <h2>Пример</h2>
   <div class="calc-example">
     <p><strong>Санузел 2,0 × 1,7 м, заход на стены 20 см, душ 0,9 м до 2 м, обмазочная цементная, 2 слоя, мешки 20 кг.</strong></p>
-    <p>Пол 3,4 м² + полоса по периметру 7,4×0,2 = 1,5 м² + душевая стена ≈ 1,6 м² = 6,5 м². Расход 1,5 × 2 слоя = 3 кг/м² → 19,5 кг, с запасом 21 кг — <strong>2 мешка по 20 кг</strong>. Плюс лента ≈ 15 м (периметр и углы) и грунт.</p>
+    <p>Пол 3,4 м² + полоса по периметру 7,4×0,2 = 1,5 м² + душевая стена ≈ 1,6 м² = 6,5 м². Расход 1,75 × 2 слоя = 3,5 кг/м² → около 23 кг, с запасом 8% около 25 кг — <strong>2 мешка по 20 кг</strong>. Плюс лента ≈ 15 м (периметр и углы) и грунт.</p>
   </div>
 
   <h2>Практические правила</h2>
@@ -137,14 +137,14 @@ DomCalc.register('gidroizolyaciya', function (v, f) {
     total = f.total('Рулонной гидроизоляции', f.num(m2, 1) + ' м²', 'с нахлёстом 15%');
     rows.push(f.row('Рулонный материал', f.num(m2, 1) + ' м²', 'нахлёст 15%'));
   } else {
-    var perLayer = tip === 'poly' ? 1.0 : (tip === 'bitum' ? 1.2 : 1.5);
+    var perLayer = tip === 'poly' ? 0.7 : (tip === 'bitum' ? 1.2 : 1.75);
     var sloi = parseInt(v.sloi, 10) || 2;
     var kg = area * perLayer * sloi;
     var withReserve = kg * 1.08;
     var bag = parseFloat(v.fasovka) || 20;
     var packs = Math.max(1, Math.ceil(withReserve / bag));
     total = f.total('Гидроизоляции', packs + ' уп.', '≈ ' + f.num(withReserve, 0) + ' кг (' + f.num(bag, 0) + ' кг/уп.)');
-    rows.push(f.row('Расход на 1 м²', f.num(perLayer * sloi, 1) + ' кг', sloi + ' слоя × ' + f.num(perLayer, 1) + ' кг'));
+    rows.push(f.row('Расход на 1 м²', f.num(perLayer * sloi, 2) + ' кг', sloi + ' слоя × ' + f.num(perLayer, 2) + ' кг'));
     rows.push(f.row('С запасом 8%', f.num(withReserve, 0) + ' кг', ''));
     rows.push(f.row('Стоимость', f.money(packs * (v.cena || 0)), packs + ' × ' + f.num(v.cena || 0, 0) + ' ₽'));
   }
