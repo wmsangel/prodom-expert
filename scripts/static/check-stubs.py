@@ -29,6 +29,14 @@ NETWORK = ('24zdorovie.com', 'calclumen.com', 'thecryptotools.com', 'costtrek.co
 NET_MAX = 3
 NET_LINK = re.compile(r'<a\b[^>]*?href="https?://(?:www\.)?(' + '|'.join(map(re.escape, NETWORK)) + r')\b', re.I)
 
+# Ссылки на источники (правило 28.12): новая внешняя ссылка не проходит, пока её не открыли, не сверили
+# и не записали в verified-sources.txt. Подписи к фото и сайты сети сюда не входят.
+VERIFIED = {l.strip() for l in open('scripts/static/verified-sources.txt', encoding='utf-8') if l.startswith('http')}
+NOT_SOURCE = re.compile(r'^https?://(?:[\w-]+\.)*(prodom-expert\.(?:com|ru)|flickr\.com|wikimedia\.org|creativecommons\.org|'
+                        r'rawpixel\.com|stocksnap\.io|wordpress\.org|brooklynmuseum\.org|museumsvictoria\.com\.au|t\.me|'
+                        r'izagorodnyi\.dev|iznkit\.com)([/:?#]|$)')
+EXT_LINK = re.compile(r'<a\s[^>]*?href="(https?://[^"]+)"')
+
 def visible(path):
     s = open(path, encoding='utf-8').read()
     s = re.sub(r'<(script|style|noscript)\b.*?</\1>', '', s, flags=re.S | re.I)
@@ -38,11 +46,16 @@ def visible(path):
 bad = []
 pages = 0
 net = {}
+unverified = {}
 for f in glob.glob(DIST + '/**/*.html', recursive=True):
     rel = f.split('dist/')[-1]
     if rel.startswith('pagefind'):
         continue
     pages += 1
+    for u in EXT_LINK.findall(open(f, encoding='utf-8').read()):
+        u = html.unescape(u)
+        if not NOT_SOURCE.match(u) and u not in VERIFIED:
+            unverified.setdefault(u, rel)
     for d in set(NET_LINK.findall(open(f, encoding='utf-8').read())):
         net.setdefault(d.lower(), []).append(rel)
     t = visible(f)
@@ -55,6 +68,8 @@ for p in DATA_PAGES:
         bad.append(f'{p}: страницы нет в сборке'); continue
     if not SOURCE.search(t):
         bad.append(f'{p}: нет видимой строки «Источник … 20ГГ» для расценок')
+for u, rel in unverified.items():
+    bad.append(f'{rel}: ссылка на источник не сверена (verified-sources.txt): {u}')
 # Калькулятор внутри статьи («своё» на странице): у каждой статьи из карты он есть и с датированными источниками
 EMBEDS = re.findall(r"^\s*'([a-z0-9-]+)' => \['([a-z0-9-]+)',", open('includes/article-embed-calc.php', encoding='utf-8').read(), re.M)
 if len(EMBEDS) < 20:
