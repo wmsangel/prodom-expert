@@ -442,18 +442,23 @@ h1, h2, h3, h4, h5 { font-family: var(--font-display); line-height: 1.3; color: 
   font-size: 1.75rem;
   color: var(--heading);
   position: relative;
+  padding-bottom: 14px; /* место под акцент: без него черта ложилась на текст ниже */
 }
 
 .section-title::before {
   content: '';
   position: absolute;
-  bottom: -18px;
+  bottom: 0;
   left: 0;
   width: 44px;
   height: 3px;
   background: var(--brick);
   border-radius: 2px;
 }
+
+/* В шапке раздела акцент лежит на разделительной линии. */
+.section-header .section-title { padding-bottom: 0; }
+.section-header .section-title::before { bottom: -18px; }
 
 .section-link {
   font-size: 0.88rem;
