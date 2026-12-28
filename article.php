@@ -11,6 +11,7 @@ require_once __DIR__ . '/includes/article-toc.php';
 require_once __DIR__ . '/includes/affiliate.php';
 require_once __DIR__ . '/includes/self-promo.php';
 require_once __DIR__ . '/includes/all-glossary-meta.php';
+require_once __DIR__ . '/includes/article-embed-calc.php';
 
 // === Безопасная обработка slug (защита от path traversal) ===
 $rawSlug = isset($_GET['slug']) ? $_GET['slug'] : '';
@@ -244,6 +245,15 @@ if (!$articleMissing) {
     if ($spAt >= 0) {
       $articleHtml = substr($articleHtml, 0, $spAt) . "\n" . $promoHtml . "\n" . substr($articleHtml, $spAt);
     }
+  }
+}
+
+// === Калькулятор внутри статьи — перед «Частыми вопросами», иначе в конце ===
+if (!$articleMissing) {
+  $embedHtml = domexpert_article_embed_block($slug);
+  if ($embedHtml !== '') {
+    $at = preg_match('/<h2[^>]*>\s*Частые вопросы/u', $articleHtml, $mF, PREG_OFFSET_CAPTURE) ? (int) $mF[0][1] : strlen($articleHtml);
+    $articleHtml = substr($articleHtml, 0, $at) . "\n" . $embedHtml . "\n" . substr($articleHtml, $at);
   }
 }
 

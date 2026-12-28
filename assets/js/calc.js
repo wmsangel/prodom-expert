@@ -147,7 +147,14 @@
           var restored = false;
           if (mh && mh[1]) { applyState(form, mh[1]); restored = true; }
           // Аналитика (стандарт событий сети): инструмент открыт — одно событие на форму.
-          if (window.duTrack) window.duTrack('tool_opened', { tool: name });
+          // Калькулятор внутри статьи открыт не тогда, когда загрузилась статья, а когда до него долистали.
+          var opened = function () {
+            if (window.duTrack) window.duTrack('tool_opened', form.dataset.placement ? { tool: name, placement: form.dataset.placement } : { tool: name });
+          };
+          if (form.dataset.placement && 'IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (es) { if (es[0] && es[0].isIntersecting) { io.disconnect(); opened(); } });
+            io.observe(form);
+          } else { opened(); }
           form.addEventListener('input', function () {
             self.run(name);
             // Аналитика: инструмент сделал работу — одно событие на форму за загрузку.

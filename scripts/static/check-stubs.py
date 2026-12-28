@@ -55,6 +55,19 @@ for p in DATA_PAGES:
         bad.append(f'{p}: страницы нет в сборке'); continue
     if not SOURCE.search(t):
         bad.append(f'{p}: нет видимой строки «Источник … 20ГГ» для расценок')
+# Калькулятор внутри статьи («своё» на странице): у каждой статьи из карты он есть и с датированными источниками
+EMBEDS = re.findall(r"^\s*'([a-z0-9-]+)' => \['([a-z0-9-]+)',", open('includes/article-embed-calc.php', encoding='utf-8').read(), re.M)
+if len(EMBEDS) < 20:
+    bad.append(f'калькуляторы в статьях: в карте только {len(EMBEDS)}')
+for art, calc in EMBEDS:
+    try:
+        raw = open(f'{DIST}/article/{art}/index.html', encoding='utf-8').read()
+    except FileNotFoundError:
+        bad.append(f'article/{art}: страницы нет в сборке'); continue
+    if f'data-article-calc="{calc}"' not in raw or f'DomCalc.register(\'{calc}\'' not in raw:
+        bad.append(f'article/{art}: нет калькулятора {calc}')
+    elif not re.search(r'Источники расчёта, проверены \d{1,2} \w+ 20\d\d', raw):
+        bad.append(f'article/{art}: у калькулятора нет даты проверки источников')
 for d, on in net.items():
     if len(on) > NET_MAX:
         bad.append(f'сквозная ссылка сети: {d} на {len(on)} страницах, например {sorted(on)[:3]}')

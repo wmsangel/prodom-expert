@@ -168,7 +168,7 @@ function domexpert_all_calculators_meta(): array
       'desc'     => 'Сколько стартовой и финишной шпаклёвки, грунтовки и шлифовальной сетки нужно под покраску — по площади, толщине стартового слоя и числу финишных слоёв. Отдельно для стен, потолка и гипсокартона.',
       'lead'     => 'Под покраску шпаклёвка идёт в два материала: старт выравнивает, финиш создаёт гладкость. Калькулятор считает каждый отдельно — в килограммах и мешках.',
       'level'    => 'простой',
-      'related'  => ['shpaklevka-sten-pod-oboi-i-pokrasku', 'podgotovka-sten-pod-pokrasku',
+      'related'  => ['shpaklevka-sten-start-finish-sravnenie', 'shpaklevka-sten-pod-oboi-i-pokrasku', 'podgotovka-sten-pod-pokrasku',
                      'potolok-pod-pokrasku-vyravnivanie', 'gipsokarton-peregorodki-i-potolki',
                      'gruntovka-sten-osnovy'],
     ],
@@ -249,7 +249,7 @@ function domexpert_all_calculators_meta(): array
       'lead'     => 'Считает по расходу сухой смеси на м² при слое 1 мм — так, как расход указан на мешке.',
       'level'    => 'средний',
       'related'  => ['styazhka-pola-suhaya-ili-mokraya', 'samovyiravnivayushayasya-styazhka-i-mayaki',
-                     'shtukaturka-sten', 'shpaklevka-sten-start-finish-sravnenie',
+                     'shtukaturka-sten',
                      'poly-po-lagam-v-kvartire'],
     ],
 
