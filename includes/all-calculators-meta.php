@@ -51,6 +51,24 @@ function domexpert_all_calculators_meta(): array
                      'chernovaya-otdelka-kvartiry-etapy', 'kapitalnyy-remont-kvartiry-polnyy-gid',
                      'sroki-remonta-kvartiry-po-etapam', 'kontrol-smety-remonta-po-etapam'],
     ],
+    'proverka-smety' => [
+      'group'    => 'smeta',
+      'title'    => 'Проверить смету на ремонт: арифметика, повторы, единицы',
+      'h1'       => 'Проверить смету ремонта',
+      'desc'     => 'Вставьте позиции сметы: инструмент пересчитает строки и итог, найдёт повторы и несогласованные единицы. Бесплатно, смета не покидает браузер.',
+      'lead'     => 'Пересчитывает строки и итог, находит повторы работ и путаницу в единицах. Смета остаётся в вашем браузере.',
+      'lead_links' => [
+        ['text' => 'Составить свою смету по комнатам', 'url' => '/calc/smeta-po-komnatam/'],
+      ],
+      'level'    => 'простой',
+      // Не калькулятор: без партнёрских блоков и без оговорки «насколько точен расчёт».
+      'check'    => true,
+      'og'       => '/assets/img/tools/proverka-smety-primer.png',
+      'og_size'  => [900, 1020],
+      'assetsJs' => ['/assets/js/smeta-check.js'],
+      'related'  => ['kontrol-smety-remonta-po-etapam', 'smeta-remonta-kvartiry',
+                     'chto-vhodit-v-remont-pod-klyuch', 'otkuda-berutsya-ceny-na-remont'],
+    ],
     'smeta-remonta' => [
       'group'    => 'smeta',
       'title'    => 'Калькулятор сметы на ремонт квартиры: по комнатам и этапам',
@@ -60,6 +78,7 @@ function domexpert_all_calculators_meta(): array
       'lead_links' => [
         ['text' => 'Ремонт частного дома: смета по этапам', 'url' => '/article/smeta-remonta-chastnogo-doma/'],
         ['text' => 'Смета по комнатам с выгрузкой в таблицу', 'url' => '/calc/smeta-po-komnatam/'],
+        ['text' => 'Проверить готовую смету', 'url' => '/calc/proverka-smety/'],
       ],
       'level'    => 'сложный',
       'related'  => ['smeta-remonta-kvartiry', 'byudzhet-kapitalnogo-remonta-raschet',

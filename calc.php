@@ -69,6 +69,10 @@ $pageUrl   = $slug !== '' && isset($allCalcs[$slug])
   : SITE_CANONICAL . '/calculators/';
 $ogTitle   = $pageTitle;
 $ogDesc    = $pageDesc;
+if (!empty($calc['og'])) {
+  $ogImage = SITE_CANONICAL . $calc['og'];
+  [$ogImageWidth, $ogImageHeight] = $calc['og_size'];
+}
 
 // header.php умеет $articleJsonLd, $breadcrumbJsonLd, $listingJsonLd, $faqJsonLd —
 // калькулятор отдаём как WebApplication через $articleJsonLd.
@@ -162,7 +166,7 @@ include __DIR__ . '/includes/header.php';
             </p>
           <?php endif; ?>
           <?php if ($calc['level'] !== ''): ?>
-            <p class="article-meta"><span>🧮 Калькулятор · <?= htmlspecialchars($calc['level'], ENT_QUOTES, 'UTF-8') ?> · считает в браузере, ничего не отправляется</span></p>
+            <p class="article-meta"><span>🧮 <?= empty($calc['check']) ? 'Калькулятор' : 'Проверка' ?> · <?= htmlspecialchars($calc['level'], ENT_QUOTES, 'UTF-8') ?> · <?= empty($calc['check']) ? 'считает' : 'работает' ?> в браузере, ничего не отправляется</span></p>
           <?php endif; ?>
         </header>
 
@@ -178,12 +182,14 @@ include __DIR__ . '/includes/header.php';
           <?php endforeach; ?>
 
           <!-- Партнёрский блок «Где купить» (пусто, пока в реестре нет офферов) -->
+          <?php if (empty($calc['check'])): ?>
           <?= domexpert_affiliate_block([$slug, $calc['group'] ?? ''], 2) ?>
 
           <!-- Финансовый блок (Leads.su): кешбэк-карты на сметных калькуляторах.
                Скрыт до проверки страны — показывается только RU-читателям. -->
           <?= domexpert_finance_block([$slug, $calc['group'] ?? '']) ?>
           <?= domexpert_foreign_block([$slug, $calc['group'] ?? '']) ?>
+          <?php endif; ?>
         <?php else: ?>
           <div class="empty-state">
             <div class="icon">🧮</div>
@@ -206,6 +212,7 @@ include __DIR__ . '/includes/header.php';
           <p class="calc-sources-date">Источники проверены <?= htmlspecialchars($calc['sources_checked'] ?? '10 декабря 2026 года', ENT_QUOTES, 'UTF-8') ?>.</p>
         </section>
         <?php endif; ?>
+        <?php if (empty($calc['check'])): ?>
         <section class="calc-disclaimer" aria-label="Как пользоваться расчётом">
           <h2 class="section-title">Насколько точен этот расчёт</h2>
           <p>
@@ -222,6 +229,7 @@ include __DIR__ . '/includes/header.php';
             Заметили ошибку в цифрах? Напишите на <a href="mailto:info@prodom-expert.com">info@prodom-expert.com</a>.
           </p>
         </section>
+        <?php endif; ?>
         <?php endif; ?>
 
         <?php if ($calcFile):

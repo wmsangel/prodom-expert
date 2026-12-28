@@ -26,6 +26,9 @@ fetch() { # $1 = path, $2 = outfile
   [ "$code" = "200" ] || echo "  ⚠ $1 → $code"
 }
 
+# 1b) Тесты расчётов инструментов
+node scripts/static/test-smeta-check.js
+
 # 2) Список путей: из sitemap.xml (352) + embed-страницы калькуляторов + /search.php.
 PATHS=$(grep -oE '<loc>[^<]+</loc>' sitemap.xml | sed -E 's#</?loc>##g; s#https://'"$OLD"'##')
 CALCS=$(php -r 'require "includes/all-calculators-meta.php"; foreach(array_keys(domexpert_all_calculators_meta()) as $s) echo "/embed/calc/$s/\n";')

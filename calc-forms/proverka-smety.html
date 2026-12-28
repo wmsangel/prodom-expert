@@ -1,0 +1,85 @@
+<style>
+.pc-wrap{overflow-x:auto}
+.pc-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.pc-table th,.pc-table td{padding:.25rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.pc-table input{width:100%;min-width:0;padding:.4rem .45rem;border:1px solid var(--border);border-radius:6px;font:inherit}
+.pc-name{width:40%}.pc-unit{width:11%}.pc-qty{width:13%}
+.pc-del button{border:0;background:none;font-size:1.3rem;cursor:pointer;line-height:1;padding:.2rem .5rem}
+.pc-flag th,.pc-flag td{background:rgba(214,100,64,.16)}
+.pc-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.75rem 0}
+.pc textarea{width:100%;padding:.5rem;border:1px solid var(--border);border-radius:6px;font:inherit}
+.pc-list li{margin:.3rem 0}
+.pc input#pc-total{max-width:14rem;padding:.45rem;border:1px solid var(--border);border-radius:6px;font:inherit}
+@media (max-width:640px){
+  .pc-table,.pc-table tbody,.pc-table tr{display:block}
+  .pc-table thead{display:none}
+  .pc-table tr{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;border:1px solid var(--border);border-radius:8px;padding:.5rem;margin-bottom:.6rem}
+  .pc-table th,.pc-table td{border:0;width:auto;padding:0}
+  .pc-table td.pc-name{grid-column:1/-1}
+  .pc-table td[data-l]::before{content:attr(data-l);display:block;font-size:.75rem;opacity:.75}
+  .pc-table .pc-del{text-align:right;align-self:end}
+  .pc-table tr.pc-flag{border-color:#d66440;background:rgba(214,100,64,.16)}
+  .pc-table tr.pc-flag th,.pc-table tr.pc-flag td{background:none}
+}
+</style>
+
+<div class="pc calc" data-smeta-check>
+  <fieldset>
+    <legend>Вставить смету из таблицы (необязательно)</legend>
+    <label for="pc-paste">Скопируйте строки из Excel или Google Таблиц и вставьте сюда. Порядок столбцов: работа, единица, количество, цена, сумма.</label>
+    <textarea id="pc-paste" class="ym-disable-keys" rows="4" placeholder="Название работы ; единица ; количество ; цена ; сумма"></textarea>
+    <div class="pc-actions">
+      <button type="button" class="btn btn-primary" data-pc="paste">Разнести по строкам</button>
+      <button type="button" class="btn btn-outline" data-pc="example">Показать на примере</button>
+      <button type="button" class="btn btn-outline" data-pc="clear">Очистить всё</button>
+    </div>
+    <p data-pc-msg role="status"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Позиции сметы</legend>
+    <datalist id="pc-units"><option value="м²"></option><option value="пог. м"></option><option value="м³"></option><option value="шт"></option><option value="точка"></option><option value="компл"></option><option value="услуга"></option></datalist>
+    <div class="pc-wrap"><table class="pc-table">
+      <thead><tr><th scope="col">№</th><th scope="col">Работа</th><th scope="col">Ед.</th><th scope="col">Количество</th><th scope="col">Цена, ₽</th><th scope="col">Сумма в смете, ₽</th><th scope="col"><span class="visually-hidden">Удалить</span></th></tr></thead>
+      <tbody class="ym-hide-content"></tbody>
+    </table></div>
+    <div class="pc-actions"><button type="button" class="btn btn-outline" data-pc="add">+ Добавить строку</button></div>
+    <p><label for="pc-total">Итог, который написан в смете, ₽</label><br><input type="text" id="pc-total" class="ym-disable-keys" inputmode="decimal" autocomplete="off"></p>
+  </fieldset>
+
+  <div class="calc-result ym-hide-content" data-pc-result role="status" aria-live="polite" hidden></div>
+</div>
+
+<section class="calc-article">
+  <h2>Что проверяет инструмент</h2>
+  <p>Вы переносите в таблицу позиции из сметы, которую прислал подрядчик или вы составили сами, и сразу видите, где в ней не сходятся цифры. Для каждой строки инструмент умножает количество на цену и сравнивает результат с суммой из сметы, потом складывает строки и сверяет с общим итогом. Расхождение в пределах рубля считается округлением.</p>
+  <p>Кроме арифметики он ищет повторяющиеся названия работ, одну работу в разных единицах измерения, разное написание одной единицы и пустые поля. Результат — список замечаний с номерами строк. Его можно скопировать в сообщение подрядчику, скачать в CSV для Excel или сохранить в PDF через печать.</p>
+  <p>Смета не покидает ваше устройство: расчёт идёт в браузере, названия работ и цены не передаются на сервер и не добавляются в адрес страницы. После закрытия вкладки введённое не сохраняется, поэтому нужный результат скачайте или скопируйте.</p>
+
+  <p><img src="/assets/img/tools/proverka-smety-primer.png" alt="Результат проверки условной сметы: неверное умножение в строке, расхождение итога, повтор работы и разное написание единицы" width="900" height="1020" loading="lazy" style="max-width:100%;height:auto;border:1px solid var(--border)"></p>
+  <p>На картинке — условный пример с намеренными ошибками (кнопка «Показать на примере»). Цены в нём не рыночные.</p>
+
+  <h2>Как проверить смету по шагам</h2>
+  <ol>
+    <li>Выделите в таблице строки сметы вместе с заголовком и вставьте в поле вставки. Если смета на бумаге или в PDF, который не копируется, впишите строки вручную.</li>
+    <li>Проверьте, что название, единица, количество, цена и сумма попали в свои столбцы.</li>
+    <li>Впишите общий итог из сметы. Если в нём есть скидка, доставка или накладные расходы, добавьте их отдельными строками с суммой, иначе итог не сойдётся.</li>
+    <li>Пройдите по замечаниям. Повторы часто законны: одна и та же работа в двух комнатах. Помогает подписывать помещение в названии.</li>
+    <li>Отправьте список подрядчику и попросите исправленную смету, а потом проверьте её ещё раз.</li>
+  </ol>
+
+  <h2>Чего инструмент не делает</h2>
+  <p>Он не оценивает, дорого это или дёшево, нужна ли работа и совпадает ли объём с вашими стенами и полом. Ошибка в умножении бывает опечаткой, и сама по себе ничего не говорит о намерениях исполнителя. Объёмы можно пересчитать по размерам комнат в <a href="/calc/smeta-po-komnatam/">смете по комнатам</a>, порядок контроля расходов разобран в статье <a href="/article/kontrol-smety-remonta-po-etapam/">контроль сметы по этапам</a>, а что обычно входит в работы — в статье <a href="/article/chto-vhodit-v-remont-pod-klyuch/">что входит в ремонт под ключ</a>.</p>
+
+  <h2>Частые вопросы</h2>
+  <h3>Как проверить смету на ремонт квартиры самостоятельно?</h3>
+  <p>Начните с арифметики: в каждой строке количество, умноженное на цену, должно давать сумму, а сумма строк — итог. Затем найдите повторяющиеся работы и проверьте единицы измерения. После этого сверьте объёмы с замерами комнат.</p>
+  <h3>Можно ли загрузить файл Excel или PDF?</h3>
+  <p>Файл загружать не нужно: откройте его, выделите строки, скопируйте и вставьте в поле вставки. Подходит и текст, где столбцы разделены точкой с запятой. Из сканированного PDF текст не копируется — такие строки придётся вписать вручную.</p>
+  <h3>Как писать числа?</h3>
+  <p>Копейки можно отделять запятой или точкой, тысячи — пробелом: 12 500,50. Точку как разделитель тысяч в числе вида 12.500 инструмент прочитает как двенадцать с половиной.</p>
+  <h3>Почему итог не сходится, хотя все строки верны?</h3>
+  <p>Обычно в итог добавлено то, чего нет в строках: накладные расходы, доставка, вывоз мусора, процент за организацию, налог или скидка. Попросите показать это отдельной строкой.</p>
+  <h3>Отправляется ли моя смета куда-нибудь?</h3>
+  <p>Нет. Проверка выполняется в браузере. Сайт считает только факт использования инструмента, без названий работ, цен и сумм.</p>
+</section>
