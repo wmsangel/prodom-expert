@@ -98,3 +98,30 @@
   .glossary-tools { flex-direction: column; align-items: stretch; }
   .glossary-alphabet { justify-content: center; }
 }
+
+/* ── Схемы терминов ── */
+.term-diagram { margin: 28px 0; }
+.term-diagram h2 { font-size: 1.25rem; margin: 0 0 12px; }
+.term-diagram svg { display: block; width: 100%; max-width: 560px; height: auto; font-family: var(--font-body); font-size: 13px; }
+.term-diagram figcaption { margin-top: 10px; font-size: .9rem; color: var(--text-muted); }
+.term-diagram text { fill: var(--text); }
+.term-diagram text.h { font-weight: 700; }
+.term-diagram text.mut { fill: var(--text-muted); font-size: 12px; }
+.term-diagram text.acc { fill: var(--brick); font-weight: 700; }
+.term-diagram text.bt { fill: #fff; font-weight: 700; font-size: 11px; }
+.term-diagram .ln { stroke: currentColor; stroke-width: 1.2; fill: none; }
+.term-diagram .dim { stroke: var(--brick); stroke-width: 1.2; }
+.term-diagram .f0 { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.term-diagram .f1 { fill: rgba(128,128,128,.14); stroke: currentColor; stroke-width: 1.2; }
+.term-diagram .f2 { fill: rgba(128,128,128,.34); stroke: currentColor; stroke-width: 1.2; }
+.term-diagram .f3 { fill: rgba(192,57,43,.22); stroke: currentColor; stroke-width: 1.2; }
+.term-diagram .wall { fill: rgba(166,124,82,.25); stroke: currentColor; stroke-width: 1; }
+.term-diagram .slab { fill: rgba(128,128,128,.26); stroke: currentColor; stroke-width: 1; }
+.term-diagram .foam { fill: rgba(230,180,40,.38); stroke: currentColor; stroke-width: 1; }
+.term-diagram .glass, .term-diagram .seal2 { fill: rgba(52,152,219,.4); stroke: currentColor; stroke-width: 1; }
+.term-diagram .seal { fill: rgba(39,174,96,.45); stroke: currentColor; stroke-width: 1; }
+.term-diagram .paint, .term-diagram .bar, .term-diagram .badge, .term-diagram .dot { fill: var(--brick); }
+.term-diagram .face { stroke: currentColor; stroke-width: 3; }
+.term-diagram .groove { stroke: currentColor; stroke-width: 7; fill: none; opacity: .55; }
+.term-diagram .no { stroke: var(--brick); stroke-width: 4; stroke-dasharray: 7 6; }
+.term-diagram .gas { stroke: #e0a800; stroke-width: 7; }

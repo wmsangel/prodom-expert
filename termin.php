@@ -10,6 +10,7 @@ require_once __DIR__ . '/includes/load-seo.php';
 require_once __DIR__ . '/includes/all-glossary-meta.php';
 require_once __DIR__ . '/includes/all-articles-meta.php';
 require_once __DIR__ . '/includes/all-calculators-meta.php';
+require_once __DIR__ . '/includes/glossary-diagrams.php';
 
 $rawSlug = isset($_GET['slug']) ? $_GET['slug'] : '';
 $slug    = preg_replace('/[^a-z0-9\-]/', '', strtolower($rawSlug));
@@ -138,6 +139,8 @@ include __DIR__ . '/includes/header.php';
           <div class="article-body term-body">
             <?= $term['body'] ?>
           </div>
+
+          <?= domexpert_term_diagram($slug) ?>
 
           <?php if (!empty($term['sources'])): ?>
           <section class="term-related term-sources">

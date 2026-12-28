@@ -13,7 +13,7 @@ STUB = re.compile(r"\b(placeholder|lorem|ipsum|TODO|FIXME|TBD|coming soon|dummy|
                   r"скоро появится|скоро будет|тестовый текст|до запуска|before launch|"
                   r"демо[- ]?данн\w*|данные для примера|текст-?рыба)\b", re.I)
 # страницы, где на странице стоят расчётные ставки или цены: нужна видимая строка источника с датой
-DATA_PAGES = ['calc/smeta-remonta', 'calc/stoimost-remonta-za-m2', 'calc/kraska','calc/gipsokarton', 'calc/vodyanoy-teplyy-pol', 'calc/sechenie-kabelya', 'calc/gidroizolyaciya', 'calc/plitochnyy-kley', 'calc/sekcii-radiatorov', 'calc/laminat', 'slovar/podrozetnik','slovar/balkonnyy-blok','slovar/otkosy','slovar/plintus','slovar/sekciya-radiatora','slovar/shtroba','slovar/zatirka','slovar/podlozhka','slovar/gidroizolyaciya', 'article/podgotovka-sten-pod-pokrasku']   # новые страницы с расценками добавлять сюда: без источника сборка падает
+DATA_PAGES = ['calc/smeta-remonta', 'calc/stoimost-remonta-za-m2', 'calc/kraska','calc/gipsokarton', 'calc/vodyanoy-teplyy-pol', 'calc/sechenie-kabelya', 'calc/gidroizolyaciya', 'calc/plitochnyy-kley', 'calc/sekcii-radiatorov', 'calc/laminat', 'slovar/podrozetnik','slovar/balkonnyy-blok','slovar/otkosy','slovar/plintus','slovar/sekciya-radiatora','slovar/shtroba','slovar/zatirka','slovar/podlozhka','slovar/gidroizolyaciya', 'slovar/difavtomat','slovar/reduktor-davleniya','slovar/shpaklevka', 'article/podgotovka-sten-pod-pokrasku']   # новые страницы с расценками добавлять сюда: без источника сборка падает
 # Известный долг (09.12): ставки калькуляторов зашиты в код без видимого источника. Сборку не роняем,
 # пока владелец не решит (реальные источники или noindex); печатается в каждой сборке. См. ROADMAP.
 DEBT_PAGES = []
@@ -68,6 +68,19 @@ for art, calc in EMBEDS:
         bad.append(f'article/{art}: нет калькулятора {calc}')
     elif not re.search(r'Источники расчёта, проверены \d{1,2} \w+ 20\d\d', raw):
         bad.append(f'article/{art}: у калькулятора нет даты проверки источников')
+# Схемы терминов: у каждого термина из генератора схема есть на странице, и у страницы есть датированные источники
+DIAGRAMS = re.findall(r"^    '([a-z0-9-]+)' => \['", open('includes/glossary-diagrams.php', encoding='utf-8').read(), re.M)
+if len(DIAGRAMS) < 10:
+    bad.append(f'схемы словаря: только {len(DIAGRAMS)}')
+for slug in DIAGRAMS:
+    try:
+        raw = open(f'{DIST}/slovar/{slug}/index.html', encoding='utf-8').read()
+    except FileNotFoundError:
+        bad.append(f'slovar/{slug}: страницы нет в сборке'); continue
+    if '<figure class="term-diagram">' not in raw:
+        bad.append(f'slovar/{slug}: нет схемы')
+    if not re.search(r'Источники проверены \d{1,2} \w+ 20\d\d', raw):
+        bad.append(f'slovar/{slug}: у схемы нет датированных источников')
 for d, on in net.items():
     if len(on) > NET_MAX:
         bad.append(f'сквозная ссылка сети: {d} на {len(on)} страницах, например {sorted(on)[:3]}')
