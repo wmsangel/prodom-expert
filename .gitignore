@@ -46,3 +46,6 @@ scripts/social/.telegram.json
 
 # статический билд (генерируется)
 scripts/static/dist/
+
+# отпечатки страниц для IndexNow (локальное состояние)
+scripts/static/indexnow-state.json

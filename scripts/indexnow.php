@@ -60,7 +60,7 @@ if (in_array('--changed', $args, true)) {
     foreach (['sitemap.xml', 'sitemap-feeds.xml'] as $sm) {
         $file = $root . '/' . $sm;
         if (is_readable($file) && preg_match_all('#<loc>([^<]+)</loc>#', (string)file_get_contents($file), $m)) {
-            foreach ($m[1] as $loc) $urls[] = trim($loc);
+            foreach ($m[1] as $loc) $urls[] = str_replace('prodom-expert.ru', IN_HOST, trim($loc));
         }
     }
 } else {
