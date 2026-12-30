@@ -1,6 +1,6 @@
 // Тест схемы щитка: node scripts/static/test-shield.js
 const assert = require('assert');
-const { lines, svg } = require('../../assets/js/shield.js');
+const { lines, svg, spec } = require('../../assets/js/shield.js');
 
 const v = { varochnaya: true, duhovka: true, posudomoyka: true, stiralka: true };
 const list = lines(v, { light: 2, sockets: 3, bath: 1 });
@@ -15,4 +15,10 @@ assert.ok(list.every((l) => l.amp <= LIMIT[l.mm]));
 const out = svg(list, 50);
 assert.ok(out.includes('Вводной автомат 50 А') && out.includes('QF10') && !out.includes('QF11') && !out.includes('NaN') && !out.includes('undefined'));
 assert.ok(lines({ kondicioner: true }, { light: 2, sockets: 2, bath: 2 }).some((l) => l.name.includes('кондиционер')));
+const sp = spec(list, 50);
+assert.strictEqual(sp[0].rows.length, list.length + 3);
+assert.strictEqual(sp[1].rows.slice(2).reduce((a, r) => a + r[1], 0), list.length);
+const bytes = require('../../assets/js/xlsx-lite.js').build(sp);
+assert.ok(bytes.length > 1000);
+require('fs').writeFileSync(require('os').tmpdir() + '/shield-test.xlsx', bytes);
 console.log('shield: ок');

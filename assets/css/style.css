@@ -2425,6 +2425,7 @@ h1, h2, h3, h4, h5 { font-family: var(--font-display); line-height: 1.3; color: 
 .shield { margin-top: 24px; }
 .shield-title { margin: 0 0 10px; }
 .shield-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.shield-actions .btn { width: auto; flex: 1 1 140px; margin: 0; padding: 10px 12px; font-size: 14px; }
 .shield-view { max-width: 520px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
 .shield-view svg { display: block; width: 100%; height: auto; }
 .shield-sheet { display: none; }

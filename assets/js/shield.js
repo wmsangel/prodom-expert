@@ -70,11 +70,31 @@
       s += text(X + 74, y - 3, 13, l.name, INK, true);
       s += text(X + 74, y + 14, 11.5, l.amp + ' А · 3×' + l.mm + ' мм²' + (l.rcd ? ' · <tspan fill="' + RED + '">УЗО ≤30 мА</tspan>' : ''), INK);
     }
-    s += text(12, H - 8, 10, 'prodom-expert.com · ориентировочная схема, не проект', MUTED);
+    s += text(12, H - 8, 10, 'prodom-expert.com · черновик, проверяет электрик', MUTED);
     return s + '</svg>';
   }
 
-  var api = { lines: lines, svg: svg };
+  /** Спецификация для xlsx: список линий и сколько каких автоматов нужно. Длины кабеля неизвестны и не считаются. */
+  function spec(list, input) {
+    var head = function (a) { return a.map(function (v) { return { v: v, s: 'h' }; }); };
+    var rows = [head(['Обозн.', 'Линия', 'Автомат, А', 'Кабель (медь)', 'Защита УЗО'])];
+    var count = {};
+    list.forEach(function (l, i) {
+      rows.push(['QF' + (i + 1), l.name, l.amp, '3×' + l.mm + ' мм²', l.rcd ? 'до 30 мА' : 'не отмечена']);
+      var k = l.amp + '|' + l.mm;
+      count[k] = (count[k] || 0) + 1;
+    });
+    rows.push([]);
+    rows.push(['Черновик: проверяет электрик. prodom-expert.com/calc/moshchnost-i-gruppy/']);
+    var sum = [head(['Позиция', 'Кол-во, шт.']), ['Вводной автомат ' + input + ' А', 1]];
+    Object.keys(count).sort(function (a, b) { return parseFloat(a) - parseFloat(b); }).forEach(function (k) {
+      var p = k.split('|');
+      sum.push(['Автомат ' + p[0] + ' А на линию 3×' + p[1] + ' мм²', count[k]]);
+    });
+    return [{ name: 'Линии', widths: [8, 34, 12, 16, 14], rows: rows }, { name: 'Автоматы', widths: [40, 12], rows: sum }];
+  }
+
+  var api = { lines: lines, svg: svg, spec: spec };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.DomShield = api;
 
@@ -86,12 +106,39 @@
     if (!btn) { return; }
     var box = btn.closest('.shield'), el = box && box.querySelector('svg');
     if (!el) { return; }
-    if (btn.getAttribute('data-shield') === 'svg') {
+    var kind = btn.getAttribute('data-shield');
+    var save = function (blob, name) {
       var a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(el)], { type: 'image/svg+xml' }));
-      a.download = 'shema-shchitka.svg';
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    };
+    if (kind === 'xlsx') {
+      var go = function () {
+        var sheets = spec(JSON.parse(box.getAttribute('data-lines')), box.getAttribute('data-input'));
+        root.DuXlsx.download(sheets, 'specifikaciya-shchitka.xlsx');
+        track('download', { tool: TOOL, format: 'xlsx' });
+      };
+      if (root.DuXlsx) { go(); return; }
+      var sc = document.createElement('script');
+      sc.src = '/assets/js/xlsx-lite.js?v=1';
+      sc.onload = go;
+      sc.onerror = function () { btn.textContent = 'Не удалось собрать файл'; track('tool_error', { tool: TOOL, reason: 'xlsx_load' }); };
+      document.head.appendChild(sc);
+    } else if (kind === 'png') {
+      var img = new Image(), vb = el.viewBox.baseVal;
+      img.onload = function () {
+        var c = document.createElement('canvas');
+        c.width = vb.width * 3; c.height = vb.height * 3;
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (b) { save(b, 'shema-shchitka.png'); track('download', { tool: TOOL, format: 'png' }); });
+      };
+      var copy = el.cloneNode(true);
+      copy.setAttribute('width', vb.width * 3); copy.setAttribute('height', vb.height * 3);
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copy));
+    } else if (kind === 'svg') {
+      save(new Blob([new XMLSerializer().serializeToString(el)], { type: 'image/svg+xml' }), 'shema-shchitka.svg');
       track('download', { tool: TOOL, format: 'svg' });
     } else {
       var sheet = document.createElement('div');
