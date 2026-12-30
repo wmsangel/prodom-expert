@@ -325,6 +325,13 @@ function domexpert_all_calculators_meta(): array
                      'elektrika-na-kuhne-raschet-liniy', 'uzo-i-avr-v-schitke',
                      'zamena-provodki-v-chastnom-dome',
                      'ibp-i-generator-dlya-doma'],
+      'assetsJs' => ['/assets/js/shield.js'],
+      'sources'  => [
+        ['text' => 'ПУЭ, глава 1.3 (из 6-го издания, в 7-м не переиздавалась; текст по зеркалу etp-perm.ru), табл. 1.3.4 «Допустимый длительный ток для проводов и шнуров с резиновой и поливинилхлоридной изоляцией с медными жилами»: для 1,5 / 2,5 / 4 / 6 / 10 / 16 мм² открыто — 23 / 30 / 41 / 50 / 80 / 100 А; в одной трубе, один трёхжильный — 15 / 21 / 27 / 34 / 50 / 70 А; три одножильных — 17 / 25 / 35 / 42 / 60 / 80 А. Токи приняты для температур жил +65 °C, воздуха +25 °C (п. 1.3.10). Зеркало может расходиться с официальным текстом.', 'url' => 'https://etp-perm.ru/el/pue/razdel-1.-obshhie-pravila/pue-glava-1.3.-vyibor-provodnikov-po-nagrevu,-ekonomicheskoj-plotnosti-toka-i-po-usloviyam-koronyi'],
+        ['text' => 'ПУЭ, 7-е издание, п. 7.1.79: в групповых сетях, питающих штепсельные розетки, применяют УЗО с номинальным током срабатывания не более 30 мА; одно УЗО может защищать несколько линий через отдельные автоматы. Текст по зеркалу meganorm.ru.', 'url' => 'https://meganorm.ru/mega_doc/dop_fire/kassatsionnoe_opredelenie_sakhalinskogo_oblastnogo_suda_ot/0/pravila_ustroystva_elektroustanovok_pue_sedmoe_izdanie.html'],
+        ['text' => 'Коэффициенты спроса, удельная нагрузка розеток и света, паспортные мощности техники и правила разбивки на группы — значения автора калькулятора, это упрощённая оценка, а не расчёт по нормам проектирования.'],
+      ],
+      'sources_checked' => '30 декабря 2026 года',
     ],
     'elektricheskiy-teplyy-pol' => [
       'group'    => 'elektrika',

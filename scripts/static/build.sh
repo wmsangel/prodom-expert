@@ -28,6 +28,7 @@ fetch() { # $1 = path, $2 = outfile
 
 # 1b) Тесты расчётов инструментов
 node scripts/static/test-smeta-check.js
+node scripts/static/test-shield.js
 
 # 2) Список путей: из sitemap.xml (352) + embed-страницы калькуляторов + /search.php.
 PATHS=$(grep -oE '<loc>[^<]+</loc>' sitemap.xml | sed -E 's#</?loc>##g; s#https://'"$OLD"'##')
